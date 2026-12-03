@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f4a2a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nebari">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Nebari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tranquila y cuidadosa, como un cuaderno de jardinero que avisa a tiempo
+   IDEA: las fichas de cultivo de un vivero de bonsáis, una por árbol, en el bolsillo
+   PICTURE: un bonsái en su maceta de barro sobre franja verde, con lo que toca hoy
+   COLOUR and TYPE: verde hoja profundo, terracota de maceta, lima de brote; Outfit + Figtree
+   LAYOUT: app móvil: barra superior, vistas a una columna, pestañas abajo */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f5ee,#0e1811);--card:light-dark(#ffffff,#16241a);--ink:light-dark(#14261a,#e6efe5);
+--mute:light-dark(#5a6d5f,#9fb5a4);--line:light-dark(#dfe7da,#253a2b);--leaf:light-dark(#2e6b3a,#7cc488);
+--band:#1f4a2a;--pot:#c4643f;--lime:#c9e265;--warn:light-dark(#b4532f,#ee8d63);--soft:light-dark(#e8efe3,#1d3023);--on:light-dark(#fff,#0e1811)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:0 0 6px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.top{background:var(--band);color:#eef6e8;padding:14px max(5vw,16px) 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:20px}.chip{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);white-space:nowrap}
+main{max-width:720px;margin:0 auto}
+.view{display:none;padding:16px max(4vw,14px) 24px}.view.on{display:block}
+.hero{background:var(--band);color:#eef6e8;margin:-16px calc(-1*max(4vw,14px)) 18px;padding:6px max(5vw,16px) 22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;align-items:center}
+.hero svg{width:100%;height:auto;display:block;max-height:230px}
+.hero .big{font:600 clamp(28px,7.5vw,42px)/1.05 Outfit,sans-serif}
+.hero p{margin:8px 0 0;color:#cfe2c8;font-size:15px}
+#canopy{transform-origin:160px 150px;animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(1.2deg)}}
+@media(prefers-reduced-motion:reduce){#canopy{animation:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--leaf);flex:none}
+.ico svg{width:24px;height:24px}
+.task b{display:block;font-weight:600}.st{font-size:14px;color:var(--mute);display:block}
+.st.due{color:var(--warn);font-weight:600}.st.ok{color:var(--leaf)}
+.bar{height:6px;border-radius:9px;background:var(--soft);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--leaf);border-radius:9px}.bar i.due{background:var(--warn)}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;background:var(--leaf);color:var(--on);font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.ghost{background:var(--soft);color:var(--ink)}.btn.warn{background:var(--warn);color:#fff}.btn.wide{width:100%}
+.btn:disabled{opacity:.5}.btn>svg{width:22px;height:22px;flex:none}
+.link{color:var(--mute);font-size:14px;text-decoration:underline;min-height:32px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.grid .btn{flex-direction:column;height:76px;font-size:14px;font-weight:500;white-space:normal;text-align:center}
+.grid svg{width:22px;height:22px}
+.tip{background:var(--soft);border:0}.tip ul{margin:6px 0 0;padding-left:20px}.tip li{margin:3px 0}
+.alert{background:light-dark(#fbe9df,#3a2118);border:0;color:light-dark(#7a2f12,#ffc9b0)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chips button{flex:none;min-height:38px;padding:0 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.chips button.on{background:var(--leaf);color:var(--on);border-color:transparent}
+.plist{display:grid;gap:10px}
+.pc{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;width:100%}
+.thumb{width:64px;height:64px;border-radius:14px;background:var(--soft);overflow:hidden;display:grid;place-items:center;color:var(--leaf)}
+.thumb img{width:100%;height:100%;object-fit:cover}.thumb svg{width:34px;height:34px}
+.pc b{font:600 17px Outfit,sans-serif;display:block}.pc small{color:var(--mute);font-size:14px;display:block}
+.badge{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--leaf);white-space:nowrap}.badge.due{background:var(--warn);color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding-bottom:4px}
+.tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:12px;font-weight:600;color:var(--mute)}
+.tabs button.on{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.needs{display:grid;gap:0}.need{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.need:first-child{border-top:0}.need .ico{width:36px;height:36px;border-radius:11px}.need .ico svg{width:19px;height:19px}.need b{display:block}
+.strip{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;margin:8px 0 4px}
+.strip i{aspect-ratio:1/2.2;border-radius:4px;background:var(--soft);position:relative}
+.strip i.r{background:#4f97c9}.strip i.a::after{content:"";position:absolute;left:50%;bottom:-7px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--pot)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:12px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend span:last-child::before{display:none}
+.month{font:600 14px Outfit,sans-serif;color:var(--mute);margin:18px 0 6px}.month:first-child{margin-top:0}
+.entry{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.entry .ico{width:36px;height:36px;border-radius:11px}.entry .ico svg{width:19px;height:19px}
+.entry small{display:block;color:var(--mute);font-size:13px}
+.x{width:44px;height:44px;border-radius:12px;color:var(--mute);display:grid;place-items:center}.x svg{width:20px;height:20px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.photos button{padding:0;border-radius:14px;overflow:hidden;background:var(--soft);aspect-ratio:3/4;position:relative}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos span{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));text-align:left}
+.empty{text-align:center;color:var(--mute);padding:24px 12px}
+.chat{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:var(--leaf);color:var(--on);border-bottom-right-radius:5px}
+.msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.ask{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;background:var(--bg);padding:8px 0}
+.ask textarea{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;resize:none;min-height:44px;max-height:140px}
+.prev{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.prev img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:44px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{font-weight:600;text-align:right;color:var(--mute);font-size:13px;padding:6px 4px}th:first-child{text-align:left}
+td{padding:4px}td input{text-align:right;padding:8px;min-height:40px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.sw input{width:24px;height:24px;min-height:0;flex:none}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.prog{height:6px;border-radius:9px;background:var(--soft);margin:0 0 18px;overflow:hidden}.prog i{display:block;height:100%;background:var(--leaf);transition:width .3s}
+.qn{font:600 13px Figtree,sans-serif;color:var(--mute);margin-bottom:6px}
+.wq{font:600 clamp(24px,6vw,32px)/1.1 Outfit,sans-serif;margin:0 0 6px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:10px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;background:var(--card);border:2px solid var(--line);min-height:56px}
+.opt small{display:block;color:var(--mute);font-size:14px}.opt b{font-weight:600}
+.opt::after{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.opt.on{border-color:var(--leaf)}.opt.on::after{background:var(--leaf);border-color:var(--leaf);box-shadow:inset 0 0 0 4px var(--card)}
+.sum td{text-align:right;padding:8px 4px;border-top:1px solid var(--line)}.sum td:first-child{text-align:left}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;color:var(--mute);text-decoration:none;font-size:12px;min-height:60px}
+nav a svg{width:24px;height:24px}nav a.on{color:var(--leaf);font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(5,15,8,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.modal.on{display:flex}.sheet{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet img{width:100%;border-radius:14px;max-height:55vh;object-fit:contain;background:var(--soft)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 10px 10px 16px;border-radius:14px;display:none;align-items:center;gap:12px;z-index:8;width:max-content;max-width:92vw}
+.toast.on{display:flex}.toast button{color:var(--lime);font-weight:600;min-height:36px;padding:0 8px}
+.acct{display:flex;align-items:center;gap:12px}.av{width:48px;height:48px;border-radius:50%;background:var(--leaf);color:var(--on);display:grid;place-items:center;font:600 20px Outfit,sans-serif;flex:none}
+ol{padding-left:20px;margin:0}ol li{margin:4px 0}
+.wxh{display:flex;align-items:center;gap:12px}.wxh b{display:block}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center}
+.days div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;background:var(--soft)}
+.days svg{width:20px;height:20px;color:var(--leaf)}.days small{font-size:12px;color:var(--mute)}.days b{font-size:14px}
+.alert a,.card a{color:inherit}
+</style>
+
+</head>
+<body>
+<header class="top"><h1>Nebari</h1><span class="chip" id="tSeason">Invierno</span></header>
+<main>
+<section class="view" id="hoy">
+  <div class="hero">
+    <svg viewBox="0 0 320 230" role="img" aria-label="Bonsái en maceta">
+      <ellipse cx="160" cy="214" rx="120" ry="10" fill="#000" opacity=".22"/>
+      <path d="M70 168h180l-14 42H84z" fill="#c4643f"/><path d="M70 168h180l-3 9H73z" fill="#e08a62"/><path d="M200 168h50l-14 42h-40z" fill="#000" opacity=".12"/>
+      <rect x="62" y="160" width="196" height="12" rx="4" fill="#d4744d"/>
+      <path d="M78 162c20-6 140-6 164 0" stroke="#4a3426" stroke-width="5" fill="none"/>
+      <path d="M128 162c8-14 12-28 8-46-4-16 6-30 20-38m-2 84c10-12 14-30 30-40 10-6 22-6 34-16M150 96c-14-6-30-4-42-14" stroke="#6e5a4c" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M118 164c6-10 10-22 14-40m40 40c-4-10-6-20-2-34" stroke="#857063" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <g id="canopy">
+        <g fill="#2c6a35"><ellipse cx="160" cy="62" rx="62" ry="34"/><ellipse cx="96" cy="84" rx="44" ry="24"/><ellipse cx="226" cy="98" rx="50" ry="24"/></g>
+        <g fill="#3f8a46"><ellipse cx="150" cy="54" rx="48" ry="24"/><ellipse cx="90" cy="78" rx="32" ry="16"/><ellipse cx="220" cy="90" rx="38" ry="16"/></g>
+        <g fill="#c9e265" opacity=".85"><ellipse cx="138" cy="44" rx="20" ry="8"/><ellipse cx="82" cy="72" rx="12" ry="5"/><ellipse cx="208" cy="84" rx="14" ry="5"/></g>
+      </g>
+    </svg>
+    <div><div style="font-size:14px;color:#cfe2c8" id="hDate">Hoy</div><div class="big" id="hBig">Hola</div><p id="hSub"></p></div>
+  </div>
+  <div id="alerts"></div>
+  <div class="card" id="wx"></div>
+  <div id="hoyList"></div>
+  <div class="card tip" id="tip"></div>
+</section>
+
+<section class="view" id="plantas">
+  <div class="ph"><h2 style="margin:0">Mis plantas</h2><button class="btn" data-add="1">+ Añadir</button></div>
+  <p class="note" style="margin:0 0 14px">Toca una planta para ver sus cuidados, necesidades, historial y fotos.</p>
+  <div class="plist" id="pList"></div>
+</section>
+
+<section class="view" id="planta"><div id="pv"></div></section>
+<section class="view" id="alta"><div id="wz"></div></section>
+
+<section class="view" id="ia">
+  <div class="card tip"><h3>Pregunta a la IA</h3><p class="note" style="margin:0">Elige la planta: la IA conoce su ficha, la estación, el tiempo y sus últimos cuidados. Adjunta una foto para que revise hojas, plagas o la forma.</p></div>
+  <div id="iaSetup"></div>
+  <div class="chips" id="iaP"></div>
+  <div class="chips" id="sugg"></div>
+  <div class="chat" id="chat"></div>
+  <div class="prev" id="iPrev"></div>
+  <form class="ask" id="askF">
+    <label class="btn ghost" style="margin:0;padding:0" aria-label="Adjuntar foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" accept="image/*" id="iIn" hidden></label>
+    <textarea id="q" rows="1" placeholder="Escribe tu pregunta…"></textarea>
+    <button class="btn" id="send">Enviar</button>
+  </form>
+  <p class="note" id="iaMsg"></p>
+  <div class="row"><button class="link" id="clr" type="button">Borrar conversación</button></div>
+</section>
+
+<section class="view" id="ajustes">
+  <div class="card"><h2>Ciudad para el tiempo</h2><p class="note" style="margin:0">Ahora: <b id="cityNow">Viladecans</b></p>
+    <label for="cityQ">Buscar ciudad</label><div style="display:flex;gap:8px"><input id="cityQ" placeholder="Castelldefels, Sant Boi…"><button class="btn" id="cityGo" type="button">Buscar</button></div>
+    <div id="cityRes" class="opts" style="margin-top:10px"></div></div>
+  <div class="card"><h2>Avisos</h2><p class="note" style="margin:0 0 6px">Al abrir la app verás arriba lo que toca hoy. Si activas las notificaciones, la primera vez que abras la app cada día (a partir de la hora elegida) te saldrá también un aviso en el móvil.</p>
+    <label for="nHour">Hora del aviso diario</label><input type="time" id="nHour" value="08:30">
+    <div class="row"><button class="btn ghost" id="nAsk" type="button">Activar notificaciones</button></div><p class="note" id="nMsg"></p></div>
+  <div class="card"><h2>IA (Gemini gratis)</h2><div id="keyBox"></div></div>
+  <div class="card"><h2>Instalar en el móvil</h2>
+    <ol><li>Abre la app en <b>Chrome</b>.</li><li>Toca el menú <b>⋮</b> arriba a la derecha.</li><li>Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li></ol>
+    <div class="row" id="instRow" style="display:none"><button class="btn" id="inst" type="button">Instalar Nebari</button></div></div>
+  <div class="card"><h2>Tus datos</h2><p class="note" style="margin:0">Todo se guarda solo en este móvil. Si borras los datos de Chrome o desinstalas la app, se pierde.</p>
+    <p class="note" id="stor"></p>
+    <div class="row"><button class="btn ghost" id="imp" type="button">Importar desde la versión de Claude</button></div>
+    <textarea id="impT" rows="3" style="display:none;margin-top:10px" placeholder="Pega aquí la copia y vuelve a pulsar Importar"></textarea><p class="note" id="impM"></p></div>
+</section>
+</main>
+
+<nav id="nav"></nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"><span id="tMsg"></span><button id="tUndo">Deshacer</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
+const today=()=>ymd(new Date());
+const dd=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIA=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const fdate=s=>{const d=pd(s);return `${d.getDate()} de ${MES[d.getMonth()]}`};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const P={drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',food:'<path d="M7 21h10M9 21V11h6v10M8 11l1-6h6l1 6"/>',
+turn:'<path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/>',cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/>',
+bug:'<rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M5 11h3M16 11h3M5 16h3M16 16h3"/>',wire:'<path d="M4 20c4-4 2-8 6-10s4 4 8 2 2-8 2-8"/>',
+pot:'<path d="M4 9h16l-2 11H6zM3 6h18v3H3z"/>',leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/>',med:'<path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+note:'<path d="M5 3h10l4 4v14H5zM9 12h6M9 16h6"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',star:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
+cloud:'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/>',rain:'<path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 15zM8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+snow:'<path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 14zM8 18h.01M12 20h.01M16 18h.01"/>',bolt:'<path d="M7 13h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 13zM12 14l-2 4h4l-2 4"/>',
+temp:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/>',home:'<path d="M3 11l9-7 9 7v9H3z"/>',back:'<path d="M15 5l-7 7 7 7"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;
+const TYPES={riego:['Riego','drop'],abono:['Abono','food'],girar:['Girar la maceta','turn'],pinzado:['Pinzado / poda','cut'],plagas:['Revisar plagas','bug'],alambre:['Revisar alambre','wire'],
+poda:['Poda fuerte','cut'],alambrado:['Alambrado','wire'],trasplante:['Trasplante','pot'],defoliado:['Defoliado','leaf'],tratamiento:['Tratamiento','med'],nota:['Nota','note'],foto:['Foto','cam']};
+const TASKS=['riego','abono','girar','pinzado','plagas','alambre'];
+const SEAS=['Primavera','Verano','Otoño','Invierno'];
+const season=(d=new Date())=>{const m=d.getMonth();return m>=2&&m<=4?0:m>=5&&m<=7?1:m>=8&&m<=10?2:3};
+const SP={
+ficus:{n:'Ficus',lat:'Ficus retusa, microcarpa, ginseng',vive:'interior',min:10,riego:[4,3,5,7],abono:[15,15,30,0],pinz:[21,21,45,0],
+ luz:'Mucha luz indirecta junto a una ventana; tolera sol suave de mañana.',agua:'Cuando la capa superior esté seca. No soporta encharcamiento.',ab:'Cada 2 semanas en primavera y verano, mensual en otoño; en invierno en interior, poco o nada.',
+ poda:'Pinza cuando el brote tenga 6–8 hojas y déjalo en 2. Poda fuerte a final de primavera.',tras:'Cada 2 años, de final de primavera a verano.',plag:'Cochinilla y araña roja (sobre todo con calefacción).'},
+olmo:{n:'Olmo chino',lat:'Ulmus parvifolia',vive:'exterior',min:-10,riego:[3,2,4,7],abono:[15,15,30,0],pinz:[21,21,45,0],
+ luz:'Exterior a pleno sol o semisombra. Puede pasar el invierno fuera.',agua:'Le gusta el sustrato algo húmedo; en verano puede necesitar riego diario.',ab:'Cada 2 semanas de primavera a final de verano.',
+ poda:'Deja crecer 3–4 hojas y corta a 1–2. Poda fuerte en invierno.',tras:'Cada 2 años, a final de invierno.',plag:'Pulgón y araña roja.'},
+junipero:{n:'Junípero',lat:'Juniperus',vive:'exterior',min:-15,riego:[4,2,5,8],abono:[20,20,30,0],pinz:[30,30,60,0],
+ luz:'Siempre en exterior a pleno sol. Dentro de casa se debilita y muere.',agua:'Deja secar algo entre riegos; pulveriza el follaje en verano.',ab:'Cada 3 semanas en primavera y otoño.',
+ poda:'Pinza las puntas con los dedos, nunca con tijera sobre el follaje.',tras:'Cada 3–5 años, en primavera.',plag:'Araña roja y cochinilla.'},
+arce:{n:'Arce japonés',lat:'Acer palmatum',vive:'exterior',min:-10,riego:[3,1,4,8],abono:[15,30,30,0],pinz:[21,30,0,0],
+ luz:'Exterior; sol de mañana y sombra en las horas de calor del verano.',agua:'Abundante en verano, a veces dos veces al día. Nunca dejar secar del todo.',ab:'Cada 2 semanas en primavera; menos en pleno verano.',
+ poda:'Pinza los brotes nuevos dejando un par de hojas. Poda estructural en invierno.',tras:'Cada 2 años, a final de invierno antes de brotar.',plag:'Pulgón.'},
+carmona:{n:'Carmona',lat:'Té de Fukien',vive:'interior',min:12,riego:[3,2,4,5],abono:[15,15,30,45],pinz:[21,21,30,45],
+ luz:'Interior muy luminoso; agradece algo de sol directo suave.',agua:'Mantener el sustrato ligeramente húmedo, nunca seco del todo.',ab:'Cada 2 semanas en época de crecimiento, mensual el resto.',
+ poda:'Pinza todo el año dejando 2–3 hojas.',tras:'Cada 2 años, en primavera.',plag:'Mosca blanca y cochinilla.'},
+serissa:{n:'Serissa',lat:'Serissa foetida',vive:'interior',min:5,riego:[3,2,4,6],abono:[15,15,30,0],pinz:[21,21,45,0],
+ luz:'Mucha luz, sin sol fuerte. No le gusta que la cambies de sitio.',agua:'Húmedo pero sin encharcar.',ab:'Cada 2 semanas de primavera a otoño.',
+ poda:'Pinza tras la floración.',tras:'Cada 2 años, en primavera.',plag:'Pulgón y araña roja.'},
+olivo:{n:'Olivo',lat:'Olea europaea',vive:'exterior',min:-5,riego:[5,3,6,10],abono:[20,20,30,0],pinz:[30,30,60,0],
+ luz:'Exterior a pleno sol todo el año.',agua:'Resiste la sequía: deja secar bien entre riegos.',ab:'Cada 3 semanas de primavera a otoño.',
+ poda:'Poda de mantenimiento en primavera y verano.',tras:'Cada 2–3 años, en primavera.',plag:'Cochinilla y repilo (hongo).'},
+pino:{n:'Pino',lat:'Pinus',vive:'exterior',min:-15,riego:[4,2,5,8],abono:[20,20,30,0],pinz:[30,0,0,0],
+ luz:'Exterior a pleno sol.',agua:'Sustrato que drene muy bien; deja secar un poco entre riegos.',ab:'Cada 3 semanas en primavera y otoño.',
+ poda:'Pinzado de velas en primavera.',tras:'Cada 3–5 años, en primavera.',plag:'Pulgón y procesionaria.'},
+otra:{n:'Otra especie',lat:'',vive:'interior',min:5,riego:[4,3,5,7],abono:[15,15,30,0],pinz:[21,21,45,0],
+ luz:'Pregunta a la IA por las necesidades de tu especie.',agua:'Riega cuando la capa superior esté seca.',ab:'Cada 2 semanas en época de crecimiento.',
+ poda:'Depende de la especie.',tras:'Cada 2–3 años, normalmente en primavera.',plag:'Revisa el envés de las hojas.'}};
+function calcFreq(a){const s=SP[a.esp]||SP.otra,f={};
+  f.riego=s.riego.map((v,i)=>{let x=v;if(a.luz==='sol'&&i<3)x--;if(a.maceta==='peq')x--;if(a.maceta==='gra')x++;if(a.sust==='univ')x++;if(a.lugar==='interior'&&i===3)x++;return Math.max(1,x)});
+  f.abono=[...s.abono];f.pinzado=[...s.pinz];f.girar=a.lugar==='exterior'?[14,14,14,14]:[7,7,7,7];f.plagas=[14,14,14,21];f.alambre=a.alambre?[14,14,21,30]:[0,0,0,0];return f}
+function warns(p){const s=SP[p.esp]||SP.otra,w=[];
+  if(s.vive==='exterior'&&p.lugar==='interior')w.push(`El ${s.n.toLowerCase()} es de exterior: dentro de casa se debilita. Sácalo a un balcón o terraza.`);
+  if(s.vive==='interior'&&p.lugar!=='interior'&&s.min>0)w.push(`Aguanta hasta unos ${s.min} °C. Si fuera baja de eso, mételo en casa.`);
+  if(p.luz==='poca')w.push('Con poca luz crecerá débil y perderá hojas. Busca el sitio más luminoso que tengas.');
+  if(p.sust==='univ')w.push('La tierra universal retiene mucha agua: en el próximo trasplante usa sustrato de bonsái (akadama, pómice, grava volcánica).');
+  if(p.tras&&dd(p.tras,today())>365*3)w.push('Hace más de 3 años del último trasplante: tócale en la próxima primavera.');return w}
+const outside=p=>p.lugar==='exterior'||(p.lugar==='mixto'&&season()<=1);
+const TIPS=[['Primavera: arranca el crecimiento',['Empieza a abonar y vigila los brotes nuevos.','Es la mejor época para trasplantar y para la poda fuerte.','Revisa plagas: con el calor aparecen pulgones.']],
+['Verano: más agua',['Revisa el sustrato cada día: con calor pueden pedir agua a diario.','Protege los de exterior del sol de la tarde en julio y agosto.','Si te vas de vacaciones, deja a alguien a cargo del riego.']],
+['Otoño: van frenando',['Espacia el riego y reduce el abono.','Retira los alambres que empiecen a marcar.','Pasa los de interior al sitio más luminoso de casa.']],
+['Invierno',['Los de interior, lejos de radiadores: la calefacción reseca y tira hojas.','Riega menos, solo con el sustrato seco y con agua a temperatura ambiente.','Los de exterior aguantan el frío; protégelos solo si va a helar fuerte.']]];
+
+// ---------- Almacenamiento en el móvil (IndexedDB) ----------
+const idb=new Promise(res=>{try{const q=indexedDB.open('nebari',1);q.onupgradeneeded=()=>{q.result.createObjectStore('kv');q.result.createObjectStore('photos')};q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
+const dbGet=async(st,k)=>{const db=await idb;if(!db)return;return new Promise(r=>{const q=db.transaction(st).objectStore(st).get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})};
+const dbSet=async(st,k,v)=>{const db=await idb;if(!db)return false;return new Promise(r=>{const t=db.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=()=>r(true);t.onerror=()=>r(false)})};
+const dbDel=async(st,k)=>{const db=await idb;if(!db)return;return new Promise(r=>{const t=db.transaction(st,'readwrite');t.objectStore(st).delete(k);t.oncomplete=()=>r();t.onerror=()=>r()})};
+
+let S={plants:[],log:[],fotos:[]},CFG={city:{name:'Viladecans',lat:41.3142,lon:2.0143},key:'',model:'',hour:'08:30',lastNotif:''},WX=null;
+let chat=[],cur=null,ptab='cuidados',filt='todo',iaPlant='todas',undo=null,pendImg=null,W=null;
+const urls={};
+const photoUrl=async id=>{if(urls[id])return urls[id];const b=await dbGet('photos',id);if(!b)return'';return urls[id]=URL.createObjectURL(b)};
+async function hydratePhotos(root=document){for(const im of root.querySelectorAll('img[data-pid]')){const u=await photoUrl(im.dataset.pid);if(u)im.src=u}}
+const imgTag=(id,alt='',lazy=true)=>`<img data-pid="${esc(id)}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''}>`;
+
+const save=async()=>{if(!await dbSet('kv','state',clone(S)))toast('No se pudo guardar en el móvil.',false)};
+const saveCfg=()=>dbSet('kv','cfg',clone(CFG));
+const saveChat=()=>{chat=chat.slice(-40);dbSet('kv','chat',chat)};
+
+const plant=id=>S.plants.find(p=>p.id===id);
+const last=(pid,t)=>S.log.filter(e=>e.p===pid&&e.t===t).sort((a,b)=>a.d<b.d?1:-1)[0];
+const tasksOf=p=>TASKS.filter(t=>(p.freq[t]||[]).some(v=>v>0));
+function status(p,t){const iv=p.freq[t]?.[season()]??0,l=last(p.id,t);
+  if(!iv)return{iv,txt:`En pausa en ${SEAS[season()].toLowerCase()}`,cls:'',pct:0,due:false};
+  if(!l)return{iv,txt:'Sin registros todavía',cls:'due',pct:100,due:true};
+  const ago=dd(l.d,today()),left=iv-ago,pct=Math.min(100,ago/iv*100);
+  if(left<0)return{iv,txt:`Atrasado ${-left} ${-left===1?'día':'días'}`,cls:'due',pct,due:true};
+  if(left===0)return{iv,txt:'Toca hoy',cls:'due',pct,due:true};
+  return{iv,txt:`En ${left} ${left===1?'día':'días'} · último ${ago===0?'hoy':'hace '+ago+(ago===1?' día':' días')}`,cls:'ok',pct,due:false}}
+const dueOf=p=>tasksOf(p).filter(t=>status(p,t).due);
+const cover=p=>{const f=S.fotos.filter(x=>x.p===p.id).sort((a,b)=>a.d<b.d?1:-1)[0];return f?imgTag(f.id):ic('leaf')};
+
+function toast(msg,canUndo=true){$('#tMsg').textContent=msg;$('#tUndo').style.display=canUndo?'':'none';$('#toast').classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>$('#toast').classList.remove('on'),5000)}
+function addLog(pid,t,d=today(),n=''){const e={id:uid(),p:pid,t,d,n};S.log.push(e);if(t==='trasplante'){const p=plant(pid);if(p&&(!p.tras||d>p.tras))p.tras=d}save();renderAll();undo=e.id;toast(`${TYPES[t][0]} registrado`)}
+$('#tUndo').onclick=()=>{S.log=S.log.filter(e=>e.id!==undo);save();renderAll();$('#toast').classList.remove('on')};
+
+// ---------- Tiempo (Open-Meteo, gratis y sin clave) ----------
+const WXC=c=>c===0?['Despejado','sun']:c<=3?['Nubes y claros','cloud']:c<=48?['Niebla','cloud']:c<=67||(c>=80&&c<=82)?['Lluvia','rain']:c<=77||c===85||c===86?['Nieve','snow']:c>=95?['Tormenta','bolt']:['Variable','cloud'];
+async function loadWx(force){const c=CFG.city;if(!force&&WX&&WX.city===c.name&&Date.now()-WX.t<36e5)return;
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=7`);
+    if(!r.ok)throw 0;const j=await r.json();WX={t:Date.now(),city:c.name,cur:j.current,daily:j.daily};dbSet('kv','wx',WX);renderHoy();notify()}
+  catch(e){if(!WX)$('#wx').innerHTML='<p class="note" style="margin:0">Sin conexión: no se pudo cargar el tiempo.</p>'}}
+function wxAlerts(){if(!WX)return[];const D=WX.daily,a=[];if(!D?.time)return a;
+  const min3=Math.min(...D.temperature_2m_min.slice(0,3)),max3=Math.max(...D.temperature_2m_max.slice(0,3)),rain=D.precipitation_sum[0]||0;
+  for(const p of S.plants){const s=SP[p.esp]||SP.otra;
+    if(outside(p)){if(min3<=s.min+2)a.push(`${p.nombre}: se esperan ${Math.round(min3)} °C y aguanta hasta unos ${s.min} °C. Protégelo o mételo en casa.`);
+      else if(min3<=0)a.push(`${p.nombre}: posible helada (${Math.round(min3)} °C). Protege la maceta del viento y no riegues de noche.`);
+      if(max3>=33)a.push(`${p.nombre}: calor fuerte (${Math.round(max3)} °C). Revisa el riego a diario y dale sombra por la tarde.`);
+      if(rain>=5&&status(p,'riego').due)a.push(`${p.nombre}: hoy se esperan ${Math.round(rain)} mm de lluvia; comprueba el sustrato antes de regar.`)}
+    else if(min3<=3&&p.lugar==='mixto')a.push(`${p.nombre}: noches de ${Math.round(min3)} °C; es momento de tenerlo dentro.`)}
+  return a}
+
+// ---------- Avisos al abrir ----------
+async function notify(){const n=S.plants.reduce((a,p)=>a+dueOf(p).length,0);
+  try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}
+  const now=new Date(),[h,m]=(CFG.hour||'08:30').split(':').map(Number);
+  if(!('Notification'in window)||Notification.permission!=='granted'||CFG.lastNotif===today()||now.getHours()*60+now.getMinutes()<h*60+m)return;
+  const wa=wxAlerts();if(!n&&!wa.length)return;
+  const items=S.plants.flatMap(p=>dueOf(p).map(t=>`${TYPES[t][0]} · ${p.nombre}`));
+  const body=[...items.slice(0,4),...(items.length>4?[`y ${items.length-4} más`]:[]),...wa.slice(0,2)].join('\n');
+  try{const reg=await navigator.serviceWorker?.ready;const title=n?`${n} ${n===1?'cuidado pendiente':'cuidados pendientes'}`:'Aviso del tiempo';
+    if(reg)await reg.showNotification(title,{body,icon:'icon-192.png',badge:'icon-192.png',tag:'diario'});else new Notification(title,{body,icon:'icon-192.png'});
+    CFG.lastNotif=today();saveCfg()}catch(e){}}
+
+// ---------- Pantallas ----------
+const taskRow=(p,t)=>{const st=status(p,t);return `<div class="task"><span class="ico">${ic(TYPES[t][1])}</span><div><b>${TYPES[t][0]}</b><span class="st ${st.cls}">${esc(st.txt)}</span>${st.iv?`<div class="bar"><i class="${st.due?'due':''}" style="width:${st.pct}%"></i></div>`:''}<button class="link" data-other="${t}" data-p="${esc(p.id)}">Otra fecha o nota</button></div><button class="btn${st.due?'':' ghost'}" data-done="${t}" data-p="${esc(p.id)}">Hecho</button></div>`};
+function renderWx(){if(!WX){$('#wx').innerHTML='<p class="note" style="margin:0">Cargando el tiempo…</p>';return}
+  const c=WX.cur,D=WX.daily,[t,i]=WXC(c.weather_code);
+  $('#wx').innerHTML=`<div class="wxh"><span class="ico">${ic(i)}</span><div><b>${Math.round(c.temperature_2m)} °C · ${t}</b><span class="st">${esc(WX.city)} · humedad ${c.relative_humidity_2m}%</span></div></div>
+  <div class="days">${D.time.map((d,k)=>`<div><small>${k?DIA[pd(d).getDay()].slice(0,3):'Hoy'}</small>${ic(WXC(D.weather_code[k])[1])}<b>${Math.round(D.temperature_2m_max[k])}°</b><small>${Math.round(D.temperature_2m_min[k])}°</small></div>`).join('')}</div>`}
+function renderHoy(){const d=new Date(),s=season();
+  $('#hDate').textContent=`${DIA[d.getDay()]}, ${fdate(today())}`;$('#tSeason').textContent=SEAS[s];
+  const n=S.plants.reduce((a,p)=>a+dueOf(p).length,0),wa=wxAlerts();
+  $('#alerts').innerHTML=wa.length?`<div class="card alert"><h3>${ic('bell').replace('<svg','<svg width="18" height="18" style="vertical-align:-3px;margin-right:6px"')}Avisos del tiempo</h3><ul style="margin:0;padding-left:20px">${wa.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
+  renderWx();
+  if(!S.plants.length){$('#hBig').textContent='Bienvenido';$('#hSub').textContent='Añade tu primera planta para empezar.';
+    $('#hoyList').innerHTML=`<div class="card"><h2>Empieza por tu primer bonsái</h2><p style="margin:0 0 4px">Te haré unas preguntas sobre la planta (especie, dónde está, luz, maceta…) y calcularé cada cuánto toca regar, abonar y pinzar.</p><div class="row"><button class="btn wide" data-add="1">Añadir planta</button></div></div>`}
+  else{$('#hBig').textContent=n?`${n} ${n===1?'cuidado pendiente':'cuidados pendientes'}`:'Todo al día';
+    $('#hSub').textContent=`${S.plants.length} ${S.plants.length===1?'planta':'plantas'} · ${SEAS[s].toLowerCase()}`;
+    $('#hoyList').innerHTML=S.plants.map(p=>{const due=dueOf(p);return `<div class="card"><div class="ph"><h3 style="margin:0">${esc(p.nombre)}</h3><button class="link" data-open="${esc(p.id)}">Ver ficha</button></div>${due.length?due.map(t=>taskRow(p,t)).join(''):'<p class="st ok" style="margin:4px 0 0">Nada pendiente hoy.</p>'}</div>`}).join('')}
+  const[h,li]=TIPS[s];$('#tip').innerHTML=`<h3>${h}</h3><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+
+function renderPlantas(){$('#pList').innerHTML=S.plants.length?S.plants.map(p=>{const n=dueOf(p).length,s=SP[p.esp]||SP.otra;
+  return `<button class="pc" data-open="${esc(p.id)}"><span class="thumb">${cover(p)}</span><span><b>${esc(p.nombre)}</b><small>${esc(p.esp==='otra'&&p.espTxt?p.espTxt:s.n)} · ${p.lugar==='exterior'?'exterior':p.lugar==='mixto'?'dentro y fuera':'interior'}</small></span><span class="badge ${n?'due':''}">${n?n+' pendiente'+(n>1?'s':''):'Al día'}</span></button>`}).join(''):'<div class="card empty">Aún no tienes plantas. Pulsa “Añadir”.</div>';hydratePhotos($('#pList'))}
+
+function renderPlanta(){const p=plant(cur);if(!p){$('#pv').innerHTML='<div class="empty">Esta planta ya no existe.</div>';return}
+  const s=SP[p.esp]||SP.otra,w=warns(p);
+  let h=`<div class="ph" style="margin-bottom:12px"><button class="btn ghost" data-go="plantas" aria-label="Volver">${ic('back')}</button><div style="flex:1"><h2 style="margin:0">${esc(p.nombre)}</h2><div class="note" style="margin:2px 0 0">${esc(p.esp==='otra'&&p.espTxt?p.espTxt:s.n+(s.lat?' · '+s.lat:''))}</div></div><span class="thumb" style="width:52px;height:52px">${cover(p)}</span></div>
+  <div class="tabs">${[['cuidados','Cuidados'],['necesidades','Necesidades'],['historial','Historial'],['fotos','Fotos'],['editar','Editar']].map(([k,n])=>`<button class="${ptab===k?'on':''}" data-pt="${k}">${n}</button>`).join('')}</div>`;
+  if(ptab==='cuidados'){h+=(w.length?`<div class="card alert"><h3>Atención</h3><ul style="margin:0;padding-left:20px">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+
+    `<div class="card"><h2>Lo que toca</h2>${tasksOf(p).map(t=>taskRow(p,t)).join('')}</div><div class="card"><h2>Registrar otro cuidado</h2><div class="grid">${['poda','alambrado','trasplante','defoliado','tratamiento','nota'].map(t=>`<button class="btn ghost" data-other="${t}" data-p="${esc(p.id)}">${ic(TYPES[t][1])}${TYPES[t][0]}</button>`).join('')}</div></div>`}
+  else if(ptab==='necesidades'){const it=[['sun','Luz',s.luz],['drop','Riego',s.agua],['food','Abono',s.ab],['cut','Poda y pinzado',s.poda],['pot','Trasplante',s.tras+(p.tras?` Último: ${fdate(p.tras)} de ${pd(p.tras).getFullYear()}.`:'')],['temp','Temperatura mínima',`Unos ${s.min} °C.`],['bug','Plagas habituales',s.plag]];
+    h+=`<div class="card"><div class="needs">${it.map(([i,t,x])=>`<div class="need"><span class="ico">${ic(i)}</span><div><b>${t}</b>${esc(x)}</div></div>`).join('')}</div></div>
+    <div class="card"><h2>Ahora, en ${SEAS[season()].toLowerCase()}</h2><table class="sum"><tbody>${tasksOf(p).map(t=>{const v=p.freq[t][season()];return `<tr><td>${TYPES[t][0]}</td><td>${v?'cada '+v+' días':'en pausa'}</td></tr>`}).join('')}</tbody></table>
+    <p class="note">Tu planta: ${p.lugar==='exterior'?'en exterior':p.lugar==='mixto'?'fuera en verano, dentro en invierno':'en interior'}, luz ${({sol:'con sol directo',indirecta:'indirecta abundante',poca:'escasa'})[p.luz]||'—'}, maceta ${({peq:'pequeña',med:'mediana',gra:'grande'})[p.maceta]||'—'}.</p></div>
+    <div class="row" style="margin:0"><button class="btn ghost wide" data-askp="${esc(p.id)}">${ic('star')} Preguntar a la IA sobre esta planta</button></div>`}
+  else if(ptab==='historial'){const L=S.log.filter(e=>e.p===p.id),days=[...Array(30)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-29+i);return ymd(d)});
+    const used=['todo',...Object.keys(TYPES).filter(t=>L.some(e=>e.t===t))],F=L.filter(e=>filt==='todo'||e.t===filt).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
+    h+=`<div class="card"><h2>Últimos 30 días</h2><div class="strip">${days.map(d=>`<i class="${L.some(e=>e.t==='riego'&&e.d===d)?'r':''} ${L.some(e=>e.t==='abono'&&e.d===d)?'a':''}"></i>`).join('')}</div>
+    <div class="legend"><span style="--c:#4f97c9">Riego</span><span style="--c:var(--pot)">Abono</span><span>${L.filter(e=>e.t==='riego'&&dd(e.d,today())<30).length} riegos en 30 días</span></div></div>
+    <div class="chips">${used.map(t=>`<button class="${filt===t?'on':''}" data-f="${t}">${t==='todo'?'Todo':TYPES[t][0]}</button>`).join('')}</div><div class="card">`;
+    if(!F.length)h+='<div class="empty">Aún no hay cuidados registrados.</div>';
+    else{let m='';for(const e of F){const k=e.d.slice(0,7);if(k!==m){m=k;const d=pd(e.d),mm=MES[d.getMonth()];h+=`<div class="month">${mm[0].toUpperCase()+mm.slice(1)} ${d.getFullYear()}</div>`}
+      h+=`<div class="entry"><span class="ico">${ic(TYPES[e.t]?.[1]||'note')}</span><div><b>${esc(TYPES[e.t]?.[0]||e.t)}</b><small>${fdate(e.d)}${e.n?' · '+esc(e.n):''}</small></div><button class="x" aria-label="Borrar" data-del="${esc(e.id)}">${ic('x')}</button></div>`}}
+    h+='</div>'}
+  else if(ptab==='fotos'){const F=S.fotos.filter(f=>f.p===p.id).sort((a,b)=>a.d<b.d?1:-1);
+    h+=`<div class="card"><p class="note" style="margin:0 0 12px">Haz una foto cada mes desde el mismo ángulo para ver cómo evoluciona.</p><label class="btn" style="margin:0;color:var(--on)">${ic('cam')} Añadir foto<input type="file" accept="image/*" id="fIn" hidden></label><p class="note" id="fMsg"></p></div>
+    <div class="photos">${F.length?F.map(f=>`<button data-ph="${esc(f.id)}">${imgTag(f.id,'Foto del '+fdate(f.d))}<span>${fdate(f.d)}</span></button>`).join(''):'<div class="empty" style="grid-column:1/-1">Todavía no hay fotos.</div>'}</div>`}
+  else{h+=`<div class="card"><h2>Ficha</h2><label for="eN">Nombre</label><input id="eN" value="${esc(p.nombre)}"><label for="eU">Dónde está exactamente</label><input id="eU" value="${esc(p.ubic||'')}" placeholder="Ventana del salón"><label for="eO">Notas</label><textarea id="eO" rows="3">${esc(p.notas||'')}</textarea>
+    <div class="sw"><span>Tiene alambre puesto</span><input type="checkbox" id="eW" ${p.alambre?'checked':''}></div><div class="row"><button class="btn ghost" data-redo="1">Responder de nuevo las preguntas</button></div></div>
+    <div class="card"><h2>Frecuencias (días)</h2><p class="note" style="margin:0 0 8px">0 = no se hace en esa estación. Riega siempre cuando la capa superior del sustrato esté seca: la frecuencia es orientativa.</p>
+    <div class="scroll"><table><thead><tr><th>Cuidado</th><th>Prim.</th><th>Ver.</th><th>Oto.</th><th>Inv.</th></tr></thead><tbody>${TASKS.map(t=>`<tr><td>${TYPES[t][0]}</td>${[0,1,2,3].map(i=>`<td><input type="number" min="0" max="365" inputmode="numeric" data-fq="${t}" data-i="${i}" value="${p.freq[t]?.[i]??0}" aria-label="${TYPES[t][0]} ${SEAS[i]}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="row"><button class="btn ghost" data-recalc="1">Recalcular recomendadas</button></div></div>
+    <div class="row"><button class="btn warn" data-delp="1">Eliminar planta</button></div>`}
+  $('#pv').innerHTML=h;hydratePhotos($('#pv'));
+  const fi=$('#fIn');if(fi)fi.onchange=upload;
+  if(ptab==='editar'){[['eN','nombre'],['eU','ubic'],['eO','notas']].forEach(([i,k])=>$('#'+i).addEventListener('change',e=>{p[k]=e.target.value.trim()||(k==='nombre'?p.nombre:'');save();renderPlantas();renderHoy()}));
+    $('#eW').onchange=e=>{p.alambre=e.target.checked;p.freq.alambre=p.alambre?[14,14,21,30]:[0,0,0,0];save();renderPlanta()};
+    $('#pv').querySelectorAll('[data-fq]').forEach(i=>i.addEventListener('change',()=>{p.freq[i.dataset.fq][+i.dataset.i]=Math.max(0,Math.min(365,parseInt(i.value)||0));save();renderHoy();renderPlantas()}))}}
+
+// ---------- Alta de planta: preguntas paso a paso ----------
+const STEPS=[
+{q:'¿Cómo se llama tu planta?',sub:'Un nombre para reconocerla, por ejemplo “Ficus del salón”.',f:'nombre',type:'text'},
+{q:'¿Qué especie es?',sub:'Si no lo sabes, elige “Otra” y pregunta luego a la IA con una foto.',f:'esp',opts:Object.entries(SP).map(([k,s])=>[k,s.n,s.lat])},
+{q:'¿Dónde vive?',f:'lugar',opts:[['interior','Dentro de casa'],['exterior','Fuera','Terraza, balcón o jardín'],['mixto','Fuera en verano, dentro en invierno']]},
+{q:'¿Cuánta luz recibe?',f:'luz',opts:[['sol','Sol directo varias horas'],['indirecta','Mucha luz, sin sol directo','Junto a una ventana luminosa'],['poca','Poca luz','Lejos de la ventana o habitación oscura']]},
+{q:'¿Qué tamaño tiene la maceta?',sub:'Las macetas pequeñas se secan antes.',f:'maceta',opts:[['peq','Pequeña','Menos de 15 cm'],['med','Mediana','15–30 cm'],['gra','Grande','Más de 30 cm']]},
+{q:'¿En qué sustrato está?',f:'sust',opts:[['bonsai','Sustrato de bonsái','Akadama, pómice, grava volcánica'],['univ','Tierra universal','La de cualquier planta'],['nose','No lo sé']]},
+{q:'Un poco de historia',sub:'Si no lo sabes, déjalo en blanco.',type:'hist'},
+{q:'Así queda tu planta',type:'sum'}];
+function startWizard(p){W={step:0,edit:p?.id||null,a:p?{nombre:p.nombre,esp:p.esp,espTxt:p.espTxt||'',lugar:p.lugar,luz:p.luz,maceta:p.maceta,sust:p.sust,adq:p.adq||'',tras:p.tras||'',alambre:!!p.alambre}:{nombre:'',esp:'',espTxt:'',lugar:'',luz:'',maceta:'',sust:'',adq:'',tras:'',alambre:false}};location.hash='alta';renderWizard()}
+function renderWizard(){if(!W){$('#wz').innerHTML='';return}const st=STEPS[W.step],a=W.a;
+  let h=`<div class="prog"><i style="width:${(W.step+1)/STEPS.length*100}%"></i></div><div class="qn">Pregunta ${W.step+1} de ${STEPS.length}</div><h2 class="wq">${st.q}</h2>${st.sub?`<p class="note" style="margin:0">${st.sub}</p>`:''}`;
+  if(st.type==='text')h+=`<input id="wIn" style="margin-top:16px" value="${esc(a.nombre)}" placeholder="Mi ficus" maxlength="40">`;
+  else if(st.opts){h+=`<div class="opts">${st.opts.map(([v,t,s])=>`<button class="opt ${a[st.f]===v?'on':''}" data-ch="${st.f}" data-val="${v}"><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></button>`).join('')}</div>`;
+    if(st.f==='esp'&&a.esp==='otra')h+=`<label for="wEsp">¿Cuál es? (opcional)</label><input id="wEsp" value="${esc(a.espTxt)}" placeholder="Azalea, buganvilla…">`}
+  else if(st.type==='hist')h+=`<label for="wA">¿Desde cuándo la tienes?</label><input type="date" id="wA" value="${a.adq}" max="${today()}"><label for="wT">Último trasplante</label><input type="date" id="wT" value="${a.tras}" max="${today()}"><div class="sw"><span>¿Tiene alambre puesto ahora?</span><input type="checkbox" id="wW" ${a.alambre?'checked':''}></div>`;
+  else{const f=calcFreq(a),w=warns(Object.assign({},a,{freq:f})),s=SP[a.esp]||SP.otra;
+    h+=`<div class="card" style="margin-top:16px"><h3>${esc(a.nombre)}</h3><p class="note" style="margin:0 0 8px">${esc(a.esp==='otra'&&a.espTxt?a.espTxt:s.n)} · frecuencias calculadas para tu planta</p><table class="sum"><thead><tr><th>Cuidado</th><th>Prim.</th><th>Ver.</th><th>Oto.</th><th>Inv.</th></tr></thead><tbody>${TASKS.filter(t=>f[t].some(v=>v)).map(t=>`<tr><td>${TYPES[t][0]}</td>${f[t].map(v=>`<td>${v||'—'}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="note">Días entre cada cuidado. Podrás cambiarlos en “Editar”.</p></div>`+
+    (w.length?`<div class="card alert"><h3>Ten en cuenta</h3><ul style="margin:0;padding-left:20px">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')}
+  h+=`<div class="row"><button class="btn ghost" id="wBack">${W.step?'Atrás':'Cancelar'}</button><button class="btn" id="wNext" style="flex:1">${W.step===STEPS.length-1?(W.edit?'Guardar cambios':'Añadir planta'):'Siguiente'}</button></div>`;
+  $('#wz').innerHTML=h;$('#wNext').disabled=!valid();
+  const wi=$('#wIn');if(wi){wi.focus();wi.oninput=()=>{a.nombre=wi.value;$('#wNext').disabled=!valid()};wi.onkeydown=e=>{if(e.key==='Enter'&&valid())next()}}
+  const we=$('#wEsp');if(we)we.oninput=()=>a.espTxt=we.value.trim();
+  if(st.type==='hist'){$('#wA').onchange=e=>a.adq=e.target.value;$('#wT').onchange=e=>a.tras=e.target.value;$('#wW').onchange=e=>a.alambre=e.target.checked}
+  $('#wBack').onclick=()=>{if(W.step){W.step--;renderWizard()}else{const e=W.edit;W=null;if(e){cur=e;location.hash='planta'}else location.hash=S.plants.length?'plantas':'hoy'}};
+  $('#wNext').onclick=next}
+function valid(){const st=STEPS[W.step];return st.type==='text'?W.a.nombre.trim().length>0:st.opts?!!W.a[st.f]:true}
+function next(){if(!valid())return;if(W.step<STEPS.length-1){W.step++;renderWizard();scrollTo(0,0);return}
+  const a=W.a,freq=calcFreq(a);let p;
+  if(W.edit){p=plant(W.edit);Object.assign(p,a,{nombre:a.nombre.trim(),freq})}else{p=Object.assign({id:uid(),creada:today(),ubic:'',notas:''},a,{nombre:a.nombre.trim(),freq});S.plants.push(p)}
+  if(a.tras&&!S.log.some(e=>e.p===p.id&&e.t==='trasplante'&&e.d===a.tras))S.log.push({id:uid(),p:p.id,t:'trasplante',d:a.tras,n:''});
+  W=null;save();cur=p.id;ptab='cuidados';renderAll();location.hash='planta';toast(`${p.nombre} guardada`,false)}
+
+// ---------- IA con Gemini ----------
+const GAPI='https://generativelanguage.googleapis.com/v1beta/';
+async function pickModel(){const r=await fetch(GAPI+'models?pageSize=200',{headers:{'x-goog-api-key':CFG.key}});
+  if(!r.ok)throw{code:r.status};const j=await r.json();
+  const ok=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/flash/.test(m.name)&&!/image|tts|live|audio|embed|exp|thinking|robotics|computer/.test(m.name));
+  const ver=n=>parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/)||[0,0])[1]);
+  ok.sort((a,b)=>(/preview|lite/.test(a.name)-/preview|lite/.test(b.name))||ver(b.name)-ver(a.name));
+  if(!ok.length)throw{code:404};CFG.model=ok[0].name;saveCfg();return CFG.model}
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(b)});
+async function gemini(sys,msgs,img,retry=true){if(!CFG.model)await pickModel();
+  const contents=await Promise.all(msgs.map(async(m,i)=>{const parts=[{text:m.content}];if(img&&i===msgs.length-1)parts.push({inline_data:{mime_type:img.type||'image/jpeg',data:await b64(img)}});return{role:m.role==='user'?'user':'model',parts}}));
+  const r=await fetch(`${GAPI}${CFG.model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':CFG.key},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents})});
+  if(r.status===404&&retry){CFG.model='';return gemini(sys,msgs,img,false)}
+  if(!r.ok){let m='';try{m=(await r.json()).error?.message||''}catch(e){}throw{code:r.status,message:m}}
+  const j=await r.json(),t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
+  if(!t)throw{code:'empty'};return t}
+function renderKey(){const has=!!CFG.key;
+  $('#keyBox').innerHTML=has?`<p style="margin:0">IA activada${CFG.model?` · <span class="note">${esc(CFG.model.replace('models/',''))}</span>`:''}.</p><div class="row"><button class="btn ghost" id="kDel" type="button">Quitar la clave</button></div>`:
+  `<p style="margin:0 0 6px">Para usar la IA gratis necesitas una clave de Google Gemini:</p><ol><li>Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> con tu cuenta de Google.</li><li>Toca <b>Create API key</b> (Crear clave) y cópiala.</li><li>Pégala aquí abajo.</li></ol>
+  <label for="kIn">Clave de API</label><input id="kIn" autocomplete="off" placeholder="AIza…"><div class="row"><button class="btn" id="kOk" type="button">Guardar y probar</button></div><p class="note" id="kMsg">La clave se guarda solo en tu móvil. En la capa gratuita, Google puede usar lo que envíes para mejorar sus productos.</p>`;
+  $('#iaSetup').innerHTML=has?'':`<div class="card alert"><p style="margin:0">Para usar la IA, añade tu clave gratis de Gemini en <a href="#ajustes">Ajustes</a>.</p></div>`;
+  if(has)$('#kDel').onclick=()=>{CFG.key='';CFG.model='';saveCfg();renderKey()};
+  else $('#kOk').onclick=async()=>{const k=$('#kIn').value.trim();if(!k)return;$('#kMsg').textContent='Probando…';CFG.key=k;CFG.model='';
+    try{await pickModel();saveCfg();renderKey();toast('IA activada',false)}catch(e){CFG.key='';$('#kMsg').textContent=e.code===400||e.code===403?'La clave no es válida. Cópiala de nuevo.':'No se pudo comprobar la clave (¿hay conexión?).'}}}
+function renderChat(){$('#chat').innerHTML=chat.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${m.img?'<em style="font-size:13px;opacity:.8">[con foto]</em>\n':''}${fmt(m.content)}</div>`).join('');
+  $('#iaP').innerHTML=[['todas','Todas']].concat(S.plants.map(p=>[p.id,p.nombre])).map(([k,n])=>`<button class="${iaPlant===k?'on':''}" data-ip="${esc(k)}">${esc(n)}</button>`).join('');
+  $('#sugg').innerHTML=['¿Por qué se le caen las hojas?','¿Cómo hago el pinzado?','¿Cuándo trasplanto?','¿Qué especie es? (con foto)','Revisa mi foto'].map(s=>`<button data-sg="${esc(s)}">${esc(s)}</button>`).join('')}
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#+\s*(.+)$/gm,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ');
+function ficha(p){const s=SP[p.esp]||SP.otra,rec=S.log.filter(e=>e.p===p.id).sort((a,b)=>a.d<b.d?1:-1).slice(0,15).map(e=>`  - ${e.d}: ${TYPES[e.t]?.[0]||e.t}${e.n?' ('+e.n+')':''}`).join('\n')||'  - (sin registros)';
+  return `* "${p.nombre}": ${p.esp==='otra'?(p.espTxt||'especie desconocida'):s.n+' ('+s.lat+')'}; ${p.lugar}; luz ${p.luz}; maceta ${p.maceta}; sustrato ${p.sust}; en casa desde ${p.adq||'?'}; último trasplante ${p.tras||'?'}; alambre ${p.alambre?'sí':'no'}; notas: ${p.notas||'-'}. Pendiente hoy: ${dueOf(p).map(t=>TYPES[t][0]).join(', ')||'nada'}.\n  Últimos cuidados:\n${rec}`}
+function context(){const ps=iaPlant==='todas'?S.plants:S.plants.filter(p=>p.id===iaPlant);
+  const w=WX?.daily?`Tiempo en ${WX.city}: ahora ${Math.round(WX.cur.temperature_2m)} °C; próximos días mín ${Math.round(Math.min(...WX.daily.temperature_2m_min.slice(0,3)))} °C, máx ${Math.round(Math.max(...WX.daily.temperature_2m_max.slice(0,3)))} °C.`:'';
+  return `Eres un experto en bonsáis que ayuda a su dueño. Responde en español de España, claro, práctico y breve (máx. 180 palabras salvo que pida detalle), con pasos concretos. Si hay foto, di primero qué ves (hojas, color, plagas, sustrato, forma, especie probable). Si algo es grave, dilo sin rodeos.
+Hoy es ${today()}, estación: ${SEAS[season()].toLowerCase()} (hemisferio norte, clima mediterráneo). ${w}
+${ps.length?'PLANTAS:\n'+ps.map(ficha).join('\n'):'Aún no ha registrado plantas.'}`}
+let busy=false;
+async function ask(){const q=$('#q').value.trim()||(pendImg?'¿Qué ves en esta foto? ¿Está sana?':'');if(!q||busy)return;
+  if(!CFG.key){$('#iaMsg').textContent='Primero añade tu clave gratis de Gemini en Ajustes.';return}
+  if(!navigator.onLine){$('#iaMsg').textContent='La IA necesita conexión a internet.';return}
+  busy=true;$('#send').disabled=true;$('#iaMsg').textContent='';const img=pendImg;
+  chat.push({role:'user',content:q,img:!!img});$('#q').value='';$('#q').style.height='';setImg(null);renderChat();
+  const box=document.createElement('div');box.className='msg a';box.textContent='Pensando…';$('#chat').append(box);box.scrollIntoView({block:'end',behavior:'smooth'});
+  const hist=chat.slice(-12).map(m=>({role:m.role,content:m.content}));while(hist.length&&hist[0].role!=='user')hist.shift();
+  try{const t=await gemini(context(),hist,img);chat.push({role:'assistant',content:t});saveChat();renderChat();$('#chat').lastElementChild?.scrollIntoView({block:'end'})}
+  catch(err){chat.pop();renderChat();$('#q').value=q;
+    $('#iaMsg').textContent=err?.code===429?'Has llegado al límite gratuito de Gemini por ahora. Prueba dentro de un rato.':err?.code===400||err?.code===403?'Gemini ha rechazado la petición: revisa tu clave en Ajustes.':'No se pudo obtener respuesta. Inténtalo otra vez.'}
+  busy=false;$('#send').disabled=false}
+
+// ---------- Ventanas y acciones ----------
+function sheet(html){$('#sheet').innerHTML=html;$('#modal').classList.add('on');hydratePhotos($('#sheet'))}
+const close=()=>$('#modal').classList.remove('on');
+$('#modal').onclick=e=>{if(e.target.id==='modal')close()};
+function confirmBox(title,txt,fn){sheet(`<h2>${title}</h2>${txt?`<p class="note">${txt}</p>`:''}<div class="row"><button class="btn warn" id="yes">Borrar</button><button class="btn ghost" id="no">Cancelar</button></div>`);$('#no').onclick=close;$('#yes').onclick=()=>{fn();close()}}
+function otherDialog(pid,t){const p=plant(pid);if(!p)return;sheet(`<h2>${esc(p.nombre)}</h2><label for="dT">Cuidado</label><select id="dT">${Object.keys(TYPES).filter(k=>k!=='foto').map(k=>`<option value="${k}" ${k===t?'selected':''}>${TYPES[k][0]}</option>`).join('')}</select>
+  <label for="dD">Fecha</label><input type="date" id="dD" value="${today()}" max="${today()}"><label for="dN">Nota (opcional)</label><textarea id="dN" rows="2" placeholder="Abono líquido, media dosis…"></textarea>
+  <div class="row"><button class="btn" id="dOk">Guardar</button><button class="btn ghost" id="dNo">Cancelar</button></div>`);
+  $('#dNo').onclick=close;$('#dOk').onclick=()=>{let d=$('#dD').value||today();if(d>today())d=today();addLog(pid,$('#dT').value,d,$('#dN').value.trim());close()}}
+
+document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.done)addLog(D.p,D.done);
+  else if(D.other)otherDialog(D.p,D.other);
+  else if(D.add)startWizard();
+  else if(D.open){cur=D.open;ptab='cuidados';filt='todo';dbSet('kv','cur',cur);renderPlanta();location.hash='planta';scrollTo(0,0)}
+  else if(D.go)location.hash=D.go;
+  else if(D.pt){ptab=D.pt;filt='todo';renderPlanta()}
+  else if(D.ch){W.a[D.ch]=D.val;renderWizard()}
+  else if(D.f){filt=D.f;renderPlanta()}
+  else if(D.del)confirmBox('¿Borrar este registro?','',()=>{S.log=S.log.filter(x=>x.id!==D.del);save();renderAll()});
+  else if(D.ph)photoView(D.ph);
+  else if(D.redo)startWizard(plant(cur));
+  else if(D.recalc){const p=plant(cur);p.freq=calcFreq(p);save();renderAll()}
+  else if(D.delp){const p=plant(cur);confirmBox(`¿Eliminar ${esc(p.nombre)}?`,'Se borrarán también sus cuidados y fotos.',()=>{S.fotos.filter(x=>x.p===p.id).forEach(f=>dbDel('photos',f.id));S.plants=S.plants.filter(x=>x.id!==p.id);S.log=S.log.filter(x=>x.p!==p.id);S.fotos=S.fotos.filter(x=>x.p!==p.id);cur=null;save();renderAll();location.hash='plantas'})}
+  else if(D.askp){iaPlant=D.askp;renderChat();location.hash='ia'}
+  else if(D.ip){iaPlant=D.ip;renderChat()}
+  else if(D.city){const [n,la,lo]=JSON.parse(D.city);CFG.city={name:n,lat:la,lon:lo};saveCfg();$('#cityNow').textContent=n;$('#cityRes').innerHTML='';$('#cityQ').value='';WX=null;loadWx(true);toast('Ciudad cambiada',false)}
+  else if(D.sg){if(D.sg.includes('foto')){$('#q').value=D.sg.replace(' (con foto)','');$('#iIn').click();return}$('#q').value=D.sg;ask()}});
+
+async function shrink(file){const url=URL.createObjectURL(file);try{const img=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=url});
+  const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85))}catch(e){return file}finally{URL.revokeObjectURL(url)}}
+async function upload(e){const f=e.target.files[0];e.target.value='';if(!f)return;const pid=cur;$('#fMsg').textContent='Guardando foto…';
+  const b=await shrink(f),id=uid();if(!await dbSet('photos',id,b)){$('#fMsg').textContent='No queda espacio en el móvil para la foto.';return}
+  S.fotos.push({id,p:pid,d:today(),n:''});S.log.push({id:uid(),p:pid,t:'foto',d:today(),n:''});save();renderAll();photoView(id)}
+function photoView(id){const f=S.fotos.find(x=>x.id===id);if(!f)return;
+  sheet(`${imgTag(id,'Foto de la planta',false)}<label for="phD">Fecha</label><input type="date" id="phD" value="${f.d}" max="${today()}"><label for="phN">Nota</label><input id="phN" value="${esc(f.n)}" placeholder="Después del pinzado…">
+  <div class="row"><button class="btn" id="phOk">Guardar</button><button class="btn ghost" id="phAi">Preguntar a la IA</button><button class="btn ghost" id="phDel">Borrar</button></div>`);
+  $('#phOk').onclick=()=>{f.d=$('#phD').value||f.d;f.n=$('#phN').value.trim();save();renderPlanta();close()};
+  $('#phAi').onclick=async()=>{const b=await dbGet('photos',id);if(b)setImg(b);iaPlant=f.p;renderChat();close();location.hash='ia'};
+  $('#phDel').onclick=()=>confirmBox('¿Borrar esta foto?','No se puede recuperar.',()=>{dbDel('photos',id);S.fotos=S.fotos.filter(x=>x.id!==id);save();renderAll()})}
+function setImg(b){pendImg=b;if(!b){$('#iPrev').innerHTML='';return}$('#iPrev').innerHTML=`<img src="${URL.createObjectURL(b)}" alt=""> Foto adjunta <button class="link" id="iX" type="button">Quitar</button>`;$('#iX').onclick=()=>setImg(null)}
+$('#iIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)setImg(await shrink(f))};
+$('#q').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'});
+$('#askF').onsubmit=e=>{e.preventDefault();ask()};
+$('#clr').onclick=()=>{chat=[];saveChat();renderChat()};
+
+// ---------- Ajustes ----------
+async function searchCity(){const q=$('#cityQ').value.trim();if(!q)return;$('#cityRes').innerHTML='<p class="note">Buscando…</p>';
+  try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=es&format=json`),j=await r.json();
+    $('#cityRes').innerHTML=(j.results||[]).length?j.results.map(c=>`<button class="opt" data-city="${esc(JSON.stringify([c.name,c.latitude,c.longitude]))}"><span><b>${esc(c.name)}</b><small>${esc([c.admin2||c.admin1,c.country].filter(Boolean).join(', '))}</small></span></button>`).join(''):'<p class="note">No se encontró esa ciudad.</p>'}
+  catch(e){$('#cityRes').innerHTML='<p class="note">Sin conexión.</p>'}}
+$('#cityGo').onclick=searchCity;$('#cityQ').onkeydown=e=>{if(e.key==='Enter')searchCity()};
+$('#nHour').onchange=e=>{CFG.hour=e.target.value||'08:30';saveCfg()};
+function renderNotif(){const s=!('Notification'in window)?'unsupported':Notification.permission;
+  $('#nMsg').textContent=s==='granted'?'Notificaciones activadas.':s==='denied'?'Las notificaciones están bloqueadas. Actívalas en los ajustes de Chrome para este sitio.':s==='unsupported'?'Este navegador no admite notificaciones; verás los avisos dentro de la app.':'';
+  $('#nAsk').style.display=s==='default'?'':'none'}
+$('#nAsk').onclick=async()=>{try{await Notification.requestPermission()}catch(e){}renderNotif();CFG.lastNotif='';notify()};
+let instEvt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;$('#instRow').style.display=''});
+$('#inst').onclick=async()=>{if(!instEvt)return;instEvt.prompt();await instEvt.userChoice;instEvt=null;$('#instRow').style.display='none'};
+$('#imp').onclick=()=>{const t=$('#impT');if(t.style.display!=='block'||!t.value.trim()){t.style.display='block';t.value='';t.focus();$('#impM').textContent='En la versión de Claude: Cuenta → Copiar datos. Pégalo aquí.';return}
+  try{const o=JSON.parse(t.value);if(!Array.isArray(o.plants)||!Array.isArray(o.log))throw 0;
+    const ps=o.plants.filter(p=>p&&p.id&&p.nombre).map(p=>Object.assign({lugar:'interior',luz:'indirecta',maceta:'med',sust:'nose',esp:'otra',alambre:false},p,{id:String(p.id),nombre:String(p.nombre),esp:SP[p.esp]?p.esp:'otra',freq:Object.assign(calcFreq(p),p.freq||{})}));
+    const ids=new Set(S.plants.map(p=>p.id));S.plants.push(...ps.filter(p=>!ids.has(p.id)));
+    S.log.push(...o.log.filter(e=>e&&TYPES[e.t]&&ps.some(p=>p.id===e.p)&&!S.log.some(x=>x.id===e.id)&&/^\d{4}-\d\d-\d\d$/.test(e.d)).map(e=>({id:String(e.id||uid()),p:String(e.p),t:e.t,d:e.d,n:String(e.n||'')})));
+    save();renderAll();t.style.display='none';$('#impM').textContent=`Importadas ${ps.length} plantas.`}catch(e){$('#impM').textContent='Esa copia no es válida.'}};
+
+function renderAll(){renderHoy();renderPlantas();if(cur)renderPlanta();renderChat()}
+const VIEWS=[['hoy','Hoy','home'],['plantas','Plantas','leaf'],['ia','IA','star'],['ajustes','Ajustes','gear']];
+$('#nav').innerHTML=VIEWS.map(([h,n,i])=>`<a href="#${h}" data-v="${h}">${ic(i)}${n}</a>`).join('');
+function route(){let v=location.hash.slice(1);if(!['hoy','plantas','planta','alta','ia','ajustes'].includes(v))v='hoy';
+  if(v==='planta'&&!plant(cur))v='plantas';if(v==='alta'&&!W)v='plantas';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));
+  const nv=v==='planta'||v==='alta'?'plantas':v;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===nv));
+  if(v==='planta')renderPlanta();scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+(async()=>{const[st,cfg,ch,c,wx]=await Promise.all([dbGet('kv','state'),dbGet('kv','cfg'),dbGet('kv','chat'),dbGet('kv','cur'),dbGet('kv','wx')]);
+  if(st)S=Object.assign({plants:[],log:[],fotos:[]},st);if(cfg)CFG=Object.assign(CFG,cfg);if(Array.isArray(ch))chat=ch;if(c)cur=c;if(wx)WX=wx;
+  $('#cityNow').textContent=CFG.city.name;$('#nHour').value=CFG.hour;
+  renderAll();renderKey();renderNotif();route();notify();loadWx();
+  try{if(navigator.storage?.persist)await navigator.storage.persist();const e=await navigator.storage?.estimate?.();if(e)$('#stor').textContent=`Espacio usado: ${(e.usage/1048576).toFixed(1)} MB.`}catch(x){}
+  if(!(await idb))toast('Este navegador no permite guardar datos.',false)})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderHoy();notify();loadWx()}});
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>

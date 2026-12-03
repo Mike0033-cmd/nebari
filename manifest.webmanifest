@@ -1,0 +1,17 @@
+{
+  "name": "Nebari · Cuidado de bonsáis",
+  "short_name": "Nebari",
+  "description": "Cuidados, recordatorios, tiempo e IA para tus bonsáis",
+  "lang": "es",
+  "start_url": "./#hoy",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f4a2a",
+  "theme_color": "#1f4a2a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
