@@ -126,8 +126,28 @@ ol{padding-left:20px;margin:0}ol li{margin:4px 0}
 .days div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;background:var(--soft)}
 .days svg{width:20px;height:20px;color:var(--leaf)}.days small{font-size:12px;color:var(--mute)}.days b{font-size:14px}
 .alert a,.card a{color:inherit}
+.evp{padding:8px 0;border-top:1px solid var(--line)}.evp:first-of-type{border-top:0}.evp.now{background:var(--soft);border-radius:12px;padding:8px 10px}
+.evl{list-style:none;margin:4px 0 0;padding:0}.evl li{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-size:15px}.evl svg{width:18px;height:18px;flex:none;color:var(--leaf);margin-top:2px}
+.nowc{border-color:var(--leaf);border-width:2px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:420px){.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g3>div:first-child{grid-column:1/-1}}
+.chart{width:100%;height:auto;display:block}.chart .ax line{stroke:var(--line);stroke-width:1.5}.chart .ax text{fill:var(--mute);font-size:11px;font-family:Figtree,sans-serif}
+.cmp{position:relative;border-radius:14px;overflow:hidden;background:var(--soft);margin:12px 0 8px;aspect-ratio:3/4;max-height:60vh}
+.cmp img,.sheet .cmp img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}.cmpA{position:absolute;inset:0}
+.cmpL{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.5)}
+input[type=range]{padding:0;min-height:44px;accent-color:var(--leaf);border:0;background:none}
+.lapse{position:relative}.lapse span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;padding:4px 10px;border-radius:99px;font-size:14px}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gcard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px 12px;color:var(--ink)}
+.gcard svg{width:100%;height:auto;color:var(--mute);margin-bottom:6px}.gcard b{font:600 16px Outfit,sans-serif}.gcard small{color:var(--mute);font-size:13px}
+.gpic svg{width:100%;height:auto;color:var(--mute);background:var(--soft);border-radius:14px;margin-bottom:12px}
+.gsteps{padding-left:22px}.gsteps li{margin:8px 0}
+.srcs{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;white-space:normal;display:flex;flex-direction:column;gap:4px}.srcs a{color:var(--leaf);overflow-wrap:anywhere}
+.obj{display:grid;grid-template-columns:24px minmax(0,1fr) 44px;gap:10px;align-items:center}.obj input{width:22px;height:22px;min-height:0}.obj .done{text-decoration:line-through;color:var(--mute)}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.btn.wide{white-space:normal;text-align:center;padding:10px 16px}.note a{color:inherit}
+nav{grid-template-columns:repeat(5,minmax(0,1fr))}
 </style>
-
 </head>
 <body>
 <header class="top"><h1>Nebari</h1><span class="chip" id="tSeason">Invierno</span></header>
@@ -150,14 +170,15 @@ ol{padding-left:20px;margin:0}ol li{margin:4px 0}
     <div><div style="font-size:14px;color:#cfe2c8" id="hDate">Hoy</div><div class="big" id="hBig">Hola</div><p id="hSub"></p></div>
   </div>
   <div id="alerts"></div>
-  <div class="card" id="wx"></div>
   <div id="hoyList"></div>
+  <div class="card" id="wx"></div>
+  <div class="card" id="mes"></div>
   <div class="card tip" id="tip"></div>
 </section>
 
 <section class="view" id="plantas">
   <div class="ph"><h2 style="margin:0">Mis plantas</h2><button class="btn" data-add="1">+ Añadir</button></div>
-  <p class="note" style="margin:0 0 14px">Toca una planta para ver sus cuidados, necesidades, historial y fotos.</p>
+  <p class="note" style="margin:0 0 14px">Toca una planta para ver sus cuidados, necesidades, fotos, medidas y diario.</p>
   <div class="plist" id="pList"></div>
 </section>
 
@@ -165,7 +186,8 @@ ol{padding-left:20px;margin:0}ol li{margin:4px 0}
 <section class="view" id="alta"><div id="wz"></div></section>
 
 <section class="view" id="ia">
-  <div class="card tip"><h3>Pregunta a la IA</h3><p class="note" style="margin:0">Elige la planta: la IA conoce su ficha, la estación, el tiempo y sus últimos cuidados. Adjunta una foto para que revise hojas, plagas o la forma.</p></div>
+  <div class="card tip"><h3>Pregunta a la IA</h3><p class="note" style="margin:0">Conoce la ficha de cada planta, sus objetivos, medidas, el tiempo y sus últimos cuidados. Adjunta una foto para que revise hojas, plagas o la forma.</p>
+    <div class="row"><button class="btn" data-diag="1">Diagnóstico guiado</button></div></div>
   <div id="iaSetup"></div>
   <div class="chips" id="iaP"></div>
   <div class="chips" id="sugg"></div>
@@ -180,11 +202,16 @@ ol{padding-left:20px;margin:0}ol li{margin:4px 0}
   <div class="row"><button class="link" id="clr" type="button">Borrar conversación</button></div>
 </section>
 
+<section class="view" id="taller">
+  <div class="tabs" id="tTabs"></div>
+  <div id="tv"></div>
+</section>
+
 <section class="view" id="ajustes">
   <div class="card"><h2>Ciudad para el tiempo</h2><p class="note" style="margin:0">Ahora: <b id="cityNow">Viladecans</b></p>
     <label for="cityQ">Buscar ciudad</label><div style="display:flex;gap:8px"><input id="cityQ" placeholder="Castelldefels, Sant Boi…"><button class="btn" id="cityGo" type="button">Buscar</button></div>
     <div id="cityRes" class="opts" style="margin-top:10px"></div></div>
-  <div class="card"><h2>Avisos</h2><p class="note" style="margin:0 0 6px">Al abrir la app verás arriba lo que toca hoy. Si activas las notificaciones, la primera vez que abras la app cada día (a partir de la hora elegida) te saldrá también un aviso en el móvil.</p>
+  <div class="card"><h2>Avisos</h2><p class="note" style="margin:0 0 6px">Al abrir la app verás arriba lo que toca hoy. Con las notificaciones activadas, la primera vez que la abras cada día (desde la hora elegida) también te saldrá un aviso en el móvil.</p>
     <label for="nHour">Hora del aviso diario</label><input type="time" id="nHour" value="08:30">
     <div class="row"><button class="btn ghost" id="nAsk" type="button">Activar notificaciones</button></div><p class="note" id="nMsg"></p></div>
   <div class="card"><h2>IA (Gemini gratis)</h2><div id="keyBox"></div></div>
@@ -194,7 +221,8 @@ ol{padding-left:20px;margin:0}ol li{margin:4px 0}
   <div class="card"><h2>Tus datos</h2><p class="note" style="margin:0">Todo se guarda solo en este móvil. Si borras los datos de Chrome o desinstalas la app, se pierde.</p>
     <p class="note" id="stor"></p>
     <div class="row"><button class="btn ghost" id="imp" type="button">Importar desde la versión de Claude</button></div>
-    <textarea id="impT" rows="3" style="display:none;margin-top:10px" placeholder="Pega aquí la copia y vuelve a pulsar Importar"></textarea><p class="note" id="impM"></p></div>
+    <textarea id="impT" rows="3" style="display:none;margin-top:10px" placeholder="Pega aquí la copia y vuelve a pulsar Importar"></textarea><p class="note" id="impM"></p>
+    <p class="note">Nebari v2 · Fichas de especies basadas en las guías de <a href="https://www.bonsaiempire.com/tree-species" target="_blank" rel="noopener">Bonsai Empire</a>. Tiempo: Open-Meteo.</p></div>
 </section>
 </main>
 
@@ -202,6 +230,8 @@ ol{padding-left:20px;margin:0}ol li{margin:4px 0}
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"><span id="tMsg"></span><button id="tUndo">Deshacer</button></div>
 
+<script src="especies.js"></script>
+<script src="guias.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -210,12 +240,16 @@ const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
 const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const dd=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
 const DIA=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const fdate=s=>{const d=pd(s);return `${d.getDate()} de ${MES[d.getMonth()]}`};
+const fdateY=s=>`${fdate(s)} de ${pd(s).getFullYear()}`;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const clone=o=>JSON.parse(JSON.stringify(o));
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null};
 const P={drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',food:'<path d="M7 21h10M9 21V11h6v10M8 11l1-6h6l1 6"/>',
 turn:'<path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/>',cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/>',
 bug:'<rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M5 11h3M16 11h3M5 16h3M16 16h3"/>',wire:'<path d="M4 20c4-4 2-8 6-10s4 4 8 2 2-8 2-8"/>',
@@ -225,207 +259,278 @@ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5
 x:'<path d="M6 6l12 12M18 6 6 18"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
 cloud:'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/>',rain:'<path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 15zM8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
 snow:'<path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 14zM8 18h.01M12 20h.01M16 18h.01"/>',bolt:'<path d="M7 13h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 13zM12 14l-2 4h4l-2 4"/>',
-temp:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/>',home:'<path d="M3 11l9-7 9 7v9H3z"/>',back:'<path d="M15 5l-7 7 7 7"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>'};
+temp:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/>',home:'<path d="M3 11l9-7 9 7v9H3z"/>',back:'<path d="M15 5l-7 7 7 7"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3"/>',
+box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',ruler:'<path d="M4 16 16 4l4 4L8 20zM8 12l2 2M11 9l2 2M14 6l2 2"/>',tool:'<path d="M14 7a4 4 0 1 0 3 3l4 4-3 3-4-4a4 4 0 0 1-3-3"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;
 const TYPES={riego:['Riego','drop'],abono:['Abono','food'],girar:['Girar la maceta','turn'],pinzado:['Pinzado / poda','cut'],plagas:['Revisar plagas','bug'],alambre:['Revisar alambre','wire'],
 poda:['Poda fuerte','cut'],alambrado:['Alambrado','wire'],trasplante:['Trasplante','pot'],defoliado:['Defoliado','leaf'],tratamiento:['Tratamiento','med'],nota:['Nota','note'],foto:['Foto','cam']};
 const TASKS=['riego','abono','girar','pinzado','plagas','alambre'];
 const SEAS=['Primavera','Verano','Otoño','Invierno'];
-const season=(d=new Date())=>{const m=d.getMonth();return m>=2&&m<=4?0:m>=5&&m<=7?1:m>=8&&m<=10?2:3};
-const SP={
-ficus:{n:'Ficus',lat:'Ficus retusa, microcarpa, ginseng',vive:'interior',min:10,riego:[4,3,5,7],abono:[15,15,30,0],pinz:[21,21,45,0],
- luz:'Mucha luz indirecta junto a una ventana; tolera sol suave de mañana.',agua:'Cuando la capa superior esté seca. No soporta encharcamiento.',ab:'Cada 2 semanas en primavera y verano, mensual en otoño; en invierno en interior, poco o nada.',
- poda:'Pinza cuando el brote tenga 6–8 hojas y déjalo en 2. Poda fuerte a final de primavera.',tras:'Cada 2 años, de final de primavera a verano.',plag:'Cochinilla y araña roja (sobre todo con calefacción).'},
-olmo:{n:'Olmo chino',lat:'Ulmus parvifolia',vive:'exterior',min:-10,riego:[3,2,4,7],abono:[15,15,30,0],pinz:[21,21,45,0],
- luz:'Exterior a pleno sol o semisombra. Puede pasar el invierno fuera.',agua:'Le gusta el sustrato algo húmedo; en verano puede necesitar riego diario.',ab:'Cada 2 semanas de primavera a final de verano.',
- poda:'Deja crecer 3–4 hojas y corta a 1–2. Poda fuerte en invierno.',tras:'Cada 2 años, a final de invierno.',plag:'Pulgón y araña roja.'},
-junipero:{n:'Junípero',lat:'Juniperus',vive:'exterior',min:-15,riego:[4,2,5,8],abono:[20,20,30,0],pinz:[30,30,60,0],
- luz:'Siempre en exterior a pleno sol. Dentro de casa se debilita y muere.',agua:'Deja secar algo entre riegos; pulveriza el follaje en verano.',ab:'Cada 3 semanas en primavera y otoño.',
- poda:'Pinza las puntas con los dedos, nunca con tijera sobre el follaje.',tras:'Cada 3–5 años, en primavera.',plag:'Araña roja y cochinilla.'},
-arce:{n:'Arce japonés',lat:'Acer palmatum',vive:'exterior',min:-10,riego:[3,1,4,8],abono:[15,30,30,0],pinz:[21,30,0,0],
- luz:'Exterior; sol de mañana y sombra en las horas de calor del verano.',agua:'Abundante en verano, a veces dos veces al día. Nunca dejar secar del todo.',ab:'Cada 2 semanas en primavera; menos en pleno verano.',
- poda:'Pinza los brotes nuevos dejando un par de hojas. Poda estructural en invierno.',tras:'Cada 2 años, a final de invierno antes de brotar.',plag:'Pulgón.'},
-carmona:{n:'Carmona',lat:'Té de Fukien',vive:'interior',min:12,riego:[3,2,4,5],abono:[15,15,30,45],pinz:[21,21,30,45],
- luz:'Interior muy luminoso; agradece algo de sol directo suave.',agua:'Mantener el sustrato ligeramente húmedo, nunca seco del todo.',ab:'Cada 2 semanas en época de crecimiento, mensual el resto.',
- poda:'Pinza todo el año dejando 2–3 hojas.',tras:'Cada 2 años, en primavera.',plag:'Mosca blanca y cochinilla.'},
-serissa:{n:'Serissa',lat:'Serissa foetida',vive:'interior',min:5,riego:[3,2,4,6],abono:[15,15,30,0],pinz:[21,21,45,0],
- luz:'Mucha luz, sin sol fuerte. No le gusta que la cambies de sitio.',agua:'Húmedo pero sin encharcar.',ab:'Cada 2 semanas de primavera a otoño.',
- poda:'Pinza tras la floración.',tras:'Cada 2 años, en primavera.',plag:'Pulgón y araña roja.'},
-olivo:{n:'Olivo',lat:'Olea europaea',vive:'exterior',min:-5,riego:[5,3,6,10],abono:[20,20,30,0],pinz:[30,30,60,0],
- luz:'Exterior a pleno sol todo el año.',agua:'Resiste la sequía: deja secar bien entre riegos.',ab:'Cada 3 semanas de primavera a otoño.',
- poda:'Poda de mantenimiento en primavera y verano.',tras:'Cada 2–3 años, en primavera.',plag:'Cochinilla y repilo (hongo).'},
-pino:{n:'Pino',lat:'Pinus',vive:'exterior',min:-15,riego:[4,2,5,8],abono:[20,20,30,0],pinz:[30,0,0,0],
- luz:'Exterior a pleno sol.',agua:'Sustrato que drene muy bien; deja secar un poco entre riegos.',ab:'Cada 3 semanas en primavera y otoño.',
- poda:'Pinzado de velas en primavera.',tras:'Cada 3–5 años, en primavera.',plag:'Pulgón y procesionaria.'},
-otra:{n:'Otra especie',lat:'',vive:'interior',min:5,riego:[4,3,5,7],abono:[15,15,30,0],pinz:[21,21,45,0],
- luz:'Pregunta a la IA por las necesidades de tu especie.',agua:'Riega cuando la capa superior esté seca.',ab:'Cada 2 semanas en época de crecimiento.',
- poda:'Depende de la especie.',tras:'Cada 2–3 años, normalmente en primavera.',plag:'Revisa el envés de las hojas.'}};
-function calcFreq(a){const s=SP[a.esp]||SP.otra,f={};
-  f.riego=s.riego.map((v,i)=>{let x=v;if(a.luz==='sol'&&i<3)x--;if(a.maceta==='peq')x--;if(a.maceta==='gra')x++;if(a.sust==='univ')x++;if(a.lugar==='interior'&&i===3)x++;return Math.max(1,x)});
-  f.abono=[...s.abono];f.pinzado=[...s.pinz];f.girar=a.lugar==='exterior'?[14,14,14,14]:[7,7,7,7];f.plagas=[14,14,14,21];f.alambre=a.alambre?[14,14,21,30]:[0,0,0,0];return f}
-function warns(p){const s=SP[p.esp]||SP.otra,w=[];
-  if(s.vive==='exterior'&&p.lugar==='interior')w.push(`El ${s.n.toLowerCase()} es de exterior: dentro de casa se debilita. Sácalo a un balcón o terraza.`);
-  if(s.vive==='interior'&&p.lugar!=='interior'&&s.min>0)w.push(`Aguanta hasta unos ${s.min} °C. Si fuera baja de eso, mételo en casa.`);
-  if(p.luz==='poca')w.push('Con poca luz crecerá débil y perderá hojas. Busca el sitio más luminoso que tengas.');
-  if(p.sust==='univ')w.push('La tierra universal retiene mucha agua: en el próximo trasplante usa sustrato de bonsái (akadama, pómice, grava volcánica).');
-  if(p.tras&&dd(p.tras,today())>365*3)w.push('Hace más de 3 años del último trasplante: tócale en la próxima primavera.');return w}
-const outside=p=>p.lugar==='exterior'||(p.lugar==='mixto'&&season()<=1);
-const TIPS=[['Primavera: arranca el crecimiento',['Empieza a abonar y vigila los brotes nuevos.','Es la mejor época para trasplantar y para la poda fuerte.','Revisa plagas: con el calor aparecen pulgones.']],
-['Verano: más agua',['Revisa el sustrato cada día: con calor pueden pedir agua a diario.','Protege los de exterior del sol de la tarde en julio y agosto.','Si te vas de vacaciones, deja a alguien a cargo del riego.']],
-['Otoño: van frenando',['Espacia el riego y reduce el abono.','Retira los alambres que empiecen a marcar.','Pasa los de interior al sitio más luminoso de casa.']],
-['Invierno',['Los de interior, lejos de radiadores: la calefacción reseca y tira hojas.','Riega menos, solo con el sustrato seco y con agua a temperatura ambiente.','Los de exterior aguantan el frío; protégelos solo si va a helar fuerte.']]];
+const seasonOfM=m=>m>=3&&m<=5?0:m>=6&&m<=8?1:m>=9&&m<=11?2:3;
+const season=(d=new Date())=>seasonOfM(d.getMonth()+1);
+const SP=window.NEB_SP,GEN=window.NEB_GEN,GUIDES=window.NEB_GUIDES;
+const spOf=p=>SP[p.esp]||SP.otra;
+const spName=p=>p.esp==='otra'&&p.espTxt?p.espTxt:spOf(p).n;
+const ESTILOS=['Sin decidir','Chokkan (vertical formal)','Moyogi (vertical informal)','Shakan (inclinado)','Kengai (cascada)','Han-kengai (semicascada)','Hokidachi (escoba)','Bunjin (literati)','Fukinagashi (barrido por el viento)','Bosque o grupo','Otro'];
+const PTIPOS={'abono-liq':'Abono líquido','abono-sol':'Abono sólido','insecticida':'Insecticida','acaricida':'Acaricida','fungicida':'Fungicida','sustrato':'Sustrato','otro':'Otro'};
 
-// ---------- Almacenamiento en el móvil (IndexedDB) ----------
+function calcFreq(a){const s=SP[a.esp]||SP.otra,f={};
+  f.riego=s.riego.map((v,i)=>{let x=v;if(a.luz==='sol'&&i<3)x--;if(a.maceta==='peq')x--;if(a.maceta==='gra')x++;if(a.sust==='univ')x++;if(a.lugar==='interior'&&i===3&&s.vive!=='interior')x++;return Math.max(1,x)});
+  const base=a.abono==='sol'?s.abBase.sol:s.abBase.liq;
+  f.abono=s.abS.map(k=>k?Math.round(base*k):0);f.pinzado=[...s.pinz];f.girar=a.lugar==='exterior'?[14,14,14,14]:[7,7,7,7];f.plagas=[14,14,14,21];f.alambre=a.alambre?[14,14,21,30]:[0,0,0,0];return f}
+function warns(p){const s=spOf(p),w=[];
+  if(s.vive==='exterior'&&p.lugar==='interior')w.push(`${s.n} es de exterior: dentro de casa se debilita. Ponlo en un balcón o terraza.`);
+  if(s.vive==='mixto'&&p.lugar==='interior')w.push(`${s.n} agradece pasar la época cálida fuera (noches por encima de ${s.min} °C).`);
+  if(s.vive!=='exterior'&&p.lugar!=='interior'&&s.min>0)w.push(`Aguanta hasta unos ${s.min} °C. Si fuera baja de eso, mételo en casa.`);
+  if(p.luz==='poca')w.push('Con poca luz crecerá débil y perderá hojas. Busca el sitio más luminoso que tengas.');
+  if(p.sust==='univ')w.push(`La tierra universal retiene mucha agua: en el próximo trasplante usa ${s.sust.charAt(0).toLowerCase()+s.sust.slice(1)}`);
+  if(p.tras&&dd(p.tras,today())>365*3)w.push('Hace más de 3 años del último trasplante: tócale en su próxima época de trasplante.');return w}
+const outside=p=>p.lugar==='exterior'||(p.lugar==='mixto'&&season()<=1);
+const TIPS=[['Primavera: arranca el crecimiento',['Empieza a abonar y vigila los brotes nuevos.','Es la mejor época para trasplantar y para la poda estructural.','Revisa plagas: con el calor aparecen pulgones.']],
+['Verano: más agua',['Revisa el sustrato cada día: con calor pueden pedir agua a diario.','Protege los de exterior del sol de la tarde en julio y agosto.','Si te vas de vacaciones, deja a alguien a cargo del riego.']],
+['Otoño: van frenando',['Espacia el riego y usa abono con poco nitrógeno.','Retira los alambres que empiecen a marcar.','Pasa los de interior al sitio más luminoso de casa.']],
+['Invierno',['Los de interior, lejos de radiadores: la calefacción reseca y tira hojas.','Riega menos, solo con el sustrato seco y con agua a temperatura ambiente.','Los caducifolios y coníferas necesitan el frío del invierno: déjalos fuera y protégelos solo si hiela fuerte.']]];
+
+// ---------- Almacenamiento en el móvil ----------
 const idb=new Promise(res=>{try{const q=indexedDB.open('nebari',1);q.onupgradeneeded=()=>{q.result.createObjectStore('kv');q.result.createObjectStore('photos')};q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
 const dbGet=async(st,k)=>{const db=await idb;if(!db)return;return new Promise(r=>{const q=db.transaction(st).objectStore(st).get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})};
 const dbSet=async(st,k,v)=>{const db=await idb;if(!db)return false;return new Promise(r=>{const t=db.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=()=>r(true);t.onerror=()=>r(false)})};
 const dbDel=async(st,k)=>{const db=await idb;if(!db)return;return new Promise(r=>{const t=db.transaction(st,'readwrite');t.objectStore(st).delete(k);t.oncomplete=()=>r();t.onerror=()=>r()})};
 
-let S={plants:[],log:[],fotos:[]},CFG={city:{name:'Viladecans',lat:41.3142,lon:2.0143},key:'',model:'',hour:'08:30',lastNotif:''},WX=null;
-let chat=[],cur=null,ptab='cuidados',filt='todo',iaPlant='todas',undo=null,pendImg=null,W=null;
+const EMPTY=()=>({plants:[],log:[],fotos:[],medidas:[],diario:[],productos:[]});
+let S=EMPTY(),CFG={city:{name:'Viladecans',lat:41.3142,lon:2.0143},key:'',model:'',hour:'08:30',lastNotif:''},WX=null;
+let chat=[],cur=null,ptab='cuidados',ttab='calendario',calP='todas',filt='todo',iaPlant='todas',undo=null,pendImg=null,W=null,lapseT=0;
 const urls={};
 const photoUrl=async id=>{if(urls[id])return urls[id];const b=await dbGet('photos',id);if(!b)return'';return urls[id]=URL.createObjectURL(b)};
-async function hydratePhotos(root=document){for(const im of root.querySelectorAll('img[data-pid]')){const u=await photoUrl(im.dataset.pid);if(u)im.src=u}}
-const imgTag=(id,alt='',lazy=true)=>`<img data-pid="${esc(id)}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''}>`;
-
+async function hydratePhotos(root=document){for(const im of root.querySelectorAll('img[data-pid]')){const u=await photoUrl(im.dataset.pid);if(u&&im.src!==u)im.src=u}}
+const imgTag=(id,alt='',lazy=true,extra='')=>`<img data-pid="${esc(id)}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''} ${extra}>`;
+function normalize(o){const s=Object.assign(EMPTY(),o||{});for(const k of Object.keys(EMPTY()))if(!Array.isArray(s[k]))s[k]=[];
+  for(const p of s.plants){p.adj=p.adj||1;if(!p.abono){p.abono='liq';if(p.freq)p.freq.abono=calcFreq(p).abono}p.objetivos=Array.isArray(p.objetivos)?p.objetivos:[];p.estilo=p.estilo||ESTILOS[0];if(!p.freq)p.freq=calcFreq(p);for(const t of TASKS)if(!Array.isArray(p.freq[t]))p.freq[t]=calcFreq(p)[t]}
+  return s}
 const save=async()=>{if(!await dbSet('kv','state',clone(S)))toast('No se pudo guardar en el móvil.',false)};
 const saveCfg=()=>dbSet('kv','cfg',clone(CFG));
 const saveChat=()=>{chat=chat.slice(-40);dbSet('kv','chat',chat)};
 
 const plant=id=>S.plants.find(p=>p.id===id);
-const last=(pid,t)=>S.log.filter(e=>e.p===pid&&e.t===t).sort((a,b)=>a.d<b.d?1:-1)[0];
+const last=(pid,t)=>S.log.filter(e=>e.p===pid&&e.t===t).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.ts||0)-(a.ts||0))[0];
 const tasksOf=p=>TASKS.filter(t=>(p.freq[t]||[]).some(v=>v>0));
-function status(p,t){const iv=p.freq[t]?.[season()]??0,l=last(p.id,t);
+const rainToday=()=>WX?.daily?.precipitation_sum?.[0]||0;
+const hotSoon=()=>WX?.daily?Math.max(...WX.daily.temperature_2m_max.slice(0,2))>=30:false;
+function effIv(p,t){let iv=p.freq[t]?.[season()]??0;if(!iv)return 0;
+  if(t==='riego'){iv=Math.max(1,Math.round(iv*(p.adj||1)));if(outside(p)&&hotSoon())iv=Math.max(1,iv-1)}return iv}
+function status(p,t){const iv=effIv(p,t),l=last(p.id,t);
   if(!iv)return{iv,txt:`En pausa en ${SEAS[season()].toLowerCase()}`,cls:'',pct:0,due:false};
+  if(t==='riego'&&p.pospuesto&&p.pospuesto>today())return{iv,txt:'Revisado: el sustrato seguía húmedo. Vuelve a mirar mañana.',cls:'ok',pct:60,due:false};
   if(!l)return{iv,txt:'Sin registros todavía',cls:'due',pct:100,due:true};
   const ago=dd(l.d,today()),left=iv-ago,pct=Math.min(100,ago/iv*100);
+  if(left<=0&&t==='riego'&&outside(p)&&rainToday()>=5)return{iv,txt:`Hoy se esperan ${Math.round(rainToday())} mm de lluvia: comprueba el sustrato antes de regar.`,cls:'ok',pct,due:false};
   if(left<0)return{iv,txt:`Atrasado ${-left} ${-left===1?'día':'días'}`,cls:'due',pct,due:true};
   if(left===0)return{iv,txt:'Toca hoy',cls:'due',pct,due:true};
   return{iv,txt:`En ${left} ${left===1?'día':'días'} · último ${ago===0?'hoy':'hace '+ago+(ago===1?' día':' días')}`,cls:'ok',pct,due:false}}
 const dueOf=p=>tasksOf(p).filter(t=>status(p,t).due);
 const cover=p=>{const f=S.fotos.filter(x=>x.p===p.id).sort((a,b)=>a.d<b.d?1:-1)[0];return f?imgTag(f.id):ic('leaf')};
+const lastMed=pid=>S.medidas.filter(m=>m.p===pid).sort((a,b)=>a.d<b.d?1:-1)[0];
 
 function toast(msg,canUndo=true){$('#tMsg').textContent=msg;$('#tUndo').style.display=canUndo?'':'none';$('#toast').classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>$('#toast').classList.remove('on'),5000)}
-function addLog(pid,t,d=today(),n=''){const e={id:uid(),p:pid,t,d,n};S.log.push(e);if(t==='trasplante'){const p=plant(pid);if(p&&(!p.tras||d>p.tras))p.tras=d}save();renderAll();undo=e.id;toast(`${TYPES[t][0]} registrado`)}
-$('#tUndo').onclick=()=>{S.log=S.log.filter(e=>e.id!==undo);save();renderAll();$('#toast').classList.remove('on')};
+let undoFn=null;
+function addLog(pid,t,d=today(),n='',extra={}){const e=Object.assign({id:uid(),p:pid,t,d,n,ts:Date.now()},extra);S.log.push(e);const p=plant(pid);
+  if(t==='trasplante'&&p&&(!p.tras||d>p.tras))p.tras=d;if(t==='riego'&&p)p.pospuesto='';
+  let prodBefore=null;if(e.prod){const pr=S.productos.find(x=>x.id===e.prod);if(pr&&pr.usos!==''&&pr.usos!=null){prodBefore=[pr.id,pr.usos];pr.usos=Math.max(0,pr.usos-1)}}
+  save();renderAll();undoFn=()=>{S.log=S.log.filter(x=>x.id!==e.id);if(prodBefore){const pr=S.productos.find(x=>x.id===prodBefore[0]);if(pr)pr.usos=prodBefore[1]}};toast(`${TYPES[t][0]} registrado`)}
+$('#tUndo').onclick=()=>{if(undoFn)undoFn();undoFn=null;save();renderAll();$('#toast').classList.remove('on')};
 
-// ---------- Tiempo (Open-Meteo, gratis y sin clave) ----------
+// ---------- Riego que aprende ----------
+function askRiego(pid){const p=plant(pid);if(!p)return;
+  sheet(`<h2>Riego · ${esc(p.nombre)}</h2><p style="margin:0 0 4px">Antes de regar, toca el sustrato con un dedo. ¿Cómo estaba?</p>
+  <div class="opts"><button class="opt" data-rs="seco"><span><b>Seco</b><small>Riego ahora</small></span></button><button class="opt" data-rs="ok"><span><b>Justo, empezando a secarse</b><small>Riego ahora</small></span></button><button class="opt" data-rs="humedo"><span><b>Aún húmedo</b><small>Hoy no riego</small></span></button></div>
+  <div class="row"><button class="link" data-rs="skip">Registrar el riego sin responder</button></div><p class="note">Con tus respuestas, Nebari ajusta cada cuánto avisarte para esta planta.</p>`);
+  $('#sheet').querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{const v=b.dataset.rs;close();
+    if(v==='seco')p.adj=Math.max(.5,(p.adj||1)*.9);if(v==='humedo')p.adj=Math.min(2,(p.adj||1)*1.12);
+    if(v==='humedo'){p.pospuesto=addDays(today(),1);save();renderAll();toast('Anotado: lo vuelvo a revisar mañana',false);return}
+    addLog(pid,'riego',today(),'',v==='skip'?{}:{s:v})})}
+const adjTxt=p=>{const a=p.adj||1;if(Math.abs(a-1)<.05)return'';return a<1?`Ha aprendido que esta planta se seca antes: avisa un ${Math.round((1-a)*100)} % antes de lo normal.`:`Ha aprendido que esta planta tarda más en secarse: avisa un ${Math.round((a-1)*100)} % más tarde de lo normal.`};
+
+// ---------- Calendario ----------
+function monthEvents(p,m){const s=spOf(p),M=s.meses,ev=[];const has=k=>(M[k]||[]).includes(m);
+  if(has('flor'))ev.push(['leaf','Floración']);
+  if(has('tras')){const yrs=p.tras?dd(p.tras,today())/365:9;ev.push(['pot',`Época de trasplante${yrs>=2?' — le toca':' (si las raíces llenan la maceta)'}`])}
+  if(has('poda'))ev.push(['cut','Buena época para la poda fuerte']);
+  if(has('defol'))ev.push(['leaf','Defoliado (solo si está sano y fuerte)']);
+  if(has('alam')&&M.alam.length<12)ev.push(['wire','Buena época para alambrar']);
+  const ab=p.freq.abono?.[seasonOfM(m)]||0;
+  if(ab&&(m===3||(seasonOfM(m)!==seasonOfM(m===1?12:m-1))))ev.push(['food',`Abono cada ${ab} días esta temporada`]);
+  if(!ab&&(p.freq.abono||[]).some(v=>v)&&seasonOfM(m)!==seasonOfM(m===1?12:m-1))ev.push(['food','Deja de abonar (reposo)']);
+  if(p.lugar!=='interior'&&[12,1,2].includes(m)&&s.vive!=='interior')ev.push(['temp',`Vigila heladas: aguanta hasta unos ${s.min} °C`]);
+  if(p.lugar==='mixto'&&m===10)ev.push(['home','Métela en casa antes de que bajen las noches']);
+  if(p.lugar==='mixto'&&m===5)ev.push(['sun','Ya puede salir fuera (noches templadas)']);
+  if(s.tipo==='caduco'&&m===11)ev.push(['leaf','Cae la hoja: reduce el riego']);
+  return ev}
+const calList=(ps,m)=>ps.map(p=>[p,monthEvents(p,m)]).filter(([,e])=>e.length);
+
+// ---------- Tiempo ----------
 const WXC=c=>c===0?['Despejado','sun']:c<=3?['Nubes y claros','cloud']:c<=48?['Niebla','cloud']:c<=67||(c>=80&&c<=82)?['Lluvia','rain']:c<=77||c===85||c===86?['Nieve','snow']:c>=95?['Tormenta','bolt']:['Variable','cloud'];
 async function loadWx(force){const c=CFG.city;if(!force&&WX&&WX.city===c.name&&Date.now()-WX.t<36e5)return;
   try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=7`);
-    if(!r.ok)throw 0;const j=await r.json();WX={t:Date.now(),city:c.name,cur:j.current,daily:j.daily};dbSet('kv','wx',WX);renderHoy();notify()}
+    if(!r.ok)throw 0;const j=await r.json();WX={t:Date.now(),city:c.name,cur:j.current,daily:j.daily};dbSet('kv','wx',WX);renderHoy();renderPlantas();notify()}
   catch(e){if(!WX)$('#wx').innerHTML='<p class="note" style="margin:0">Sin conexión: no se pudo cargar el tiempo.</p>'}}
-function wxAlerts(){if(!WX)return[];const D=WX.daily,a=[];if(!D?.time)return a;
-  const min3=Math.min(...D.temperature_2m_min.slice(0,3)),max3=Math.max(...D.temperature_2m_max.slice(0,3)),rain=D.precipitation_sum[0]||0;
-  for(const p of S.plants){const s=SP[p.esp]||SP.otra;
-    if(outside(p)){if(min3<=s.min+2)a.push(`${p.nombre}: se esperan ${Math.round(min3)} °C y aguanta hasta unos ${s.min} °C. Protégelo o mételo en casa.`);
-      else if(min3<=0)a.push(`${p.nombre}: posible helada (${Math.round(min3)} °C). Protege la maceta del viento y no riegues de noche.`);
-      if(max3>=33)a.push(`${p.nombre}: calor fuerte (${Math.round(max3)} °C). Revisa el riego a diario y dale sombra por la tarde.`);
-      if(rain>=5&&status(p,'riego').due)a.push(`${p.nombre}: hoy se esperan ${Math.round(rain)} mm de lluvia; comprueba el sustrato antes de regar.`)}
-    else if(min3<=3&&p.lugar==='mixto')a.push(`${p.nombre}: noches de ${Math.round(min3)} °C; es momento de tenerlo dentro.`)}
+function wxAlerts(){if(!WX?.daily?.time)return[];const D=WX.daily,a=[];
+  const min3=Math.min(...D.temperature_2m_min.slice(0,3)),max3=Math.max(...D.temperature_2m_max.slice(0,3));
+  for(const p of S.plants){const s=spOf(p);
+    if(outside(p)){if(min3<=s.min+2)a.push(`${p.nombre}: se esperan ${Math.round(min3)} °C y aguanta hasta unos ${s.min} °C. Protégela o métela en casa.`);
+      else if(min3<=0)a.push(`${p.nombre}: posible helada (${Math.round(min3)} °C). Protege la maceta del viento.`);
+      if(max3>=33)a.push(`${p.nombre}: calor fuerte (${Math.round(max3)} °C). Revisa el riego a diario y dale sombra por la tarde.`)}
+    else if(min3<=3&&p.lugar==='mixto')a.push(`${p.nombre}: noches de ${Math.round(min3)} °C; es momento de tenerla dentro.`)}
   return a}
+const lowProds=()=>S.productos.filter(x=>x.usos!==''&&x.usos!=null&&x.usos<=2);
 
-// ---------- Avisos al abrir ----------
 async function notify(){const n=S.plants.reduce((a,p)=>a+dueOf(p).length,0);
   try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}
   const now=new Date(),[h,m]=(CFG.hour||'08:30').split(':').map(Number);
   if(!('Notification'in window)||Notification.permission!=='granted'||CFG.lastNotif===today()||now.getHours()*60+now.getMinutes()<h*60+m)return;
-  const wa=wxAlerts();if(!n&&!wa.length)return;
-  const items=S.plants.flatMap(p=>dueOf(p).map(t=>`${TYPES[t][0]} · ${p.nombre}`));
-  const body=[...items.slice(0,4),...(items.length>4?[`y ${items.length-4} más`]:[]),...wa.slice(0,2)].join('\n');
-  try{const reg=await navigator.serviceWorker?.ready;const title=n?`${n} ${n===1?'cuidado pendiente':'cuidados pendientes'}`:'Aviso del tiempo';
+  const wa=wxAlerts(),items=S.plants.flatMap(p=>dueOf(p).map(t=>`${TYPES[t][0]} · ${p.nombre}`));
+  const mesEv=now.getDate()<=7?calList(S.plants,now.getMonth()+1).flatMap(([p,e])=>e.slice(0,1).map(x=>`${cap(MES[now.getMonth()])}: ${x[1]} · ${p.nombre}`)):[];
+  if(!n&&!wa.length&&!mesEv.length)return;
+  const body=[...items.slice(0,4),...(items.length>4?[`y ${items.length-4} más`]:[]),...wa.slice(0,2),...mesEv.slice(0,2)].join('\n');
+  try{const reg=await navigator.serviceWorker?.ready;const title=n?`${n} ${n===1?'cuidado pendiente':'cuidados pendientes'}`:'Nebari';
     if(reg)await reg.showNotification(title,{body,icon:'icon-192.png',badge:'icon-192.png',tag:'diario'});else new Notification(title,{body,icon:'icon-192.png'});
     CFG.lastNotif=today();saveCfg()}catch(e){}}
 
-// ---------- Pantallas ----------
+// ---------- Pantalla Hoy ----------
 const taskRow=(p,t)=>{const st=status(p,t);return `<div class="task"><span class="ico">${ic(TYPES[t][1])}</span><div><b>${TYPES[t][0]}</b><span class="st ${st.cls}">${esc(st.txt)}</span>${st.iv?`<div class="bar"><i class="${st.due?'due':''}" style="width:${st.pct}%"></i></div>`:''}<button class="link" data-other="${t}" data-p="${esc(p.id)}">Otra fecha o nota</button></div><button class="btn${st.due?'':' ghost'}" data-done="${t}" data-p="${esc(p.id)}">Hecho</button></div>`};
 function renderWx(){if(!WX){$('#wx').innerHTML='<p class="note" style="margin:0">Cargando el tiempo…</p>';return}
   const c=WX.cur,D=WX.daily,[t,i]=WXC(c.weather_code);
   $('#wx').innerHTML=`<div class="wxh"><span class="ico">${ic(i)}</span><div><b>${Math.round(c.temperature_2m)} °C · ${t}</b><span class="st">${esc(WX.city)} · humedad ${c.relative_humidity_2m}%</span></div></div>
   <div class="days">${D.time.map((d,k)=>`<div><small>${k?DIA[pd(d).getDay()].slice(0,3):'Hoy'}</small>${ic(WXC(D.weather_code[k])[1])}<b>${Math.round(D.temperature_2m_max[k])}°</b><small>${Math.round(D.temperature_2m_min[k])}°</small></div>`).join('')}</div>`}
-function renderHoy(){const d=new Date(),s=season();
+function renderHoy(){const d=new Date(),s=season(),m=d.getMonth()+1;
   $('#hDate').textContent=`${DIA[d.getDay()]}, ${fdate(today())}`;$('#tSeason').textContent=SEAS[s];
-  const n=S.plants.reduce((a,p)=>a+dueOf(p).length,0),wa=wxAlerts();
-  $('#alerts').innerHTML=wa.length?`<div class="card alert"><h3>${ic('bell').replace('<svg','<svg width="18" height="18" style="vertical-align:-3px;margin-right:6px"')}Avisos del tiempo</h3><ul style="margin:0;padding-left:20px">${wa.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
+  const n=S.plants.reduce((a,p)=>a+dueOf(p).length,0),wa=wxAlerts(),lp=lowProds();
+  $('#alerts').innerHTML=(wa.length?`<div class="card alert"><h3>Avisos del tiempo</h3><ul style="margin:0;padding-left:20px">${wa.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+
+    (lp.length?`<div class="card alert"><h3>Se está acabando</h3><ul style="margin:0;padding-left:20px">${lp.map(x=>`<li>${esc(x.nombre)}: ${x.usos} ${x.usos===1?'uso':'usos'}</li>`).join('')}</ul></div>`:'');
   renderWx();
   if(!S.plants.length){$('#hBig').textContent='Bienvenido';$('#hSub').textContent='Añade tu primera planta para empezar.';
-    $('#hoyList').innerHTML=`<div class="card"><h2>Empieza por tu primer bonsái</h2><p style="margin:0 0 4px">Te haré unas preguntas sobre la planta (especie, dónde está, luz, maceta…) y calcularé cada cuánto toca regar, abonar y pinzar.</p><div class="row"><button class="btn wide" data-add="1">Añadir planta</button></div></div>`}
+    $('#hoyList').innerHTML=`<div class="card"><h2>Empieza por tu primer bonsái</h2><p style="margin:0 0 4px">Te haré unas preguntas (especie, dónde está, luz, maceta, abono…) y calcularé cada cuánto toca regar, abonar y pinzar. Si no sabes la especie, la IA puede reconocerla con una foto.</p><div class="row"><button class="btn wide" data-add="1">Añadir planta</button></div></div>`;$('#mes').innerHTML='';}
   else{$('#hBig').textContent=n?`${n} ${n===1?'cuidado pendiente':'cuidados pendientes'}`:'Todo al día';
     $('#hSub').textContent=`${S.plants.length} ${S.plants.length===1?'planta':'plantas'} · ${SEAS[s].toLowerCase()}`;
-    $('#hoyList').innerHTML=S.plants.map(p=>{const due=dueOf(p);return `<div class="card"><div class="ph"><h3 style="margin:0">${esc(p.nombre)}</h3><button class="link" data-open="${esc(p.id)}">Ver ficha</button></div>${due.length?due.map(t=>taskRow(p,t)).join(''):'<p class="st ok" style="margin:4px 0 0">Nada pendiente hoy.</p>'}</div>`}).join('')}
+    $('#hoyList').innerHTML=S.plants.map(p=>{const due=dueOf(p);return `<div class="card"><div class="ph"><h3 style="margin:0">${esc(p.nombre)}</h3><button class="link" data-open="${esc(p.id)}">Ver ficha</button></div>${due.length?due.map(t=>taskRow(p,t)).join(''):'<p class="st ok" style="margin:4px 0 0">Nada pendiente hoy.</p>'}</div>`}).join('');
+    const cl=calList(S.plants,m);
+    $('#mes').innerHTML=`<h2>${d.getDate()<=7?'Empieza '+MES[m-1]+': esto toca':'Este mes, en '+MES[m-1]}</h2>${cl.length?cl.map(([p,e])=>`<div class="evp"><b>${esc(p.nombre)}</b><ul class="evl">${e.map(([i,t])=>`<li>${ic(i)}<span>${esc(t)}</span></li>`).join('')}</ul></div>`).join(''):'<p class="note" style="margin:0">Sin trabajos especiales este mes.</p>'}<div class="row" style="margin-top:8px"><a class="link" href="#taller">Ver el calendario del año</a></div>`}
   const[h,li]=TIPS[s];$('#tip').innerHTML=`<h3>${h}</h3><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`}
 
-function renderPlantas(){$('#pList').innerHTML=S.plants.length?S.plants.map(p=>{const n=dueOf(p).length,s=SP[p.esp]||SP.otra;
-  return `<button class="pc" data-open="${esc(p.id)}"><span class="thumb">${cover(p)}</span><span><b>${esc(p.nombre)}</b><small>${esc(p.esp==='otra'&&p.espTxt?p.espTxt:s.n)} · ${p.lugar==='exterior'?'exterior':p.lugar==='mixto'?'dentro y fuera':'interior'}</small></span><span class="badge ${n?'due':''}">${n?n+' pendiente'+(n>1?'s':''):'Al día'}</span></button>`}).join(''):'<div class="card empty">Aún no tienes plantas. Pulsa “Añadir”.</div>';hydratePhotos($('#pList'))}
+function renderPlantas(){$('#pList').innerHTML=S.plants.length?S.plants.map(p=>{const n=dueOf(p).length;
+  return `<button class="pc" data-open="${esc(p.id)}"><span class="thumb">${cover(p)}</span><span><b>${esc(p.nombre)}</b><small>${esc(spName(p))} · ${p.lugar==='exterior'?'exterior':p.lugar==='mixto'?'dentro y fuera':'interior'}</small></span><span class="badge ${n?'due':''}">${n?n+' pendiente'+(n>1?'s':''):'Al día'}</span></button>`}).join(''):'<div class="card empty">Aún no tienes plantas. Pulsa “Añadir”.</div>';hydratePhotos($('#pList'))}
 
+// ---------- Ficha de planta ----------
+const PTABS=[['cuidados','Cuidados'],['necesidades','Necesidades'],['historial','Historial'],['fotos','Fotos'],['medidas','Medidas'],['diario','Diario'],['editar','Editar']];
+function chart(pts,unit,color){if(pts.length<2)return'<p class="note" style="margin:0">Añade al menos dos medidas para ver la gráfica.</p>';
+  const W=320,H=140,L=34,R=10,T=12,B=24,xs=pts.map(p=>pd(p[0]).getTime()),ys=pts.map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),yl=y0-(y1-y0||1)*.15,yh=y1+(y1-y0||1)*.15;
+  const X=t=>L+(t-x0)/((x1-x0)||1)*(W-L-R),Y=v=>T+(1-(v-yl)/((yh-yl)||1))*(H-T-B);
+  const path=pts.map((p,i)=>`${i?'L':'M'}${X(xs[i]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución en ${unit}"><g class="ax"><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}"/><text x="${L-6}" y="${Y(y1)+4}" text-anchor="end">${y1}</text><text x="${L-6}" y="${Y(y0)+4}" text-anchor="end">${y0}</text><text x="${L}" y="${H-6}">${fdate(pts[0][0])}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${fdate(pts[pts.length-1][0])}</text></g><path d="${path}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${X(xs[i]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4" fill="${color}"/>`).join('')}</svg>`}
+function potAdvice(p){const s=spOf(p),m=lastMed(p.id),t=GEN.maceta[s.tipo]||GEN.maceta.perenne;let x=t;
+  if(m&&m.alt&&m.gro)x+=` Para tu árbol (${m.alt} cm de alto, tronco de ${m.gro} cm): maceta ovalada o rectangular de unos ${Math.round(m.alt*2/3)} cm de largo (o redonda de ~${Math.round(m.alt/3)} cm) y unos ${m.gro} cm de profundidad${s.tipo==='flor'||p.esp==='arceTri'?', algo más si puedes':''}.`;
+  else x+=' Añade su altura y el grosor del tronco en “Medidas” y te calculo el tamaño ideal.';return x}
 function renderPlanta(){const p=plant(cur);if(!p){$('#pv').innerHTML='<div class="empty">Esta planta ya no existe.</div>';return}
-  const s=SP[p.esp]||SP.otra,w=warns(p);
-  let h=`<div class="ph" style="margin-bottom:12px"><button class="btn ghost" data-go="plantas" aria-label="Volver">${ic('back')}</button><div style="flex:1"><h2 style="margin:0">${esc(p.nombre)}</h2><div class="note" style="margin:2px 0 0">${esc(p.esp==='otra'&&p.espTxt?p.espTxt:s.n+(s.lat?' · '+s.lat:''))}</div></div><span class="thumb" style="width:52px;height:52px">${cover(p)}</span></div>
-  <div class="tabs">${[['cuidados','Cuidados'],['necesidades','Necesidades'],['historial','Historial'],['fotos','Fotos'],['editar','Editar']].map(([k,n])=>`<button class="${ptab===k?'on':''}" data-pt="${k}">${n}</button>`).join('')}</div>`;
+  const s=spOf(p),w=warns(p);
+  let h=`<div class="ph" style="margin-bottom:12px"><button class="btn ghost" data-go="plantas" aria-label="Volver">${ic('back')}</button><div style="flex:1"><h2 style="margin:0">${esc(p.nombre)}</h2><div class="note" style="margin:2px 0 0">${esc(spName(p)+(p.esp!=='otra'&&s.lat?' · '+s.lat:''))}</div></div><span class="thumb" style="width:52px;height:52px">${cover(p)}</span></div>
+  <div class="tabs">${PTABS.map(([k,n])=>`<button class="${ptab===k?'on':''}" data-pt="${k}">${n}</button>`).join('')}</div>`;
   if(ptab==='cuidados'){h+=(w.length?`<div class="card alert"><h3>Atención</h3><ul style="margin:0;padding-left:20px">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+
-    `<div class="card"><h2>Lo que toca</h2>${tasksOf(p).map(t=>taskRow(p,t)).join('')}</div><div class="card"><h2>Registrar otro cuidado</h2><div class="grid">${['poda','alambrado','trasplante','defoliado','tratamiento','nota'].map(t=>`<button class="btn ghost" data-other="${t}" data-p="${esc(p.id)}">${ic(TYPES[t][1])}${TYPES[t][0]}</button>`).join('')}</div></div>`}
-  else if(ptab==='necesidades'){const it=[['sun','Luz',s.luz],['drop','Riego',s.agua],['food','Abono',s.ab],['cut','Poda y pinzado',s.poda],['pot','Trasplante',s.tras+(p.tras?` Último: ${fdate(p.tras)} de ${pd(p.tras).getFullYear()}.`:'')],['temp','Temperatura mínima',`Unos ${s.min} °C.`],['bug','Plagas habituales',s.plag]];
-    h+=`<div class="card"><div class="needs">${it.map(([i,t,x])=>`<div class="need"><span class="ico">${ic(i)}</span><div><b>${t}</b>${esc(x)}</div></div>`).join('')}</div></div>
-    <div class="card"><h2>Ahora, en ${SEAS[season()].toLowerCase()}</h2><table class="sum"><tbody>${tasksOf(p).map(t=>{const v=p.freq[t][season()];return `<tr><td>${TYPES[t][0]}</td><td>${v?'cada '+v+' días':'en pausa'}</td></tr>`}).join('')}</tbody></table>
-    <p class="note">Tu planta: ${p.lugar==='exterior'?'en exterior':p.lugar==='mixto'?'fuera en verano, dentro en invierno':'en interior'}, luz ${({sol:'con sol directo',indirecta:'indirecta abundante',poca:'escasa'})[p.luz]||'—'}, maceta ${({peq:'pequeña',med:'mediana',gra:'grande'})[p.maceta]||'—'}.</p></div>
-    <div class="row" style="margin:0"><button class="btn ghost wide" data-askp="${esc(p.id)}">${ic('star')} Preguntar a la IA sobre esta planta</button></div>`}
-  else if(ptab==='historial'){const L=S.log.filter(e=>e.p===p.id),days=[...Array(30)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-29+i);return ymd(d)});
+    `<div class="card"><h2>Lo que toca</h2>${tasksOf(p).map(t=>taskRow(p,t)).join('')}</div><div class="card"><h2>Registrar otro cuidado</h2><div class="grid">${['poda','alambrado','trasplante','defoliado','tratamiento','nota'].map(t=>`<button class="btn ghost" data-other="${t}" data-p="${esc(p.id)}">${ic(TYPES[t][1])}${TYPES[t][0]}</button>`).join('')}</div></div>
+    <div class="row" style="margin:0"><button class="btn ghost wide" data-diag="${esc(p.id)}">${ic('med')} ¿Ves algo raro? Diagnóstico guiado</button></div>`}
+  else if(ptab==='necesidades'){const it=[['sun','Luz y ubicación',s.luz],['drop','Riego',s.agua+(adjTxt(p)?' '+adjTxt(p):'')],['food','Abono',s.ab+' '+GEN.npk],['cut','Poda y pinzado',s.poda],['wire','Alambrado',s.alam],['pot','Trasplante',s.tras+(p.tras?` Último: ${fdateY(p.tras)}.`:'')],['box','Sustrato',s.sust+' '+GEN.secoBcn],['pot','Maceta',potAdvice(p)],['temp','Temperatura mínima',`Unos ${s.min} °C.`],['bug','Plagas y enfermedades',s.plag]];
+    h+=`<div class="card"><h2>Lo que necesita</h2><div class="needs">${it.map(([i,t,x])=>`<div class="need"><span class="ico">${ic(i)}</span><div><b>${t}</b>${esc(x)}</div></div>`).join('')}</div>
+    <p class="note">Fuente: <a href="${esc(s.src)}" target="_blank" rel="noopener">guía de ${esc(s.n)} de Bonsai Empire</a>, adaptada al clima mediterráneo.</p></div>
+    <div class="row" style="margin:0 0 14px"><button class="btn wide" data-more="${esc(p.id)}">${ic('star')} Ampliar con IA: productos concretos y más info</button></div>
+    <div class="card"><h2>Ahora, en ${SEAS[season()].toLowerCase()}</h2><table class="sum"><tbody>${tasksOf(p).map(t=>{const v=effIv(p,t);return `<tr><td>${TYPES[t][0]}</td><td>${v?'cada '+v+' días':'en pausa'}</td></tr>`}).join('')}</tbody></table></div>
+    <div class="card"><h2>Su año</h2>${[...Array(12)].map((_,i)=>{const m=i+1,e=monthEvents(p,m);return e.length?`<div class="evp${m===new Date().getMonth()+1?' now':''}"><b>${cap(MES[i])}</b><ul class="evl">${e.map(([k,t])=>`<li>${ic(k)}<span>${esc(t)}</span></li>`).join('')}</ul></div>`:''}).join('')}</div>`}
+  else if(ptab==='historial'){const L=S.log.filter(e=>e.p===p.id),days=[...Array(30)].map((_,i)=>addDays(today(),i-29));
     const used=['todo',...Object.keys(TYPES).filter(t=>L.some(e=>e.t===t))],F=L.filter(e=>filt==='todo'||e.t===filt).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
     h+=`<div class="card"><h2>Últimos 30 días</h2><div class="strip">${days.map(d=>`<i class="${L.some(e=>e.t==='riego'&&e.d===d)?'r':''} ${L.some(e=>e.t==='abono'&&e.d===d)?'a':''}"></i>`).join('')}</div>
     <div class="legend"><span style="--c:#4f97c9">Riego</span><span style="--c:var(--pot)">Abono</span><span>${L.filter(e=>e.t==='riego'&&dd(e.d,today())<30).length} riegos en 30 días</span></div></div>
     <div class="chips">${used.map(t=>`<button class="${filt===t?'on':''}" data-f="${t}">${t==='todo'?'Todo':TYPES[t][0]}</button>`).join('')}</div><div class="card">`;
     if(!F.length)h+='<div class="empty">Aún no hay cuidados registrados.</div>';
-    else{let m='';for(const e of F){const k=e.d.slice(0,7);if(k!==m){m=k;const d=pd(e.d),mm=MES[d.getMonth()];h+=`<div class="month">${mm[0].toUpperCase()+mm.slice(1)} ${d.getFullYear()}</div>`}
-      h+=`<div class="entry"><span class="ico">${ic(TYPES[e.t]?.[1]||'note')}</span><div><b>${esc(TYPES[e.t]?.[0]||e.t)}</b><small>${fdate(e.d)}${e.n?' · '+esc(e.n):''}</small></div><button class="x" aria-label="Borrar" data-del="${esc(e.id)}">${ic('x')}</button></div>`}}
+    else{let m='';for(const e of F){const k=e.d.slice(0,7);if(k!==m){m=k;const d=pd(e.d);h+=`<div class="month">${cap(MES[d.getMonth()])} ${d.getFullYear()}</div>`}
+      const pr=e.prod?S.productos.find(x=>x.id===e.prod):null,ex=[e.s?({seco:'sustrato seco',ok:'sustrato justo'})[e.s]:'',pr?pr.nombre:'',e.n].filter(Boolean).join(' · ');
+      h+=`<div class="entry"><span class="ico">${ic(TYPES[e.t]?.[1]||'note')}</span><div><b>${esc(TYPES[e.t]?.[0]||e.t)}</b><small>${fdate(e.d)}${ex?' · '+esc(ex):''}</small></div><button class="x" aria-label="Borrar" data-del="${esc(e.id)}">${ic('x')}</button></div>`}}
     h+='</div>'}
   else if(ptab==='fotos'){const F=S.fotos.filter(f=>f.p===p.id).sort((a,b)=>a.d<b.d?1:-1);
-    h+=`<div class="card"><p class="note" style="margin:0 0 12px">Haz una foto cada mes desde el mismo ángulo para ver cómo evoluciona.</p><label class="btn" style="margin:0;color:var(--on)">${ic('cam')} Añadir foto<input type="file" accept="image/*" id="fIn" hidden></label><p class="note" id="fMsg"></p></div>
+    h+=`<div class="card"><p class="note" style="margin:0 0 12px">Haz una foto cada mes desde el mismo ángulo para ver cómo evoluciona.</p><div class="row" style="margin:0"><label class="btn" style="margin:0;color:var(--on)">${ic('cam')} Añadir foto<input type="file" accept="image/*" id="fIn" hidden></label>${F.length>1?`<button class="btn ghost" data-cmp="1">Comparar</button><button class="btn ghost" data-lapse="1">Ver evolución</button>`:''}</div><p class="note" id="fMsg"></p></div>
     <div class="photos">${F.length?F.map(f=>`<button data-ph="${esc(f.id)}">${imgTag(f.id,'Foto del '+fdate(f.d))}<span>${fdate(f.d)}</span></button>`).join(''):'<div class="empty" style="grid-column:1/-1">Todavía no hay fotos.</div>'}</div>`}
+  else if(ptab==='medidas'){const M=S.medidas.filter(m=>m.p===p.id).sort((a,b)=>a.d<b.d?-1:1);
+    h+=`<div class="card"><h2>Nueva medida</h2><div class="g3"><div><label for="mD">Fecha</label><input type="date" id="mD" value="${today()}" max="${today()}"></div><div><label for="mA">Altura (cm)</label><input id="mA" inputmode="decimal" placeholder="25"></div><div><label for="mG">Grosor tronco (cm)</label><input id="mG" inputmode="decimal" placeholder="3,5"></div></div>
+    <label for="mC">Anchura de la copa (cm, opcional)</label><input id="mC" inputmode="decimal"><p class="note">Mide la altura desde el borde de la maceta y el grosor del tronco justo encima de las raíces.</p><div class="row"><button class="btn" id="mOk">Guardar medida</button></div></div>
+    <div class="card"><h2>Altura</h2>${chart(M.filter(m=>m.alt).map(m=>[m.d,m.alt]),'cm','var(--leaf)')}</div>
+    <div class="card"><h2>Grosor del tronco</h2>${chart(M.filter(m=>m.gro).map(m=>[m.d,m.gro]),'cm','var(--pot)')}</div>
+    ${M.length?`<div class="card"><h2>Registro</h2>${[...M].reverse().map(m=>`<div class="entry"><span class="ico">${ic('ruler')}</span><div><b>${fdateY(m.d)}</b><small>${[m.alt?'altura '+m.alt+' cm':'',m.gro?'tronco '+m.gro+' cm':'',m.cop?'copa '+m.cop+' cm':''].filter(Boolean).join(' · ')}</small></div><button class="x" aria-label="Borrar" data-delm="${esc(m.id)}">${ic('x')}</button></div>`).join('')}</div>`:''}`}
+  else if(ptab==='diario'){const D=S.diario.filter(x=>x.p===p.id).sort((a,b)=>a.d<b.d?1:-1);
+    h+=`<div class="card"><h2>Diseño</h2><label for="dE">Estilo</label><select id="dE">${ESTILOS.map(e=>`<option ${p.estilo===e?'selected':''}>${e}</option>`).join('')}</select>
+    <label>Objetivos</label><div id="objs">${p.objetivos.length?p.objetivos.map(o=>`<div class="obj"><input type="checkbox" data-obj="${esc(o.id)}" ${o.done?'checked':''} aria-label="Cumplido"><span class="${o.done?'done':''}">${esc(o.t)}</span><button class="x" data-delo="${esc(o.id)}" aria-label="Borrar">${ic('x')}</button></div>`).join(''):'<p class="note" style="margin:0">Por ejemplo: engordar el tronco, crear una copa más densa, mejorar el nebari…</p>'}</div>
+    <div style="display:flex;gap:8px;margin-top:8px"><input id="oIn" placeholder="Nuevo objetivo"><button class="btn" id="oOk">Añadir</button></div><p class="note">La IA tiene en cuenta el estilo y los objetivos al responderte.</p></div>
+    <div class="card"><h2>Diario</h2><textarea id="jIn" rows="3" placeholder="Qué has observado o hecho hoy, ideas para el diseño…"></textarea><div class="row"><button class="btn" id="jOk">Guardar entrada</button></div>
+    ${D.map(x=>`<div class="entry"><span class="ico">${ic('book')}</span><div><b>${fdateY(x.d)}</b><small style="white-space:pre-wrap">${esc(x.t)}</small></div><button class="x" data-delj="${esc(x.id)}" aria-label="Borrar">${ic('x')}</button></div>`).join('')}</div>`}
   else{h+=`<div class="card"><h2>Ficha</h2><label for="eN">Nombre</label><input id="eN" value="${esc(p.nombre)}"><label for="eU">Dónde está exactamente</label><input id="eU" value="${esc(p.ubic||'')}" placeholder="Ventana del salón"><label for="eO">Notas</label><textarea id="eO" rows="3">${esc(p.notas||'')}</textarea>
     <div class="sw"><span>Tiene alambre puesto</span><input type="checkbox" id="eW" ${p.alambre?'checked':''}></div><div class="row"><button class="btn ghost" data-redo="1">Responder de nuevo las preguntas</button></div></div>
-    <div class="card"><h2>Frecuencias (días)</h2><p class="note" style="margin:0 0 8px">0 = no se hace en esa estación. Riega siempre cuando la capa superior del sustrato esté seca: la frecuencia es orientativa.</p>
+    <div class="card"><h2>Frecuencias base (días)</h2><p class="note" style="margin:0 0 8px">0 = no se hace en esa estación. El riego se ajusta además con lo que aprende de tus respuestas y con el tiempo.</p>
     <div class="scroll"><table><thead><tr><th>Cuidado</th><th>Prim.</th><th>Ver.</th><th>Oto.</th><th>Inv.</th></tr></thead><tbody>${TASKS.map(t=>`<tr><td>${TYPES[t][0]}</td>${[0,1,2,3].map(i=>`<td><input type="number" min="0" max="365" inputmode="numeric" data-fq="${t}" data-i="${i}" value="${p.freq[t]?.[i]??0}" aria-label="${TYPES[t][0]} ${SEAS[i]}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <div class="row"><button class="btn ghost" data-recalc="1">Recalcular recomendadas</button></div></div>
+    <div class="row"><button class="btn ghost" data-recalc="1">Recalcular recomendadas</button>${Math.abs((p.adj||1)-1)>.04?'<button class="btn ghost" data-readj="1">Olvidar lo aprendido del riego</button>':''}</div></div>
     <div class="row"><button class="btn warn" data-delp="1">Eliminar planta</button></div>`}
   $('#pv').innerHTML=h;hydratePhotos($('#pv'));
   const fi=$('#fIn');if(fi)fi.onchange=upload;
   if(ptab==='editar'){[['eN','nombre'],['eU','ubic'],['eO','notas']].forEach(([i,k])=>$('#'+i).addEventListener('change',e=>{p[k]=e.target.value.trim()||(k==='nombre'?p.nombre:'');save();renderPlantas();renderHoy()}));
     $('#eW').onchange=e=>{p.alambre=e.target.checked;p.freq.alambre=p.alambre?[14,14,21,30]:[0,0,0,0];save();renderPlanta()};
-    $('#pv').querySelectorAll('[data-fq]').forEach(i=>i.addEventListener('change',()=>{p.freq[i.dataset.fq][+i.dataset.i]=Math.max(0,Math.min(365,parseInt(i.value)||0));save();renderHoy();renderPlantas()}))}}
+    $('#pv').querySelectorAll('[data-fq]').forEach(i=>i.addEventListener('change',()=>{p.freq[i.dataset.fq][+i.dataset.i]=Math.max(0,Math.min(365,parseInt(i.value)||0));save();renderHoy();renderPlantas()}))}
+  if(ptab==='medidas')$('#mOk').onclick=()=>{const a=num($('#mA').value),g=num($('#mG').value),c=num($('#mC').value);if(a==null&&g==null){toast('Escribe al menos la altura o el grosor',false);return}
+    S.medidas.push({id:uid(),p:p.id,d:$('#mD').value||today(),alt:a,gro:g,cop:c});save();renderPlanta();toast('Medida guardada',false)};
+  if(ptab==='diario'){$('#dE').onchange=e=>{p.estilo=e.target.value;save()};
+    const addO=()=>{const t=$('#oIn').value.trim();if(!t)return;p.objetivos.push({id:uid(),t,done:false});save();renderPlanta()};$('#oOk').onclick=addO;$('#oIn').onkeydown=e=>{if(e.key==='Enter')addO()};
+    $('#pv').querySelectorAll('[data-obj]').forEach(c=>c.onchange=()=>{const o=p.objetivos.find(x=>x.id===c.dataset.obj);if(o){o.done=c.checked;save();renderPlanta()}});
+    $('#jOk').onclick=()=>{const t=$('#jIn').value.trim();if(!t)return;S.diario.push({id:uid(),p:p.id,d:today(),t});save();renderPlanta()}}}
 
-// ---------- Alta de planta: preguntas paso a paso ----------
+// ---------- Alta de planta ----------
 const STEPS=[
 {q:'¿Cómo se llama tu planta?',sub:'Un nombre para reconocerla, por ejemplo “Ficus del salón”.',f:'nombre',type:'text'},
-{q:'¿Qué especie es?',sub:'Si no lo sabes, elige “Otra” y pregunta luego a la IA con una foto.',f:'esp',opts:Object.entries(SP).map(([k,s])=>[k,s.n,s.lat])},
-{q:'¿Dónde vive?',f:'lugar',opts:[['interior','Dentro de casa'],['exterior','Fuera','Terraza, balcón o jardín'],['mixto','Fuera en verano, dentro en invierno']]},
+{q:'¿Qué especie es?',sub:'Si no lo sabes, haz una foto y la IA la reconoce.',f:'esp',opts:Object.entries(SP).map(([k,s])=>[k,s.n,s.lat])},
+{q:'¿Dónde vive?',f:'lugar',opts:[['interior','Dentro de casa'],['exterior','Fuera','Terraza, balcón o jardín'],['mixto','Fuera en la época cálida, dentro en invierno']]},
 {q:'¿Cuánta luz recibe?',f:'luz',opts:[['sol','Sol directo varias horas'],['indirecta','Mucha luz, sin sol directo','Junto a una ventana luminosa'],['poca','Poca luz','Lejos de la ventana o habitación oscura']]},
 {q:'¿Qué tamaño tiene la maceta?',sub:'Las macetas pequeñas se secan antes.',f:'maceta',opts:[['peq','Pequeña','Menos de 15 cm'],['med','Mediana','15–30 cm'],['gra','Grande','Más de 30 cm']]},
-{q:'¿En qué sustrato está?',f:'sust',opts:[['bonsai','Sustrato de bonsái','Akadama, pómice, grava volcánica'],['univ','Tierra universal','La de cualquier planta'],['nose','No lo sé']]},
+{q:'¿En qué sustrato está?',f:'sust',opts:[['bonsai','Sustrato de bonsái','Akadama, pómice, lava, kanuma…'],['univ','Tierra universal','La de cualquier planta'],['nose','No lo sé']]},
+{q:'¿Qué abono usas o vas a usar?',sub:'Así calculo cada cuánto avisarte.',f:'abono',opts:[['liq','Líquido','Se mezcla con el agua de riego'],['sol','Sólido orgánico','Bolitas o granulado sobre el sustrato'],['no','Aún no tengo','Te aviso como si fuera líquido']]},
 {q:'Un poco de historia',sub:'Si no lo sabes, déjalo en blanco.',type:'hist'},
 {q:'Así queda tu planta',type:'sum'}];
-function startWizard(p){W={step:0,edit:p?.id||null,a:p?{nombre:p.nombre,esp:p.esp,espTxt:p.espTxt||'',lugar:p.lugar,luz:p.luz,maceta:p.maceta,sust:p.sust,adq:p.adq||'',tras:p.tras||'',alambre:!!p.alambre}:{nombre:'',esp:'',espTxt:'',lugar:'',luz:'',maceta:'',sust:'',adq:'',tras:'',alambre:false}};location.hash='alta';renderWizard()}
+function startWizard(p){W={step:0,edit:p?.id||null,id:null,a:p?{nombre:p.nombre,esp:p.esp,espTxt:p.espTxt||'',lugar:p.lugar,luz:p.luz,maceta:p.maceta,sust:p.sust,abono:p.abono||'liq',adq:p.adq||'',tras:p.tras||'',alambre:!!p.alambre}:{nombre:'',esp:'',espTxt:'',lugar:'',luz:'',maceta:'',sust:'',abono:'',adq:'',tras:'',alambre:false}};location.hash='alta';renderWizard()}
 function renderWizard(){if(!W){$('#wz').innerHTML='';return}const st=STEPS[W.step],a=W.a;
   let h=`<div class="prog"><i style="width:${(W.step+1)/STEPS.length*100}%"></i></div><div class="qn">Pregunta ${W.step+1} de ${STEPS.length}</div><h2 class="wq">${st.q}</h2>${st.sub?`<p class="note" style="margin:0">${st.sub}</p>`:''}`;
   if(st.type==='text')h+=`<input id="wIn" style="margin-top:16px" value="${esc(a.nombre)}" placeholder="Mi ficus" maxlength="40">`;
-  else if(st.opts){h+=`<div class="opts">${st.opts.map(([v,t,s])=>`<button class="opt ${a[st.f]===v?'on':''}" data-ch="${st.f}" data-val="${v}"><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></button>`).join('')}</div>`;
-    if(st.f==='esp'&&a.esp==='otra')h+=`<label for="wEsp">¿Cuál es? (opcional)</label><input id="wEsp" value="${esc(a.espTxt)}" placeholder="Azalea, buganvilla…">`}
+  else if(st.opts){if(st.f==='esp')h+=`<div class="card tip" style="margin:14px 0 0"><label class="btn" style="margin:0;color:var(--on)">${ic('cam')} Identificar con una foto<input type="file" accept="image/*" id="wPh" hidden></label><p class="note" id="wIdM">${W.id?esc(W.id):'Necesita la clave de Gemini (Ajustes → IA).'}</p></div>`;
+    h+=`<div class="opts">${st.opts.map(([v,t,s])=>`<button class="opt ${a[st.f]===v?'on':''}" data-ch="${st.f}" data-val="${v}"><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></button>`).join('')}</div>`;
+    if(st.f==='esp'&&a.esp==='otra')h+=`<label for="wEsp">¿Cuál es? (opcional)</label><input id="wEsp" value="${esc(a.espTxt)}" placeholder="Pistacia, acer campestre…">`}
   else if(st.type==='hist')h+=`<label for="wA">¿Desde cuándo la tienes?</label><input type="date" id="wA" value="${a.adq}" max="${today()}"><label for="wT">Último trasplante</label><input type="date" id="wT" value="${a.tras}" max="${today()}"><div class="sw"><span>¿Tiene alambre puesto ahora?</span><input type="checkbox" id="wW" ${a.alambre?'checked':''}></div>`;
   else{const f=calcFreq(a),w=warns(Object.assign({},a,{freq:f})),s=SP[a.esp]||SP.otra;
-    h+=`<div class="card" style="margin-top:16px"><h3>${esc(a.nombre)}</h3><p class="note" style="margin:0 0 8px">${esc(a.esp==='otra'&&a.espTxt?a.espTxt:s.n)} · frecuencias calculadas para tu planta</p><table class="sum"><thead><tr><th>Cuidado</th><th>Prim.</th><th>Ver.</th><th>Oto.</th><th>Inv.</th></tr></thead><tbody>${TASKS.filter(t=>f[t].some(v=>v)).map(t=>`<tr><td>${TYPES[t][0]}</td>${f[t].map(v=>`<td>${v||'—'}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="note">Días entre cada cuidado. Podrás cambiarlos en “Editar”.</p></div>`+
+    h+=`<div class="card" style="margin-top:16px"><h3>${esc(a.nombre)}</h3><p class="note" style="margin:0 0 8px">${esc(a.esp==='otra'&&a.espTxt?a.espTxt:s.n)} · frecuencias calculadas para tu planta</p><table class="sum"><thead><tr><th>Cuidado</th><th>Prim.</th><th>Ver.</th><th>Oto.</th><th>Inv.</th></tr></thead><tbody>${TASKS.filter(t=>f[t].some(v=>v)).map(t=>`<tr><td>${TYPES[t][0]}</td>${f[t].map(v=>`<td>${v||'—'}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="note">Días entre cada cuidado. El riego se irá ajustando con tus respuestas.</p></div>`+
     (w.length?`<div class="card alert"><h3>Ten en cuenta</h3><ul style="margin:0;padding-left:20px">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')}
   h+=`<div class="row"><button class="btn ghost" id="wBack">${W.step?'Atrás':'Cancelar'}</button><button class="btn" id="wNext" style="flex:1">${W.step===STEPS.length-1?(W.edit?'Guardar cambios':'Añadir planta'):'Siguiente'}</button></div>`;
   $('#wz').innerHTML=h;$('#wNext').disabled=!valid();
   const wi=$('#wIn');if(wi){wi.focus();wi.oninput=()=>{a.nombre=wi.value;$('#wNext').disabled=!valid()};wi.onkeydown=e=>{if(e.key==='Enter'&&valid())next()}}
   const we=$('#wEsp');if(we)we.oninput=()=>a.espTxt=we.value.trim();
+  const wp=$('#wPh');if(wp)wp.onchange=identify;
   if(st.type==='hist'){$('#wA').onchange=e=>a.adq=e.target.value;$('#wT').onchange=e=>a.tras=e.target.value;$('#wW').onchange=e=>a.alambre=e.target.checked}
   $('#wBack').onclick=()=>{if(W.step){W.step--;renderWizard()}else{const e=W.edit;W=null;if(e){cur=e;location.hash='planta'}else location.hash=S.plants.length?'plantas':'hoy'}};
   $('#wNext').onclick=next}
 function valid(){const st=STEPS[W.step];return st.type==='text'?W.a.nombre.trim().length>0:st.opts?!!W.a[st.f]:true}
 function next(){if(!valid())return;if(W.step<STEPS.length-1){W.step++;renderWizard();scrollTo(0,0);return}
   const a=W.a,freq=calcFreq(a);let p;
-  if(W.edit){p=plant(W.edit);Object.assign(p,a,{nombre:a.nombre.trim(),freq})}else{p=Object.assign({id:uid(),creada:today(),ubic:'',notas:''},a,{nombre:a.nombre.trim(),freq});S.plants.push(p)}
+  if(W.edit){p=plant(W.edit);Object.assign(p,a,{nombre:a.nombre.trim(),freq})}else{p=Object.assign({id:uid(),creada:today(),ubic:'',notas:'',adj:1,objetivos:[],estilo:ESTILOS[0]},a,{nombre:a.nombre.trim(),freq});S.plants.push(p)}
   if(a.tras&&!S.log.some(e=>e.p===p.id&&e.t==='trasplante'&&e.d===a.tras))S.log.push({id:uid(),p:p.id,t:'trasplante',d:a.tras,n:''});
+  if(W.photo){const id=uid();dbSet('photos',id,W.photo);S.fotos.push({id,p:p.id,d:today(),n:'Foto del alta'})}
   W=null;save();cur=p.id;ptab='cuidados';renderAll();location.hash='planta';toast(`${p.nombre} guardada`,false)}
+async function identify(e){const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(!CFG.key){$('#wIdM').textContent='Primero añade tu clave gratis de Gemini en Ajustes → IA.';return}
+  $('#wIdM').textContent='Analizando la foto…';const img=await shrink(f);W.photo=img;
+  try{const keys=Object.keys(SP);const r=await gemini('Eres un experto en bonsáis. Identifica especies a partir de fotos.',[{role:'user',content:`Identifica la especie de este bonsái. Responde solo con JSON: {"clave": una de ${JSON.stringify(keys)} ("otra" si no es ninguna), "nombre": nombre común en español, "cientifico": nombre científico, "confianza": "alta"|"media"|"baja", "motivo": una frase sobre las hojas, corteza o forma que te hace pensarlo}`}],img,{json:true});
+    const j=JSON.parse(r.text.replace(/^```json|```$/g,''));const k=keys.includes(j.clave)?j.clave:'otra';W.a.esp=k;if(k==='otra')W.a.espTxt=String(j.nombre||'');
+    W.id=`Parece ${j.nombre||'?'}${j.cientifico?' ('+j.cientifico+')':''}, confianza ${j.confianza||'?'}. ${j.motivo||''} Compruébalo y cambia la selección si no es correcta.`;renderWizard()}
+  catch(err){$('#wIdM').textContent=aiErr(err)}}
 
 // ---------- IA con Gemini ----------
 const GAPI='https://generativelanguage.googleapis.com/v1beta/';
@@ -436,13 +541,16 @@ async function pickModel(){const r=await fetch(GAPI+'models?pageSize=200',{heade
   ok.sort((a,b)=>(/preview|lite/.test(a.name)-/preview|lite/.test(b.name))||ver(b.name)-ver(a.name));
   if(!ok.length)throw{code:404};CFG.model=ok[0].name;saveCfg();return CFG.model}
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(b)});
-async function gemini(sys,msgs,img,retry=true){if(!CFG.model)await pickModel();
+async function gemini(sys,msgs,img,o={},retry=true){if(!CFG.model)await pickModel();
   const contents=await Promise.all(msgs.map(async(m,i)=>{const parts=[{text:m.content}];if(img&&i===msgs.length-1)parts.push({inline_data:{mime_type:img.type||'image/jpeg',data:await b64(img)}});return{role:m.role==='user'?'user':'model',parts}}));
-  const r=await fetch(`${GAPI}${CFG.model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':CFG.key},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents})});
-  if(r.status===404&&retry){CFG.model='';return gemini(sys,msgs,img,false)}
-  if(!r.ok){let m='';try{m=(await r.json()).error?.message||''}catch(e){}throw{code:r.status,message:m}}
-  const j=await r.json(),t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
-  if(!t)throw{code:'empty'};return t}
+  const body={systemInstruction:{parts:[{text:sys}]},contents};if(o.json)body.generationConfig={responseMimeType:'application/json'};if(o.search)body.tools=[{google_search:{}}];
+  const r=await fetch(`${GAPI}${CFG.model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':CFG.key},body:JSON.stringify(body)});
+  if(r.status===404&&retry){CFG.model='';return gemini(sys,msgs,img,o,false)}
+  if(!r.ok){let m='';try{m=(await r.json()).error?.message||''}catch(e){}if(o.search&&(r.status===400||r.status===403||r.status===429)){const x=await gemini(sys,msgs,img,Object.assign({},o,{search:false}),retry);x.noSearch=true;return x}throw{code:r.status,message:m}}
+  const j=await r.json(),c=j.candidates?.[0],t=(c?.content?.parts||[]).map(p=>p.text||'').join('').trim();
+  if(!t)throw{code:'empty'};const src=(c.groundingMetadata?.groundingChunks||[]).map(g=>g.web).filter(w=>w&&/^https:\/\//.test(w.uri||''));
+  return{text:t,sources:src}}
+const aiErr=e=>e?.code===429?'Has llegado al límite gratuito de Gemini por ahora. Prueba dentro de un rato.':e?.code===400||e?.code===403?'Gemini ha rechazado la petición: revisa tu clave en Ajustes.':!navigator.onLine?'La IA necesita conexión a internet.':'No se pudo obtener respuesta. Inténtalo otra vez.';
 function renderKey(){const has=!!CFG.key;
   $('#keyBox').innerHTML=has?`<p style="margin:0">IA activada${CFG.model?` · <span class="note">${esc(CFG.model.replace('models/',''))}</span>`:''}.</p><div class="row"><button class="btn ghost" id="kDel" type="button">Quitar la clave</button></div>`:
   `<p style="margin:0 0 6px">Para usar la IA gratis necesitas una clave de Google Gemini:</p><ol><li>Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> con tu cuenta de Google.</li><li>Toca <b>Create API key</b> (Crear clave) y cópiala.</li><li>Pégala aquí abajo.</li></ol>
@@ -451,42 +559,113 @@ function renderKey(){const has=!!CFG.key;
   if(has)$('#kDel').onclick=()=>{CFG.key='';CFG.model='';saveCfg();renderKey()};
   else $('#kOk').onclick=async()=>{const k=$('#kIn').value.trim();if(!k)return;$('#kMsg').textContent='Probando…';CFG.key=k;CFG.model='';
     try{await pickModel();saveCfg();renderKey();toast('IA activada',false)}catch(e){CFG.key='';$('#kMsg').textContent=e.code===400||e.code===403?'La clave no es válida. Cópiala de nuevo.':'No se pudo comprobar la clave (¿hay conexión?).'}}}
-function renderChat(){$('#chat').innerHTML=chat.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${m.img?'<em style="font-size:13px;opacity:.8">[con foto]</em>\n':''}${fmt(m.content)}</div>`).join('');
-  $('#iaP').innerHTML=[['todas','Todas']].concat(S.plants.map(p=>[p.id,p.nombre])).map(([k,n])=>`<button class="${iaPlant===k?'on':''}" data-ip="${esc(k)}">${esc(n)}</button>`).join('');
-  $('#sugg').innerHTML=['¿Por qué se le caen las hojas?','¿Cómo hago el pinzado?','¿Cuándo trasplanto?','¿Qué especie es? (con foto)','Revisa mi foto'].map(s=>`<button data-sg="${esc(s)}">${esc(s)}</button>`).join('')}
 const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#+\s*(.+)$/gm,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ');
-function ficha(p){const s=SP[p.esp]||SP.otra,rec=S.log.filter(e=>e.p===p.id).sort((a,b)=>a.d<b.d?1:-1).slice(0,15).map(e=>`  - ${e.d}: ${TYPES[e.t]?.[0]||e.t}${e.n?' ('+e.n+')':''}`).join('\n')||'  - (sin registros)';
-  return `* "${p.nombre}": ${p.esp==='otra'?(p.espTxt||'especie desconocida'):s.n+' ('+s.lat+')'}; ${p.lugar}; luz ${p.luz}; maceta ${p.maceta}; sustrato ${p.sust}; en casa desde ${p.adq||'?'}; último trasplante ${p.tras||'?'}; alambre ${p.alambre?'sí':'no'}; notas: ${p.notas||'-'}. Pendiente hoy: ${dueOf(p).map(t=>TYPES[t][0]).join(', ')||'nada'}.\n  Últimos cuidados:\n${rec}`}
-function context(){const ps=iaPlant==='todas'?S.plants:S.plants.filter(p=>p.id===iaPlant);
+const srcHtml=src=>src?.length?`<div class="srcs"><b>Fuentes</b>${src.slice(0,6).map(w=>`<a href="${esc(w.uri)}" target="_blank" rel="noopener">${esc(w.title||w.uri)}</a>`).join('')}</div>`:'';
+function renderChat(){$('#chat').innerHTML=chat.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${m.img?'<em style="font-size:13px;opacity:.8">[con foto]</em>\n':''}${fmt(m.content)}${m.role!=='user'?srcHtml(m.src):''}</div>`).join('');
+  $('#iaP').innerHTML=[['todas','Todas']].concat(S.plants.map(p=>[p.id,p.nombre])).map(([k,n])=>`<button class="${iaPlant===k?'on':''}" data-ip="${esc(k)}">${esc(n)}</button>`).join('');
+  $('#sugg').innerHTML=['¿Por qué se le caen las hojas?','¿Qué abono concreto compro?','¿Cuándo lo trasplanto?','¿Cómo avanzo en mis objetivos?','Revisa mi foto'].map(s=>`<button data-sg="${esc(s)}">${esc(s)}</button>`).join('')}
+function ficha(p){const s=spOf(p),rec=S.log.filter(e=>e.p===p.id).sort((a,b)=>a.d<b.d?1:-1).slice(0,15).map(e=>`  - ${e.d}: ${TYPES[e.t]?.[0]||e.t}${e.s?' (sustrato '+e.s+')':''}${e.n?' ('+e.n+')':''}`).join('\n')||'  - (sin registros)';
+  const m=lastMed(p.id),obj=p.objetivos.filter(o=>!o.done).map(o=>o.t).join('; ');
+  return `* "${p.nombre}": ${p.esp==='otra'?(p.espTxt||'especie desconocida'):s.n+' ('+s.lat+')'}; ${p.lugar}; luz ${p.luz}; maceta ${p.maceta}; sustrato ${p.sust}; abono ${p.abono}; en casa desde ${p.adq||'?'}; último trasplante ${p.tras||'?'}; alambre ${p.alambre?'sí':'no'}; estilo: ${p.estilo}; objetivos: ${obj||'-'}; ${m?`medidas (${m.d}): altura ${m.alt??'?'} cm, tronco ${m.gro??'?'} cm`:'sin medidas'}; notas: ${p.notas||'-'}. Pendiente hoy: ${dueOf(p).map(t=>TYPES[t][0]).join(', ')||'nada'}.\n  Últimos cuidados:\n${rec}`}
+function context(pid){const ps=pid?S.plants.filter(p=>p.id===pid):iaPlant==='todas'?S.plants:S.plants.filter(p=>p.id===iaPlant);
   const w=WX?.daily?`Tiempo en ${WX.city}: ahora ${Math.round(WX.cur.temperature_2m)} °C; próximos días mín ${Math.round(Math.min(...WX.daily.temperature_2m_min.slice(0,3)))} °C, máx ${Math.round(Math.max(...WX.daily.temperature_2m_max.slice(0,3)))} °C.`:'';
-  return `Eres un experto en bonsáis que ayuda a su dueño. Responde en español de España, claro, práctico y breve (máx. 180 palabras salvo que pida detalle), con pasos concretos. Si hay foto, di primero qué ves (hojas, color, plagas, sustrato, forma, especie probable). Si algo es grave, dilo sin rodeos.
-Hoy es ${today()}, estación: ${SEAS[season()].toLowerCase()} (hemisferio norte, clima mediterráneo). ${w}
+  const pr=S.productos.length?'Productos que tiene: '+S.productos.map(x=>`${x.nombre} (${PTIPOS[x.tipo]||x.tipo}${x.npk?', NPK '+x.npk:''})`).join('; ')+'.':'';
+  return `Eres un experto en bonsáis que ayuda a su dueño. Responde en español de España, claro, práctico y breve (máx. 180 palabras salvo que pida detalle), con pasos concretos. Si hay foto, di primero qué ves (hojas, color, plagas, sustrato, forma, especie probable). Si algo es grave, dilo sin rodeos. Si recomiendas productos, di el tipo y la composición (NPK) y no inventes marcas que no conozcas.
+Hoy es ${today()}, estación: ${SEAS[season()].toLowerCase()} (hemisferio norte, clima mediterráneo). ${w} ${pr}
 ${ps.length?'PLANTAS:\n'+ps.map(ficha).join('\n'):'Aún no ha registrado plantas.'}`}
 let busy=false;
-async function ask(){const q=$('#q').value.trim()||(pendImg?'¿Qué ves en esta foto? ¿Está sana?':'');if(!q||busy)return;
+async function ask(qq,img,opts={}){const q=(qq||$('#q').value.trim())||(pendImg?'¿Qué ves en esta foto? ¿Está sana?':'');img=img||pendImg;if(!q||busy)return;
   if(!CFG.key){$('#iaMsg').textContent='Primero añade tu clave gratis de Gemini en Ajustes.';return}
   if(!navigator.onLine){$('#iaMsg').textContent='La IA necesita conexión a internet.';return}
-  busy=true;$('#send').disabled=true;$('#iaMsg').textContent='';const img=pendImg;
-  chat.push({role:'user',content:q,img:!!img});$('#q').value='';$('#q').style.height='';setImg(null);renderChat();
-  const box=document.createElement('div');box.className='msg a';box.textContent='Pensando…';$('#chat').append(box);box.scrollIntoView({block:'end',behavior:'smooth'});
-  const hist=chat.slice(-12).map(m=>({role:m.role,content:m.content}));while(hist.length&&hist[0].role!=='user')hist.shift();
-  try{const t=await gemini(context(),hist,img);chat.push({role:'assistant',content:t});saveChat();renderChat();$('#chat').lastElementChild?.scrollIntoView({block:'end'})}
-  catch(err){chat.pop();renderChat();$('#q').value=q;
-    $('#iaMsg').textContent=err?.code===429?'Has llegado al límite gratuito de Gemini por ahora. Prueba dentro de un rato.':err?.code===400||err?.code===403?'Gemini ha rechazado la petición: revisa tu clave en Ajustes.':'No se pudo obtener respuesta. Inténtalo otra vez.'}
+  busy=true;$('#send').disabled=true;$('#iaMsg').textContent='';
+  chat.push({role:'user',content:opts.show||q,img:!!img});$('#q').value='';$('#q').style.height='';setImg(null);renderChat();
+  const box=document.createElement('div');box.className='msg a';box.textContent=opts.search?'Buscando en internet…':'Pensando…';$('#chat').append(box);box.scrollIntoView({block:'end',behavior:'smooth'});
+  const hist=chat.slice(-12).map(m=>({role:m.role,content:m.content}));hist[hist.length-1].content=q;while(hist.length&&hist[0].role!=='user')hist.shift();
+  try{const r=await gemini(context(opts.pid),hist,img,{search:!!opts.search});chat.push({role:'assistant',content:r.text+(r.noSearch&&opts.search?'\n\n(La búsqueda en internet no está disponible con tu clave gratuita ahora mismo; respuesta sin buscar.)':''),src:r.sources});saveChat();renderChat();$('#chat').lastElementChild?.scrollIntoView({block:'end'})}
+  catch(err){chat.pop();renderChat();if(!qq)$('#q').value=q;$('#iaMsg').textContent=aiErr(err)}
   busy=false;$('#send').disabled=false}
+function askMore(pid){const p=plant(pid);if(!p)return;const s=spOf(p);iaPlant=pid;location.hash='ia';
+  ask(`Busca en internet información fiable y actual sobre el cultivo de bonsái de ${p.esp==='otra'?(p.espTxt||'mi especie'):s.n+' ('+s.lat+')'} para clima mediterráneo (zona de Barcelona) y para mi árbol (${p.lugar}, maceta ${p.maceta}). Dame: 1) mezcla de sustrato concreta y dónde se compran sus componentes en España, 2) tipo y tamaño de maceta, 3) abonos concretos (tipo, NPK y ejemplos de productos que se vendan en España), 4) tratamientos preventivos para sus plagas habituales. Indica las fuentes.`,null,{search:true,pid,show:`Ampliar información y productos para ${p.nombre}`})}
+
+// ---------- Diagnóstico guiado ----------
+const SINT=[['amarillas','Hojas amarillas'],['caen','Se le caen las hojas'],['bordes','Bordes o puntas marrones'],['manchas','Manchas en las hojas'],['tela','Puntitos o telarañas finas'],['algodon','Bultitos o algodón en tallos'],['bichos','Bichitos en los brotes'],['debil','Brotes largos y débiles'],['humedo','Sustrato siempre húmedo u olor'],['arrugadas','Hojas blandas o arrugadas']];
+const CAMB=[['sitio','Lo he cambiado de sitio'],['tras','Trasplante reciente'],['calef','Calefacción o aire acondicionado'],['riegoMas','Riego más de lo normal'],['riegoMenos','Riego menos de lo normal'],['abono','Abono reciente'],['frio','Frío o helada'],['calor','Calor o sol fuerte']];
+const HINTS={amarillas:'Exceso o falta de riego; agua dura (clorosis) en especies sensibles a la cal.',caen:'Aire seco, poca luz o cambios de sitio (típico en ficus en invierno); riego irregular.',bordes:'Sol o calor fuerte, sequía puntual o exceso de abono.',manchas:'Posible hongo: evita mojar las hojas de noche y retira las afectadas.',tela:'Araña roja: aparece con aire seco. Sube la humedad y usa un acaricida.',algodon:'Cochinilla: retírala y usa un insecticida específico; mejora luz y humedad.',bichos:'Pulgón: insecticida específico; revisa los brotes nuevos.',debil:'Falta de luz o exceso de nitrógeno.',humedo:'Riesgo de podredumbre de raíz: deja secar, revisa el drenaje y el sustrato.',arrugadas:'Falta de agua, o raíces dañadas si el sustrato está mojado.'};
+function diagnose(pid){const D={p:pid||S.plants[0]?.id||'',s:[],c:[],z:'',t:'',img:null};
+  const draw=()=>{sheet(`<h2>Diagnóstico guiado</h2>
+   <label>Planta</label><div class="chips">${S.plants.map(p=>`<button class="${D.p===p.id?'on':''}" data-dp="${esc(p.id)}">${esc(p.nombre)}</button>`).join('')||'<span class="note">Añade primero una planta</span>'}</div>
+   <label>¿Qué ves? (marca todo lo que veas)</label><div class="chips wrap">${SINT.map(([k,t])=>`<button class="${D.s.includes(k)?'on':''}" data-ds="${k}">${t}</button>`).join('')}</div>
+   <label>¿Dónde?</label><div class="chips wrap">${['Hojas viejas (interior)','Hojas nuevas (puntas)','Por todo el árbol'].map(t=>`<button class="${D.z===t?'on':''}" data-dz="${esc(t)}">${t}</button>`).join('')}</div>
+   <label>¿Desde cuándo?</label><div class="chips wrap">${['Hoy o ayer','Unos días','Semanas'].map(t=>`<button class="${D.t===t?'on':''}" data-dt="${esc(t)}">${t}</button>`).join('')}</div>
+   <label>¿Algún cambio reciente?</label><div class="chips wrap">${CAMB.map(([k,t])=>`<button class="${D.c.includes(k)?'on':''}" data-dc="${k}">${t}</button>`).join('')}</div>
+   <div class="row"><label class="btn ghost" style="margin:0">${ic('cam')} ${D.img?'Foto añadida':'Añadir foto'}<input type="file" accept="image/*" id="dImg" hidden></label></div>
+   <div id="dLocal"></div>
+   <div class="row"><button class="btn" id="dGo" ${D.p&&D.s.length?'':'disabled'}>${CFG.key?'Analizar con IA':'Ver posibles causas'}</button><button class="btn ghost" id="dNo">Cerrar</button></div>`);
+   const sh=$('#sheet');sh.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>{D.p=b.dataset.dp;draw()});
+   sh.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{const k=b.dataset.ds;D.s=D.s.includes(k)?D.s.filter(x=>x!==k):[...D.s,k];draw()});
+   sh.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{const k=b.dataset.dc;D.c=D.c.includes(k)?D.c.filter(x=>x!==k):[...D.c,k];draw()});
+   sh.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>{D.z=b.dataset.dz;draw()});sh.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{D.t=b.dataset.dt;draw()});
+   $('#dImg').onchange=async e=>{const f=e.target.files[0];if(f){D.img=await shrink(f);draw()}};$('#dNo').onclick=close;
+   $('#dGo').onclick=()=>{const p=plant(D.p);const sym=D.s.map(k=>SINT.find(x=>x[0]===k)[1]),ch=D.c.map(k=>CAMB.find(x=>x[0]===k)[1]);
+     if(!CFG.key){$('#dLocal').innerHTML=`<div class="card tip"><h3>Posibles causas</h3><ul style="margin:0;padding-left:20px">${D.s.map(k=>`<li>${esc(HINTS[k])}</li>`).join('')}</ul><p class="note">Con la clave de Gemini (Ajustes → IA) recibirás un diagnóstico y un plan para tu planta.</p></div>`;return}
+     close();iaPlant=D.p;location.hash='ia';
+     ask(`DIAGNÓSTICO. Síntomas: ${sym.join(', ')}. Zona: ${D.z||'?'}. Desde: ${D.t||'?'}. Cambios recientes: ${ch.join(', ')||'ninguno'}. ${D.img?'Te adjunto una foto. ':''}Dame: 1) causas más probables ordenadas, 2) qué comprobar para confirmarlo, 3) plan de acción paso a paso, 4) cuándo debería ver mejoría.`,D.img,{pid:D.p,show:`Diagnóstico de ${p.nombre}: ${sym.join(', ')}${D.z?' · '+D.z:''}${ch.length?' · cambios: '+ch.join(', '):''}`})}};
+  draw()}
+
+// ---------- Fotos: comparar y evolución ----------
+function compare(){const F=S.fotos.filter(f=>f.p===cur).sort((a,b)=>a.d<b.d?-1:1);if(F.length<2)return;let A=F[0].id,B=F[F.length-1].id;
+  const opt=sel=>F.map(f=>`<option value="${esc(f.id)}" ${f.id===sel?'selected':''}>${fdateY(f.d)}</option>`).join('');
+  sheet(`<h2>Antes y después</h2><div class="g2"><div><label for="cA">Antes</label><select id="cA">${opt(A)}</select></div><div><label for="cB">Después</label><select id="cB">${opt(B)}</select></div></div>
+  <div class="cmp" id="cmp">${imgTag(B,'Después',false,'id="cIB"')}<div class="cmpA" id="cAw">${imgTag(A,'Antes',false,'id="cIA"')}</div><i class="cmpL" id="cL"></i></div>
+  <input type="range" id="cR" min="0" max="100" value="50" aria-label="Mover la comparación"><div class="row"><button class="btn ghost" id="cX">Cerrar</button></div>`);
+  const set=v=>{$('#cAw').style.clipPath=`inset(0 ${100-v}% 0 0)`;$('#cL').style.left=v+'%'};set(50);
+  $('#cR').oninput=e=>set(+e.target.value);$('#cX').onclick=close;
+  $('#cA').onchange=e=>{$('#cIA').dataset.pid=e.target.value;hydratePhotos($('#sheet'))};$('#cB').onchange=e=>{$('#cIB').dataset.pid=e.target.value;hydratePhotos($('#sheet'))}}
+function lapse(){const F=S.fotos.filter(f=>f.p===cur).sort((a,b)=>a.d<b.d?-1:1);if(F.length<2)return;let i=0;
+  sheet(`<h2>Evolución</h2><div class="lapse">${imgTag(F[0].id,'Evolución',false,'id="lI"')}<span id="lD">${fdateY(F[0].d)}</span></div><div class="row"><button class="btn" id="lP">Pausa</button><button class="btn ghost" id="lX">Cerrar</button></div>`);
+  const step=()=>{i=(i+1)%F.length;$('#lI').dataset.pid=F[i].id;$('#lD').textContent=fdateY(F[i].d);hydratePhotos($('#sheet'))};
+  lapseT=setInterval(step,1000);$('#lP').onclick=()=>{if(lapseT){clearInterval(lapseT);lapseT=0;$('#lP').textContent='Reproducir'}else{lapseT=setInterval(step,1000);$('#lP').textContent='Pausa'}};$('#lX').onclick=close}
+
+// ---------- Taller: calendario, productos, guías ----------
+const TTABS=[['calendario','Calendario'],['productos','Mis productos'],['guias','Guías']];
+function renderTaller(){$('#tTabs').innerHTML=TTABS.map(([k,n])=>`<button class="${ttab===k?'on':''}" data-tt="${k}">${n}</button>`).join('');let h='';
+  if(ttab==='calendario'){const ps=calP==='todas'?S.plants:S.plants.filter(p=>p.id===calP),m0=new Date().getMonth();
+    h=`<div class="chips">${[['todas','Todas']].concat(S.plants.map(p=>[p.id,p.nombre])).map(([k,n])=>`<button class="${calP===k?'on':''}" data-cp="${esc(k)}">${esc(n)}</button>`).join('')}</div>`;
+    if(!S.plants.length)h+='<div class="card empty">Añade una planta para ver su calendario.</div>';
+    else h+=[...Array(12)].map((_,k)=>{const i=(m0+k)%12,cl=calList(ps,i+1);return `<div class="card${k===0?' nowc':''}"><h3>${cap(MES[i])}${k===0?' · ahora':''}</h3>${cl.length?cl.map(([p,e])=>`<div class="evp">${ps.length>1?`<b>${esc(p.nombre)}</b>`:''}<ul class="evl">${e.map(([j,t])=>`<li>${ic(j)}<span>${esc(t)}</span></li>`).join('')}</ul></div>`).join(''):'<p class="note" style="margin:0">Mantenimiento normal.</p>'}</div>`}).join('')}
+  else if(ttab==='productos'){h=`<div class="ph"><h2 style="margin:0">Mis productos</h2><button class="btn" data-prod="new">+ Añadir</button></div><p class="note" style="margin:0 0 12px">Abonos, tratamientos y sustratos que tienes. Al registrar un abono o tratamiento puedes elegir cuál usaste y te aviso cuando se esté acabando.</p>`+
+    (S.productos.length?S.productos.map(x=>`<button class="pc" data-prod="${esc(x.id)}"><span class="thumb">${ic(x.tipo.startsWith('abono')?'food':x.tipo==='sustrato'?'box':'med')}</span><span><b>${esc(x.nombre)}</b><small>${esc([PTIPOS[x.tipo],x.npk?'NPK '+x.npk:'',x.dosis].filter(Boolean).join(' · '))}</small></span><span class="badge ${x.usos!==''&&x.usos!=null&&x.usos<=2?'due':''}">${x.usos!==''&&x.usos!=null?x.usos+' usos':'—'}</span></button>`).join(''):'<div class="card empty">Aún no has añadido productos.</div>')+
+    `<div class="card tip" style="margin-top:14px"><h3>¿Qué necesita cada especie?</h3><p class="note" style="margin:0">En la ficha de cada planta, pestaña “Necesidades”, tienes el sustrato, la maceta y el abono recomendados, y el botón “Ampliar con IA” para buscar productos concretos que se venden en España.</p></div>`}
+  else h=`<div class="glist">${GUIDES.map(g=>`<button class="gcard" data-guide="${g.id}">${g.pic}<b>${g.t}</b><small>${g.s}</small></button>`).join('')}</div><p class="note">Guías basadas en los artículos de técnicas de <a href="https://www.bonsaiempire.com/basics" target="_blank" rel="noopener">Bonsai Empire</a>.</p>`;
+  $('#tv').innerHTML=h}
+function guide(id){const g=GUIDES.find(x=>x.id===id);if(!g)return;sheet(`<div class="gpic">${g.pic}</div><h2>${g.t}</h2><ol class="gsteps">${g.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="row"><button class="btn ghost" id="gX">Cerrar</button></div>`);$('#gX').onclick=close}
+function prodForm(id){const x=id==='new'?{id:uid(),nombre:'',tipo:'abono-liq',npk:'',dosis:'',usos:'',notas:''}:S.productos.find(y=>y.id===id);if(!x)return;
+  sheet(`<h2>${id==='new'?'Nuevo producto':'Editar producto'}</h2><label for="xN">Nombre</label><input id="xN" value="${esc(x.nombre)}" placeholder="Abono líquido bonsái, Biogold…">
+  <label for="xT">Tipo</label><select id="xT">${Object.entries(PTIPOS).map(([k,v])=>`<option value="${k}" ${x.tipo===k?'selected':''}>${v}</option>`).join('')}</select>
+  <div class="g2"><div><label for="xK">NPK (si es abono)</label><input id="xK" value="${esc(x.npk)}" placeholder="6-6-6"></div><div><label for="xU">Usos que quedan</label><input id="xU" inputmode="numeric" value="${x.usos??''}" placeholder="20"></div></div>
+  <label for="xD">Dosis</label><input id="xD" value="${esc(x.dosis)}" placeholder="5 ml por litro, cada 15 días"><label for="xO">Notas</label><textarea id="xO" rows="2">${esc(x.notas)}</textarea>
+  <div class="row"><button class="btn" id="xOk">Guardar</button>${id!=='new'?'<button class="btn warn" id="xDel">Borrar</button>':''}<button class="btn ghost" id="xNo">Cancelar</button></div>`);
+  $('#xNo').onclick=close;if(id!=='new')$('#xDel').onclick=()=>{S.productos=S.productos.filter(y=>y.id!==x.id);save();renderTaller();renderHoy();close()};
+  $('#xOk').onclick=()=>{const n=$('#xN').value.trim();if(!n){$('#xN').focus();return}const u=$('#xU').value.trim();
+    Object.assign(x,{nombre:n,tipo:$('#xT').value,npk:$('#xK').value.trim(),dosis:$('#xD').value.trim(),usos:u===''?'':Math.max(0,parseInt(u)||0),notas:$('#xO').value.trim()});
+    if(id==='new')S.productos.push(x);save();renderTaller();renderHoy();close()}}
 
 // ---------- Ventanas y acciones ----------
 function sheet(html){$('#sheet').innerHTML=html;$('#modal').classList.add('on');hydratePhotos($('#sheet'))}
-const close=()=>$('#modal').classList.remove('on');
+const close=()=>{$('#modal').classList.remove('on');if(lapseT){clearInterval(lapseT);lapseT=0}};
 $('#modal').onclick=e=>{if(e.target.id==='modal')close()};
 function confirmBox(title,txt,fn){sheet(`<h2>${title}</h2>${txt?`<p class="note">${txt}</p>`:''}<div class="row"><button class="btn warn" id="yes">Borrar</button><button class="btn ghost" id="no">Cancelar</button></div>`);$('#no').onclick=close;$('#yes').onclick=()=>{fn();close()}}
-function otherDialog(pid,t){const p=plant(pid);if(!p)return;sheet(`<h2>${esc(p.nombre)}</h2><label for="dT">Cuidado</label><select id="dT">${Object.keys(TYPES).filter(k=>k!=='foto').map(k=>`<option value="${k}" ${k===t?'selected':''}>${TYPES[k][0]}</option>`).join('')}</select>
-  <label for="dD">Fecha</label><input type="date" id="dD" value="${today()}" max="${today()}"><label for="dN">Nota (opcional)</label><textarea id="dN" rows="2" placeholder="Abono líquido, media dosis…"></textarea>
+const prodOpts=t=>{const L=S.productos.filter(x=>t==='abono'?x.tipo.startsWith('abono'):t==='tratamiento'?['insecticida','acaricida','fungicida','otro'].includes(x.tipo):false);return L.length?`<label for="dP">Producto</label><select id="dP"><option value="">Sin indicar</option>${L.map(x=>`<option value="${esc(x.id)}">${esc(x.nombre)}${x.usos!==''&&x.usos!=null?' ('+x.usos+' usos)':''}</option>`).join('')}</select>`:''};
+function otherDialog(pid,t){const p=plant(pid);if(!p)return;
+  sheet(`<h2>${esc(p.nombre)}</h2><label for="dT">Cuidado</label><select id="dT">${Object.keys(TYPES).filter(k=>k!=='foto').map(k=>`<option value="${k}" ${k===t?'selected':''}>${TYPES[k][0]}</option>`).join('')}</select>
+  <div id="dPx">${prodOpts(t)}</div><label for="dD">Fecha</label><input type="date" id="dD" value="${today()}" max="${today()}"><label for="dN">Nota (opcional)</label><textarea id="dN" rows="2" placeholder="Media dosis, solo la copa…"></textarea>
   <div class="row"><button class="btn" id="dOk">Guardar</button><button class="btn ghost" id="dNo">Cancelar</button></div>`);
-  $('#dNo').onclick=close;$('#dOk').onclick=()=>{let d=$('#dD').value||today();if(d>today())d=today();addLog(pid,$('#dT').value,d,$('#dN').value.trim());close()}}
+  $('#dT').onchange=e=>$('#dPx').innerHTML=prodOpts(e.target.value);
+  $('#dNo').onclick=close;$('#dOk').onclick=()=>{let d=$('#dD').value||today();if(d>today())d=today();const pr=$('#dP')?.value||'';addLog(pid,$('#dT').value,d,$('#dN').value.trim(),pr?{prod:pr}:{});close()}}
+function quickDone(pid,t){if(t==='riego')return askRiego(pid);if((t==='abono')&&prodOpts('abono'))return otherDialog(pid,t);addLog(pid,t)}
 
 document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
-  if(D.done)addLog(D.p,D.done);
+  if(D.done)quickDone(D.p,D.done);
   else if(D.other)otherDialog(D.p,D.other);
   else if(D.add)startWizard();
   else if(D.open){cur=D.open;ptab='cuidados';filt='todo';dbSet('kv','cur',cur);renderPlanta();location.hash='planta';scrollTo(0,0)}
@@ -495,21 +674,32 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('button');if
   else if(D.ch){W.a[D.ch]=D.val;renderWizard()}
   else if(D.f){filt=D.f;renderPlanta()}
   else if(D.del)confirmBox('¿Borrar este registro?','',()=>{S.log=S.log.filter(x=>x.id!==D.del);save();renderAll()});
+  else if(D.delm)confirmBox('¿Borrar esta medida?','',()=>{S.medidas=S.medidas.filter(x=>x.id!==D.delm);save();renderPlanta()});
+  else if(D.delj)confirmBox('¿Borrar esta entrada del diario?','',()=>{S.diario=S.diario.filter(x=>x.id!==D.delj);save();renderPlanta()});
+  else if(D.delo){const p=plant(cur);p.objetivos=p.objetivos.filter(o=>o.id!==D.delo);save();renderPlanta()}
   else if(D.ph)photoView(D.ph);
+  else if(D.cmp)compare();
+  else if(D.lapse)lapse();
   else if(D.redo)startWizard(plant(cur));
   else if(D.recalc){const p=plant(cur);p.freq=calcFreq(p);save();renderAll()}
-  else if(D.delp){const p=plant(cur);confirmBox(`¿Eliminar ${esc(p.nombre)}?`,'Se borrarán también sus cuidados y fotos.',()=>{S.fotos.filter(x=>x.p===p.id).forEach(f=>dbDel('photos',f.id));S.plants=S.plants.filter(x=>x.id!==p.id);S.log=S.log.filter(x=>x.p!==p.id);S.fotos=S.fotos.filter(x=>x.p!==p.id);cur=null;save();renderAll();location.hash='plantas'})}
-  else if(D.askp){iaPlant=D.askp;renderChat();location.hash='ia'}
+  else if(D.readj){const p=plant(cur);p.adj=1;save();renderAll()}
+  else if(D.delp){const p=plant(cur);confirmBox(`¿Eliminar ${esc(p.nombre)}?`,'Se borrarán también sus cuidados, fotos, medidas y diario.',()=>{S.fotos.filter(x=>x.p===p.id).forEach(f=>dbDel('photos',f.id));for(const k of['log','fotos','medidas','diario'])S[k]=S[k].filter(x=>x.p!==p.id);S.plants=S.plants.filter(x=>x.id!==p.id);cur=null;save();renderAll();location.hash='plantas'})}
+  else if(D.more)askMore(D.more);
+  else if(D.diag)diagnose(D.diag==='1'?(iaPlant!=='todas'?iaPlant:''):D.diag);
   else if(D.ip){iaPlant=D.ip;renderChat()}
+  else if(D.tt){ttab=D.tt;renderTaller()}
+  else if(D.cp){calP=D.cp;renderTaller()}
+  else if(D.prod)prodForm(D.prod);
+  else if(D.guide)guide(D.guide);
   else if(D.city){const [n,la,lo]=JSON.parse(D.city);CFG.city={name:n,lat:la,lon:lo};saveCfg();$('#cityNow').textContent=n;$('#cityRes').innerHTML='';$('#cityQ').value='';WX=null;loadWx(true);toast('Ciudad cambiada',false)}
-  else if(D.sg){if(D.sg.includes('foto')){$('#q').value=D.sg.replace(' (con foto)','');$('#iIn').click();return}$('#q').value=D.sg;ask()}});
+  else if(D.sg){if(D.sg.includes('foto')){$('#q').value='¿Qué ves en esta foto? ¿Está sana?';$('#iIn').click();return}$('#q').value=D.sg;ask()}});
 
 async function shrink(file){const url=URL.createObjectURL(file);try{const img=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=url});
   const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
   return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85))}catch(e){return file}finally{URL.revokeObjectURL(url)}}
 async function upload(e){const f=e.target.files[0];e.target.value='';if(!f)return;const pid=cur;$('#fMsg').textContent='Guardando foto…';
   const b=await shrink(f),id=uid();if(!await dbSet('photos',id,b)){$('#fMsg').textContent='No queda espacio en el móvil para la foto.';return}
-  S.fotos.push({id,p:pid,d:today(),n:''});S.log.push({id:uid(),p:pid,t:'foto',d:today(),n:''});save();renderAll();photoView(id)}
+  S.fotos.push({id,p:pid,d:today(),n:''});S.log.push({id:uid(),p:pid,t:'foto',d:today(),n:'',ts:Date.now()});save();renderAll();photoView(id)}
 function photoView(id){const f=S.fotos.find(x=>x.id===id);if(!f)return;
   sheet(`${imgTag(id,'Foto de la planta',false)}<label for="phD">Fecha</label><input type="date" id="phD" value="${f.d}" max="${today()}"><label for="phN">Nota</label><input id="phN" value="${esc(f.n)}" placeholder="Después del pinzado…">
   <div class="row"><button class="btn" id="phOk">Guardar</button><button class="btn ghost" id="phAi">Preguntar a la IA</button><button class="btn ghost" id="phDel">Borrar</button></div>`);
@@ -537,23 +727,24 @@ let instEvt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();i
 $('#inst').onclick=async()=>{if(!instEvt)return;instEvt.prompt();await instEvt.userChoice;instEvt=null;$('#instRow').style.display='none'};
 $('#imp').onclick=()=>{const t=$('#impT');if(t.style.display!=='block'||!t.value.trim()){t.style.display='block';t.value='';t.focus();$('#impM').textContent='En la versión de Claude: Cuenta → Copiar datos. Pégalo aquí.';return}
   try{const o=JSON.parse(t.value);if(!Array.isArray(o.plants)||!Array.isArray(o.log))throw 0;
-    const ps=o.plants.filter(p=>p&&p.id&&p.nombre).map(p=>Object.assign({lugar:'interior',luz:'indirecta',maceta:'med',sust:'nose',esp:'otra',alambre:false},p,{id:String(p.id),nombre:String(p.nombre),esp:SP[p.esp]?p.esp:'otra',freq:Object.assign(calcFreq(p),p.freq||{})}));
+    const ps=o.plants.filter(p=>p&&p.id&&p.nombre).map(p=>Object.assign({lugar:'interior',luz:'indirecta',maceta:'med',sust:'nose',esp:'otra',alambre:false,abono:'liq'},p,{id:String(p.id),nombre:String(p.nombre),esp:SP[p.esp]?p.esp:'otra'}));
+    ps.forEach(p=>p.freq=Object.assign(calcFreq(p),p.freq||{}));
     const ids=new Set(S.plants.map(p=>p.id));S.plants.push(...ps.filter(p=>!ids.has(p.id)));
     S.log.push(...o.log.filter(e=>e&&TYPES[e.t]&&ps.some(p=>p.id===e.p)&&!S.log.some(x=>x.id===e.id)&&/^\d{4}-\d\d-\d\d$/.test(e.d)).map(e=>({id:String(e.id||uid()),p:String(e.p),t:e.t,d:e.d,n:String(e.n||'')})));
-    save();renderAll();t.style.display='none';$('#impM').textContent=`Importadas ${ps.length} plantas.`}catch(e){$('#impM').textContent='Esa copia no es válida.'}};
+    S=normalize(S);save();renderAll();t.style.display='none';$('#impM').textContent=`Importadas ${ps.length} plantas.`}catch(e){$('#impM').textContent='Esa copia no es válida.'}};
 
-function renderAll(){renderHoy();renderPlantas();if(cur)renderPlanta();renderChat()}
-const VIEWS=[['hoy','Hoy','home'],['plantas','Plantas','leaf'],['ia','IA','star'],['ajustes','Ajustes','gear']];
+function renderAll(){renderHoy();renderPlantas();if(cur&&location.hash==='#planta')renderPlanta();renderChat();renderTaller()}
+const VIEWS=[['hoy','Hoy','home'],['plantas','Plantas','leaf'],['ia','IA','star'],['taller','Taller','tool'],['ajustes','Ajustes','gear']];
 $('#nav').innerHTML=VIEWS.map(([h,n,i])=>`<a href="#${h}" data-v="${h}">${ic(i)}${n}</a>`).join('');
-function route(){let v=location.hash.slice(1);if(!['hoy','plantas','planta','alta','ia','ajustes'].includes(v))v='hoy';
+function route(){let v=location.hash.slice(1);if(!['hoy','plantas','planta','alta','ia','taller','ajustes'].includes(v))v='hoy';
   if(v==='planta'&&!plant(cur))v='plantas';if(v==='alta'&&!W)v='plantas';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));
   const nv=v==='planta'||v==='alta'?'plantas':v;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===nv));
-  if(v==='planta')renderPlanta();scrollTo(0,0)}
+  if(v==='planta')renderPlanta();if(v==='taller')renderTaller();scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 (async()=>{const[st,cfg,ch,c,wx]=await Promise.all([dbGet('kv','state'),dbGet('kv','cfg'),dbGet('kv','chat'),dbGet('kv','cur'),dbGet('kv','wx')]);
-  if(st)S=Object.assign({plants:[],log:[],fotos:[]},st);if(cfg)CFG=Object.assign(CFG,cfg);if(Array.isArray(ch))chat=ch;if(c)cur=c;if(wx)WX=wx;
+  S=normalize(st);if(cfg)CFG=Object.assign(CFG,cfg);if(Array.isArray(ch))chat=ch;if(c)cur=c;if(wx)WX=wx;
   $('#cityNow').textContent=CFG.city.name;$('#nHour').value=CFG.hour;
   renderAll();renderKey();renderNotif();route();notify();loadWx();
   try{if(navigator.storage?.persist)await navigator.storage.persist();const e=await navigator.storage?.estimate?.();if(e)$('#stor').textContent=`Espacio usado: ${(e.usage/1048576).toFixed(1)} MB.`}catch(x){}
