@@ -1,5 +1,5 @@
 // Nebari: guarda la app en el móvil para que abra sin conexión
-const CACHE = 'nebari-v4';
+const CACHE = 'nebari-v5';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png', 'especies.js', 'guias.js'];
 
 self.addEventListener('install', e => {

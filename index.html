@@ -268,13 +268,42 @@ nav a{border-radius:22px}nav a.on{color:var(--on);background:linear-gradient(135
 .win i{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe39a,#f0a63c);color:#2b1a00}.win i svg{width:24px;height:24px}
 .win small{display:block;color:var(--gold);font-weight:700;font-size:12px}.win b{font:600 16px Sora,sans-serif}
 @media(prefers-reduced-motion:reduce){.aura,.fly,.win.on{animation:none}}
+/* Experiencia */
+.hphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.hero.foto .scene{display:none}.hero.foto .hx{background:linear-gradient(rgba(4,10,6,.88),rgba(4,10,6,.45) 70%,transparent);padding-bottom:70px}.hero.foto p{color:#dbe8de}
+#pads{transition:filter .8s}.hero.sad #pads{filter:saturate(.45) brightness(.82);animation:none;transform:translateY(5px)}
+.hero.happy .fly{animation-duration:3s}.hero.happy #pads{filter:brightness(1.12) saturate(1.15)}
+.ring circle+circle{animation:draw 1s ease-out}@keyframes draw{from{stroke-dasharray:0 214}}
+.view.on>*,.view.on #pv>*{animation:rise .45s ease both}.view.on>*:nth-child(3){animation-delay:.06s}.view.on>*:nth-child(4){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}.fx i{position:absolute;top:-20px;animation:caer 1.3s ease-in both}
+.fx .gota{width:7px;height:14px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:var(--water)}
+.fx .hoja{width:12px;height:7px;border-radius:50% 0;background:var(--leaf)}.fx .conf{width:8px;height:12px;border-radius:2px;animation-duration:1.7s}
+@keyframes caer{to{transform:translateY(105vh) rotate(420deg)}}
+.done{text-align:center;padding:8px 0}.done .medal svg{width:44px;height:44px}
+.intro{position:fixed;inset:0;z-index:25;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 28px;text-align:center;background:radial-gradient(80% 50% at 50% 30%,#163524,#060b08)}
+.intro.on{display:flex;animation:rise .35s ease}.intro h2{font-size:28px;margin:0}.intro p{color:var(--mute);margin:0;max-width:32ch}
+.orb{width:170px;height:170px;margin-bottom:18px;border-radius:50%;display:grid;place-items:center;color:var(--lime);border:1px solid rgba(200,245,96,.4);background:radial-gradient(circle,rgba(94,230,138,.25),transparent 70%);box-shadow:0 0 60px -12px rgba(94,230,138,.7)}.orb svg{width:74px;height:74px}
+.dots{display:flex;gap:8px;margin:14px 0}.dots i{width:8px;height:8px;border-radius:9px;background:var(--soft);transition:width .3s}.dots i.on{width:26px;background:var(--leaf)}
+.opt{grid-template-columns:42px minmax(0,1fr) 24px}.opt .oi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--leaf)}.opt .oi svg{width:21px;height:21px}
+#cityRes .opt{grid-template-columns:minmax(0,1fr) 24px}
+.opt:not(:has(.oi)){grid-template-columns:minmax(0,1fr) 24px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tile{padding:15px;border-radius:20px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.tile svg{width:24px;height:24px;color:var(--c)}.tile small{display:block;color:var(--mute);font-size:12px;margin-top:8px}.tile b{font:600 17px Sora,sans-serif}
+.acc details{border-top:1px solid var(--line)}.acc details:first-child{border-top:0}
+.acc summary{display:flex;align-items:center;gap:12px;padding:11px 0;cursor:pointer;list-style:none}.acc summary::after{content:"+";margin-left:auto;color:var(--mute);font-size:22px}.acc details[open] summary::after{content:"–"}
+.acc .ico{width:38px;height:38px;border-radius:13px}.acc .ico svg{width:19px;height:19px}.acc p{margin:0 0 14px 50px;color:var(--mute)}
+.tle{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;position:relative}.tle::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--line)}.tle:last-child::before{display:none}
+.tle .ico{width:40px;height:40px;border-radius:50%}.tle .ico svg{width:19px;height:19px}.tle .card{padding:13px 15px}.tle small{display:block;color:var(--mute);font-size:12px}.tle p{margin:4px 0 0}.tle img{width:100%;border-radius:14px;margin-top:10px;display:block}
+@media(prefers-reduced-motion:reduce){.view.on>*,.view.on #pv>*,.ring circle+circle,.intro.on{animation:none}}
 </style>
 </head>
 <body>
 <header class="top"><h1><svg viewBox="0 0 24 24" fill="none" stroke="#c9e265" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/></svg>Nebari</h1><div class="tr"><button class="pill" id="tStreak" data-go="logros" aria-label="Racha"></button><button class="pill ib" data-go="ajustes" aria-label="Ajustes" id="tGear"></button></div></header>
 <main>
 <section class="view" id="hoy">
-  <div class="hero" id="hero"><svg class="scene" id="scene" viewBox="0 -120 400 552" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="hx"><div><div class="hd" id="hDate">Hoy</div><div class="big" id="hBig">Hola</div><p id="hSub"></p></div><div class="ring" id="ring"></div></div></div>
+  <div class="hero" id="hero"><img class="hphoto" id="hPhoto" alt="" hidden><svg class="scene" id="scene" viewBox="0 -120 400 552" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="hx"><div><div class="hd" id="hDate">Hoy</div><div class="big" id="hBig">Hola</div><p id="hSub"></p></div><div class="ring" id="ring"></div></div></div>
   <div class="stats" id="stats"></div>
   <div id="alerts"></div>
   <div id="hoyList"></div>
@@ -323,6 +352,7 @@ nav a{border-radius:22px}nav a.on{color:var(--on);background:linear-gradient(135
     <div id="cityRes" class="opts" style="margin-top:10px"></div></div>
   <div class="card"><h2>Avisos</h2><p class="note" style="margin:0 0 6px">Al abrir la app verás arriba lo que toca hoy. Con las notificaciones activadas, la primera vez que la abras cada día (desde la hora elegida) también te saldrá un aviso en el móvil.</p>
     <label for="nHour">Hora del aviso diario</label><input type="time" id="nHour" value="08:30">
+    <div class="sw"><span>Mi foto en la portada</span><input type="checkbox" id="fPort" checked></div>
     <div class="sw"><span>Recordarme una foto de cada planta al mes</span><input type="checkbox" id="fMes" checked></div>
     <div class="row"><button class="btn ghost" id="nAsk" type="button">Activar notificaciones</button></div><p class="note" id="nMsg"></p></div>
   <div class="card"><h2>IA (Gemini gratis)</h2><div id="keyBox"></div></div>
@@ -331,6 +361,9 @@ nav a{border-radius:22px}nav a.on{color:var(--on);background:linear-gradient(135
     <div class="row" id="instRow" style="display:none"><button class="btn" id="inst" type="button">Instalar Nebari</button></div></div>
   <div class="card"><h2>Tus datos</h2><p class="note" style="margin:0">Todo se guarda solo en este móvil. Si borras los datos de Chrome o desinstalas la app, se pierde.</p>
     <p class="note" id="stor"></p>
+    <div class="row"><button class="btn" data-bk="1" type="button">Guardar copia</button><label class="btn ghost snapbtn" style="margin:0;color:var(--ink)">Restaurar copia<input type="file" accept=".json,application/json" id="bkIn"></label></div>
+    <p class="note">La copia incluye plantas, registros y fotos (no la clave de Gemini).</p>
+    <div class="row"><button class="link" data-intro="1" type="button">Ver la bienvenida</button></div>
     <div class="row"><button class="btn ghost" id="imp" type="button">Importar desde la versión de Claude</button></div>
     <textarea id="impT" rows="3" style="display:none;margin-top:10px" placeholder="Pega aquí la copia y vuelve a pulsar Importar"></textarea><p class="note" id="impM"></p>
     <p class="note">Nebari v3 · Fichas de especies basadas en las guías de <a href="https://www.bonsaiempire.com/tree-species" target="_blank" rel="noopener">Bonsai Empire</a>. Tiempo: Open-Meteo.</p></div>
@@ -340,6 +373,8 @@ nav a{border-radius:22px}nav a.on{color:var(--on);background:linear-gradient(135
 <nav id="nav"></nav>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <button class="win" id="win" data-go="logros"></button>
+<div class="intro" id="intro" role="dialog" aria-modal="true"></div>
+<div class="fx" id="fx" aria-hidden="true"></div>
 <div class="toast" id="toast"><span id="tMsg"></span><button id="tUndo">Deshacer</button></div>
 
 <script src="especies.js"></script>
@@ -434,7 +469,8 @@ function effIv(p,t){let iv=p.freq[t]?.[season()]??0;if(!iv)return 0;
 function status(p,t){const iv=effIv(p,t),l=last(p.id,t);
   if(!iv)return{iv,txt:`En pausa en ${SEAS[season()].toLowerCase()}`,cls:'',pct:0,due:false};
   if(t==='riego'&&p.pospuesto&&p.pospuesto>today())return{iv,txt:'Revisado: el sustrato seguía húmedo. Vuelve a mirar mañana.',cls:'ok',pct:60,due:false};
-  if(!l)return{iv,txt:'Sin registros todavía',cls:'due',pct:100,due:true};
+  if(!l){if(t==='riego')return{iv,txt:'Toca el sustrato y anótalo',cls:'',pct:100,due:true};
+    const f=iv-dd(p.creada||today(),today());return f>0?{iv,txt:`Primera vez en ${f} ${f===1?'día':'días'}`,cls:'ok',pct:(iv-f)/iv*100,due:false}:{iv,txt:'Toca hacerlo por primera vez',cls:'due',pct:100,due:true}}
   const ago=dd(l.d,today()),left=iv-ago,pct=Math.min(100,ago/iv*100);
   if(left<=0&&t==='riego'&&outside(p)&&rainToday()>=5)return{iv,txt:`Hoy se esperan ${Math.round(rainToday())} mm de lluvia: comprueba el sustrato antes de regar.`,cls:'ok',pct,due:false};
   if(left<0)return{iv,txt:`Atrasado ${-left} ${-left===1?'día':'días'}`,cls:'due',pct,due:true};
@@ -450,7 +486,7 @@ let undoFn=null;
 function addLog(pid,t,d=today(),n='',extra={}){const e=Object.assign({id:uid(),p:pid,t,d,n,ts:Date.now()},extra);S.log.push(e);const p=plant(pid);
   if(t==='trasplante'&&p&&(!p.tras||d>p.tras))p.tras=d;if(t==='riego'&&p)p.pospuesto='';
   let prodBefore=null;if(e.prod){const pr=S.productos.find(x=>x.id===e.prod);if(pr&&pr.usos!==''&&pr.usos!=null){prodBefore=[pr.id,pr.usos];pr.usos=Math.max(0,pr.usos-1)}}
-  save();renderAll();undoFn=()=>{S.log=S.log.filter(x=>x.id!==e.id);if(prodBefore){const pr=S.productos.find(x=>x.id===prodBefore[0]);if(pr)pr.usos=prodBefore[1]}};toast(`${TYPES[t][0]} registrado`)}
+  const antes=S.plants.reduce((a,x)=>a+dueOf(x).length,0)+(tasksOf(p||{freq:{}}).includes(t)?1:0);save();renderAll();fx(t);if(antes&&!S.plants.some(x=>dueOf(x).length))setTimeout(party,900);undoFn=()=>{S.log=S.log.filter(x=>x.id!==e.id);if(prodBefore){const pr=S.productos.find(x=>x.id===prodBefore[0]);if(pr)pr.usos=prodBefore[1]}};toast(`${TYPES[t][0]} registrado`)}
 $('#tUndo').onclick=()=>{if(undoFn)undoFn();undoFn=null;save();renderAll();$('#toast').classList.remove('on')};
 
 // ---------- Riego que aprende ----------
@@ -565,12 +601,12 @@ const CHECK=svgI('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),FLAME=svgI('<path d="M12 
 const XPT={riego:10,abono:15,girar:5,pinzado:20,plagas:10,alambre:15,foto:20};
 const LEVELS=[[0,'Semilla'],[50,'Brote'],[150,'Plantón'],[350,'Aprendiz'],[700,'Artesano'],[1300,'Maestro'],[2500,'Gran maestro']];
 // Un día cuenta para la racha si registras un cuidado o abres la app sin nada pendiente.
-const goodDays=()=>new Set([...(CFG.okDays||[]),...S.log.filter(e=>e.d<=today()).map(e=>e.d)]);
+const goodDays=()=>new Set([...(CFG.okDays||[]),...S.log.filter(e=>!e.ini&&e.d<=today()).map(e=>e.d)]);
 function streaks(){const g=goodDays();let c=0,d=g.has(today())?today():addDays(today(),-1);while(g.has(d)){c++;d=addDays(d,-1)}
   let best=0,run=0,prev='';for(const x of[...g].sort()){run=prev&&dd(prev,x)===1?run+1:1;prev=x;best=Math.max(best,run)}return{cur:c,best}}
-function level(){const seen=new Set();let xp=0;for(const e of S.log){const k=e.p+e.t+e.d;if(seen.has(k))continue;seen.add(k);xp+=XPT[e.t]||15}
+function level(){const seen=new Set();let xp=0;for(const e of S.log){if(e.ini)continue;const k=e.p+e.t+e.d;if(seen.has(k))continue;seen.add(k);xp+=XPT[e.t]||15}
   let i=0;while(i<LEVELS.length-1&&xp>=LEVELS[i+1][0])i++;const nx=LEVELS[i+1],pct=nx?(xp-LEVELS[i][0])/(nx[0]-LEVELS[i][0])*100:100;return{xp,i,n:LEVELS[i][1],nx,pct}}
-function badges(){const L=S.log,n=t=>new Set(L.filter(e=>e.t===t).map(e=>e.p+e.d)).size,best=streaks().best;
+function badges(){const L=S.log.filter(e=>!e.ini),n=t=>new Set(L.filter(e=>e.t===t).map(e=>e.p+e.d)).size,best=streaks().best;
   return[['b1','Primer brote','Añade tu primera planta','leaf',S.plants.length>0],
   ['b2','Primer riego','Registra un riego','drop',n('riego')>0],
   ['b3','Constante','3 días de racha','flame',best>=3],
@@ -617,13 +653,13 @@ function renderHoy(){const d=new Date(),s=season(),m=d.getMonth()+1;renderScene(
     $('#hoyList').innerHTML=S.plants.map(p=>{const due=dueOf(p);return `<div class="card"><div class="ph"><h3 style="margin:0">${esc(p.nombre)}</h3><button class="link" data-open="${esc(p.id)}">Ver ficha</button></div>${due.length?due.map(t=>taskRow(p,t)).join(''):'<p class="st ok" style="margin:4px 0 0">Nada pendiente hoy.</p>'}</div>`}).join('');
     const cl=calList(S.plants,m);
     $('#mes').innerHTML=`<h2>${d.getDate()<=7?'Empieza '+MES[m-1]+': esto toca':'Este mes, en '+MES[m-1]}</h2>${cl.length?cl.map(([p,e])=>`<div class="evp"><b>${esc(p.nombre)}</b><ul class="evl">${e.map(([i,t])=>`<li>${ic(i)}<span>${esc(t)}</span></li>`).join('')}</ul></div>`).join(''):'<p class="note" style="margin:0">Sin trabajos especiales este mes.</p>'}<div class="row" style="margin-top:8px"><a class="link" href="#taller">Ver el calendario del año</a></div>`}
-  const[h,li]=TIPS[s];$('#tip').innerHTML=`<h3>${h}</h3><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+  const[h,li]=TIPS[s];$('#tip').innerHTML=`<h3>${h}</h3><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;mood(n)}
 
 function renderPlantas(){$('#pList').innerHTML=S.plants.length?S.plants.map(p=>{const n=dueOf(p).length;
   return `<button class="pc" data-open="${esc(p.id)}"><span class="thumb">${cover(p)}</span><span><b>${esc(p.nombre)}</b><small>${esc(spName(p))} · ${p.lugar==='exterior'?'exterior':p.lugar==='mixto'?'dentro y fuera':'interior'}</small></span><span class="badge ${n?'due':''}">${n?n+' pendiente'+(n>1?'s':''):'Al día'}</span></button>`}).join(''):'<div class="card empty">Aún no tienes plantas. Pulsa “Añadir”.</div>';hydratePhotos($('#pList'))}
 
 // ---------- Ficha de planta ----------
-const PTABS=[['cuidados','Cuidados'],['necesidades','Necesidades'],['historial','Historial'],['fotos','Fotos'],['medidas','Medidas'],['diario','Diario'],['editar','Editar']];
+const PTABS=[['cuidados','Cuidados'],['necesidades','Necesidades'],['historia','Historia'],['historial','Historial'],['fotos','Fotos'],['medidas','Medidas'],['diario','Diario'],['editar','Editar']];
 function chart(pts,unit,color){if(pts.length<2)return'<p class="note" style="margin:0">Añade al menos dos medidas para ver la gráfica.</p>';
   const W=320,H=140,L=34,R=10,T=12,B=24,xs=pts.map(p=>pd(p[0]).getTime()),ys=pts.map(p=>p[1]);
   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),yl=y0-(y1-y0||1)*.15,yh=y1+(y1-y0||1)*.15;
@@ -641,11 +677,14 @@ function renderPlanta(){const p=plant(cur);if(!p){$('#pv').innerHTML='<div class
     `<div class="card"><h2>Lo que toca</h2>${tasksOf(p).map(t=>taskRow(p,t)).join('')}</div><div class="card"><h2>Registrar otro cuidado</h2><div class="grid">${['poda','alambrado','trasplante','defoliado','tratamiento','nota'].map(t=>`<button class="btn ghost" data-other="${t}" data-p="${esc(p.id)}"><span class="ico k-${t}" style="width:34px;height:34px;border-radius:11px">${ic(TYPES[t][1])}</span>${TYPES[t][0]}</button>`).join('')}</div></div>
     <div class="row" style="margin:0"><button class="btn ghost wide" data-diag="${esc(p.id)}">${ic('med')} ¿Ves algo raro? Diagnóstico guiado</button></div>`}
   else if(ptab==='necesidades'){const it=[['sun','Luz y ubicación',s.luz],['drop','Riego',s.agua+(adjTxt(p)?' '+adjTxt(p):'')],['food','Abono',s.ab+' '+GEN.npk],['cut','Poda y pinzado',s.poda],['wire','Alambrado',s.alam],['pot','Trasplante',s.tras+(p.tras?` Último: ${fdateY(p.tras)}.`:'')],['box','Sustrato',s.sust+' '+GEN.secoBcn],['pot','Maceta',potAdvice(p)],['temp','Temperatura mínima',`Unos ${s.min} °C.`],['bug','Plagas y enfermedades',s.plag]];
-    h+=`<div class="card"><h2>Lo que necesita</h2><div class="needs">${it.map(([i,t,x])=>`<div class="need"><span class="ico">${ic(i)}</span><div><b>${t}</b>${esc(x)}</div></div>`).join('')}</div>
+    const cada=t=>{const v=effIv(p,t);return v?'Cada '+v+' días':'En pausa'};
+    h+=`<div class="tiles">${[['sun','Luz',p.luz==='sol'?'Sol directo':p.luz==='poca'?'Poca: mejora':'Mucha luz','var(--gold)'],['drop','Riego',cada('riego'),'var(--water)'],['food','Abono',cada('abono'),'var(--feed)'],['temp','Mínima',s.min+' °C','var(--pest)']].map(([i,t,v,c])=>`<div class="tile" style="--c:${c}">${ic(i)}<small>${t}</small><b>${v}</b></div>`).join('')}</div>
+    <div class="card"><h2>Lo que necesita</h2><div class="acc">${it.map(([i,t,x])=>`<details><summary><span class="ico">${ic(i)}</span><b>${t}</b></summary><p>${esc(x)}</p></details>`).join('')}</div>
     <p class="note">Fuente: <a href="${esc(s.src)}" target="_blank" rel="noopener">guía de ${esc(s.n)} de Bonsai Empire</a>, adaptada al clima mediterráneo.</p></div>
     <div class="row" style="margin:0 0 14px"><button class="btn wide" data-more="${esc(p.id)}">${ic('star')} Ampliar con IA: productos concretos y más info</button></div>
     <div class="card"><h2>Ahora, en ${SEAS[season()].toLowerCase()}</h2><table class="sum"><tbody>${tasksOf(p).map(t=>{const v=effIv(p,t);return `<tr><td>${TYPES[t][0]}</td><td>${v?'cada '+v+' días':'en pausa'}</td></tr>`}).join('')}</tbody></table></div>
     <div class="card"><h2>Su año</h2>${[...Array(12)].map((_,i)=>{const m=i+1,e=monthEvents(p,m);return e.length?`<div class="evp${m===new Date().getMonth()+1?' now':''}"><b>${cap(MES[i])}</b><ul class="evl">${e.map(([k,t])=>`<li>${ic(k)}<span>${esc(t)}</span></li>`).join('')}</ul></div>`:''}).join('')}</div>`}
+  else if(ptab==='historia'){h+=historia(p)}
   else if(ptab==='historial'){const L=S.log.filter(e=>e.p===p.id),days=[...Array(30)].map((_,i)=>addDays(today(),i-29));
     const used=['todo',...Object.keys(TYPES).filter(t=>L.some(e=>e.t===t))],F=L.filter(e=>filt==='todo'||e.t===filt).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
     h+=`<div class="card"><h2>Últimos 30 días</h2><div class="strip">${days.map(d=>`<i class="${L.some(e=>e.t==='riego'&&e.d===d)?'r':''} ${L.some(e=>e.t==='abono'&&e.d===d)?'a':''}"></i>`).join('')}</div>
@@ -690,6 +729,7 @@ function renderPlanta(){const p=plant(cur);if(!p){$('#pv').innerHTML='<div class
     $('#jOk').onclick=()=>{const t=$('#jIn').value.trim();if(!t)return;S.diario.push({id:uid(),p:p.id,d:today(),t});save();renderPlanta();renderGame()}}}
 
 // ---------- Alta de planta ----------
+const OPTIC={'lugar:interior':'home','lugar:exterior':'sun','lugar:mixto':'turn','luz:sol':'sun','luz:indirecta':'cloud','luz:poca':'box','maceta:peq':'pot','maceta:med':'pot','maceta:gra':'pot','sust:bonsai':'box','sust:univ':'box','sust:nose':'box','abono:liq':'drop','abono:sol':'food','abono:no':'food'};
 const STEPS=[
 {q:'¿Cómo se llama tu planta?',sub:'Un nombre para reconocerla, por ejemplo “Ficus del salón”.',f:'nombre',type:'text'},
 {q:'¿Qué especie es?',sub:'Si no lo sabes, haz una foto y la IA la reconoce.',f:'esp',opts:Object.entries(SP).map(([k,s])=>[k,s.n,s.lat])},
@@ -705,9 +745,9 @@ function renderWizard(){if(!W){$('#wz').innerHTML='';return}const st=STEPS[W.ste
   let h=`<div class="prog"><i style="width:${(W.step+1)/STEPS.length*100}%"></i></div><div class="qn">Pregunta ${W.step+1} de ${STEPS.length}</div><h2 class="wq">${st.q}</h2>${st.sub?`<p class="note" style="margin:0">${st.sub}</p>`:''}`;
   if(st.type==='text')h+=`<input id="wIn" style="margin-top:16px" value="${esc(a.nombre)}" placeholder="Mi ficus" maxlength="40">`;
   else if(st.opts){if(st.f==='esp')h+=`<div class="card tip" style="margin:14px 0 0"><label class="btn" style="margin:0;color:var(--on)">${ic('cam')} Identificar con una foto<input type="file" accept="image/*" id="wPh" hidden></label><p class="note" id="wIdM">${W.id?esc(W.id):'Necesita la clave de Gemini (Ajustes → IA).'}</p></div>`;
-    h+=`<div class="opts">${st.opts.map(([v,t,s])=>`<button class="opt ${a[st.f]===v?'on':''}" data-ch="${st.f}" data-val="${v}"><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></button>`).join('')}</div>`;
+    h+=`<div class="opts">${st.opts.map(([v,t,s])=>`<button class="opt ${a[st.f]===v?'on':''}" data-ch="${st.f}" data-val="${v}"><span class="oi">${ic(OPTIC[st.f+':'+v]||'leaf')}</span><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></button>`).join('')}</div>`;
     if(st.f==='esp'&&a.esp==='otra')h+=`<label for="wEsp">¿Cuál es? (opcional)</label><input id="wEsp" value="${esc(a.espTxt)}" placeholder="Pistacia, acer campestre…">`}
-  else if(st.type==='hist')h+=`<label for="wA">¿Desde cuándo la tienes?</label><input type="date" id="wA" value="${a.adq}" max="${today()}"><label for="wT">Último trasplante</label><input type="date" id="wT" value="${a.tras}" max="${today()}"><div class="sw"><span>¿Tiene alambre puesto ahora?</span><input type="checkbox" id="wW" ${a.alambre?'checked':''}></div>`;
+  else if(st.type==='hist')h+=(W.edit?'':`<label>¿Cuándo la regaste por última vez?</label><div class="chips wrap">${[['0','Hoy'],['1','Ayer'],['3','Hace unos 3 días'],['7','Hace una semana'],['nose','No lo sé']].map(([v,t])=>`<button type="button" class="${a.ultimo===v?'on':''}" data-ch="ultimo" data-val="${v}">${t}</button>`).join('')}</div>`)+`<label for="wA">¿Desde cuándo la tienes?</label><input type="date" id="wA" value="${a.adq}" max="${today()}"><label for="wT">Último trasplante</label><input type="date" id="wT" value="${a.tras}" max="${today()}"><div class="sw"><span>¿Tiene alambre puesto ahora?</span><input type="checkbox" id="wW" ${a.alambre?'checked':''}></div>`;
   else{const f=calcFreq(a),w=warns(Object.assign({},a,{freq:f})),s=SP[a.esp]||SP.otra;
     h+=`<div class="card" style="margin-top:16px"><h3>${esc(a.nombre)}</h3><p class="note" style="margin:0 0 8px">${esc(a.esp==='otra'&&a.espTxt?a.espTxt:s.n)} · frecuencias calculadas para tu planta</p><table class="sum"><thead><tr><th>Cuidado</th><th>Prim.</th><th>Ver.</th><th>Oto.</th><th>Inv.</th></tr></thead><tbody>${TASKS.filter(t=>f[t].some(v=>v)).map(t=>`<tr><td>${TYPES[t][0]}</td>${f[t].map(v=>`<td>${v||'—'}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="note">Días entre cada cuidado. El riego se irá ajustando con tus respuestas.</p></div>`+
     (w.length?`<div class="card alert"><h3>Ten en cuenta</h3><ul style="margin:0;padding-left:20px">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')}
@@ -723,7 +763,8 @@ function valid(){const st=STEPS[W.step];return st.type==='text'?W.a.nombre.trim(
 function next(){if(!valid())return;if(W.step<STEPS.length-1){W.step++;renderWizard();scrollTo(0,0);return}
   const a=W.a,freq=calcFreq(a);let p;
   if(W.edit){p=plant(W.edit);Object.assign(p,a,{nombre:a.nombre.trim(),freq})}else{p=Object.assign({id:uid(),creada:today(),ubic:'',notas:'',adj:1,objetivos:[],estilo:ESTILOS[0]},a,{nombre:a.nombre.trim(),freq});S.plants.push(p)}
-  if(a.tras&&!S.log.some(e=>e.p===p.id&&e.t==='trasplante'&&e.d===a.tras))S.log.push({id:uid(),p:p.id,t:'trasplante',d:a.tras,n:''});
+  if(a.tras&&!S.log.some(e=>e.p===p.id&&e.t==='trasplante'&&e.d===a.tras))S.log.push({id:uid(),p:p.id,t:'trasplante',d:a.tras,n:'',ini:true});
+  delete p.ultimo;if(!W.edit&&a.ultimo&&a.ultimo!=='nose')S.log.push({id:uid(),p:p.id,t:'riego',d:addDays(today(),-Number(a.ultimo)),n:'',ts:Date.now(),ini:true});
   if(W.photo){const id=uid();dbSet('photos',id,W.photo);S.fotos.push({id,p:p.id,d:today(),n:'Foto del alta'})}
   W=null;save();cur=p.id;ptab='cuidados';renderAll();location.hash='planta';toast(`${p.nombre} guardada`,false)}
 async function identify(e){const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -881,6 +922,9 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('button');if
   else if(D.delo){const p=plant(cur);p.objetivos=p.objetivos.filter(o=>o.id!==D.delo);save();renderPlanta()}
   else if(D.ph)photoView(D.ph);
   else if(D.cmp)compare();
+  else if(D.share)shareCard(plant(D.share));
+  else if(D.intro)showIntro(0);
+  else if(D.bk)backup();
   else if(D.lapse)lapse();
   else if(D.redo)startWizard(plant(cur));
   else if(D.recalc){const p=plant(cur);p.freq=calcFreq(p);save();renderAll()}
@@ -911,6 +955,63 @@ $('#iIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)se
 $('#q').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'});
 $('#askF').onsubmit=e=>{e.preventDefault();ask()};
 $('#clr').onclick=()=>{chat=[];saveChat();renderChat()};
+
+// ---------- Experiencia ----------
+function mood(n){const h=$('#hero'),sed=S.plants.find(p=>dueOf(p).includes('riego'));
+  h.classList.toggle('sad',!!sed);h.classList.toggle('happy',S.plants.length>0&&!n);
+  if(S.plants.length){$('#hBig').textContent=sed?`${sed.nombre} puede tener sed`:n?`${n} ${n===1?'cuidado te espera':'cuidados te esperan'}`:'Tu bonsái está radiante'}
+  const f=CFG.portada===false?null:[...S.fotos].sort((a,b)=>a.d<b.d?1:-1)[0],im=$('#hPhoto');
+  h.classList.toggle('foto',!!f);im.hidden=!f;if(f)photoUrl(f.id).then(u=>{if(u&&im.src!==u)im.src=u})}
+function fx(t){navigator.vibrate?.(35);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const agua=t==='riego';$('#fx').innerHTML=Array.from({length:agua?26:14},()=>`<i class="${agua?'gota':'hoja'}" style="left:${Math.random()*100}%;animation-delay:${(Math.random()*.4).toFixed(2)}s"></i>`).join('');
+  clearTimeout(fx.k);fx.k=setTimeout(()=>$('#fx').innerHTML='',1800)}
+function party(){navigator.vibrate?.([60,50,120]);const C=['#c8f560','#5ee68a','#f5c76b','#58b7ff','#ff6f8d'],st=streaks();
+  sheet(`<div class="done"><div class="medal">${CHECK}</div><h2>¡Día completado!</h2><p class="note">Racha de ${st.cur} ${st.cur===1?'día':'días'}. Tu bonsái te lo agradece.</p><button class="btn wide" id="ok">Genial</button></div>`);$('#ok').onclick=close;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  $('#fx').innerHTML=Array.from({length:60},(_,i)=>`<i class="conf" style="left:${Math.random()*100}%;background:${C[i%5]};animation-delay:${(Math.random()*.6).toFixed(2)}s"></i>`).join('');
+  clearTimeout(fx.k);fx.k=setTimeout(()=>$('#fx').innerHTML='',2400)}
+
+const INTRO=[['leaf','Tu bonsái, en buenas manos','Nebari calcula cuándo regar, abonar y podar según tu especie, tu casa y la estación.'],
+['flame','Cuida, sube de nivel','Mantén tu racha, desbloquea logros y mira cómo pasas de Semilla a Gran maestro.'],
+['cam','Mira cómo crece','Una foto al mes y tendrás la historia de tu bonsái para reproducirla y compartirla.']];
+function showIntro(i){const[k,t,x]=INTRO[i],el=$('#intro');el.classList.add('on');
+  el.innerHTML=`<div class="il"><span class="orb">${bIc(k)}</span></div><h2>${t}</h2><p>${x}</p><div class="dots">${INTRO.map((_,j)=>`<i class="${i===j?'on':''}"></i>`).join('')}</div><button class="btn wide" id="iNext">${i<2?'Siguiente':'Empezar'}</button><button class="link" id="iSkip">Saltar</button>`;
+  const fin=add=>{el.classList.remove('on');CFG.intro=true;saveCfg();if(add&&!S.plants.length)startWizard()};
+  $('#iNext').onclick=()=>i<2?showIntro(i+1):fin(true);$('#iSkip').onclick=()=>fin(false)}
+
+function historia(p){const ev=[];
+  S.fotos.filter(f=>f.p===p.id).forEach(f=>ev.push([f.d,'cam','Foto',f.n,f.id]));
+  S.medidas.filter(m=>m.p===p.id).forEach(m=>ev.push([m.d,'box','Medida',[m.alt!=null?m.alt+' cm de alto':'',m.gro!=null?m.gro+' cm de tronco':''].filter(Boolean).join(' · ')]));
+  S.diario.filter(x=>x.p===p.id).forEach(x=>ev.push([x.d,'leaf','Diario',x.t]));
+  S.log.filter(e=>e.p===p.id&&['poda','alambrado','trasplante','defoliado','tratamiento'].includes(e.t)).forEach(e=>ev.push([e.d,TYPES[e.t][1],TYPES[e.t][0],e.n]));
+  const ini=p.adq||p.creada||today();ev.push([ini,'home',p.adq?'Llegó a casa':'Empezasteis en Nebari','']);
+  ev.sort((a,b)=>a[0]<b[0]?1:-1);const dias=Math.max(0,dd(ini,today())),nf=S.fotos.filter(f=>f.p===p.id).length;
+  return `<div class="card lvl"><h2 style="margin:0">${dias} ${dias===1?'día':'días'} juntos</h2><p class="note">${nf} ${nf===1?'foto':'fotos'} en su historia</p><div class="row" style="justify-content:center">${nf>1?'<button class="btn" data-lapse="1">▶ Reproducir</button>':''}<button class="btn ghost" data-share="${esc(p.id)}">Compartir tarjeta</button></div></div>
+  <div class="tl">${ev.map(([d,i,t,x,id])=>`<div class="tle"><span class="ico">${ic(i)}</span><div class="card"><small>${fdateY(d)}</small><b>${esc(t)}</b>${x?`<p>${esc(x)}</p>`:''}${id?imgTag(id,'Foto'):''}</div></div>`).join('')}</div>`}
+
+const loadImg=src=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src});
+async function shareCard(p){if(!p)return;const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
+  const bg=g.createRadialGradient(540,520,80,540,520,900);bg.addColorStop(0,'#1d5233');bg.addColorStop(1,'#060b08');g.fillStyle=bg;g.fillRect(0,0,1080,1350);
+  const f=S.fotos.filter(x=>x.p===p.id).sort((a,b)=>a.d<b.d?1:-1)[0],u=f&&await photoUrl(f.id);
+  const im=await loadImg(u||'icon-512.png'),k=Math.max(920/im.width,920/im.height);
+  g.save();g.beginPath();g.roundRect(80,80,920,920,48);g.clip();g.drawImage(im,540-im.width*k/2,540-im.height*k/2,im.width*k,im.height*k);g.restore();
+  g.textAlign='center';g.fillStyle='#eef6ef';g.font='700 76px Sora, sans-serif';g.fillText(p.nombre,540,1110,920);
+  g.fillStyle='#c8f560';g.font='600 38px Manrope, sans-serif';const st=streaks();g.fillText(`${spName(p)} · racha de ${st.cur} ${st.cur===1?'día':'días'} · ${level().n}`,540,1180,940);
+  g.fillStyle='#8ea294';g.font='500 32px Manrope, sans-serif';g.fillText('Cuidado con Nebari',540,1280);
+  c.toBlob(b=>entregar(new File([b],'nebari.png',{type:'image/png'})),'image/png')}
+async function entregar(file){try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();toast('Guardado en Descargas',false)}
+
+const dataUrl=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+async function backup(){const photos={};for(const f of S.fotos){const b=await dbGet('photos',f.id);if(b)photos[f.id]=await dataUrl(b)}
+  const{key,model,...cfg}=CFG;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'nebari',v:1,state:S,cfg,photos})],{type:'application/json'}));a.download=`nebari-copia-${today()}.json`;a.click();toast('Copia guardada en Descargas',false)}
+$('#bkIn').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;let o;
+  try{o=JSON.parse(await file.text());if(o.app!=='nebari'||!Array.isArray(o.state?.plants))throw 0}catch(x){toast('Ese archivo no es una copia de Nebari',false);return}
+  confirmBox('¿Restaurar la copia?','Sustituirá las plantas y registros que hay ahora en este móvil.',async()=>{
+    for(const[id,u]of Object.entries(o.photos||{}))if(String(u).startsWith('data:image/'))await dbSet('photos',id,await(await fetch(u)).blob());
+    S=normalize(o.state);if(o.cfg)CFG=Object.assign(CFG,o.cfg,{key:CFG.key,model:CFG.model});await save();await saveCfg();location.reload()})};
+$('#fPort').onchange=e=>{CFG.portada=e.target.checked;saveCfg();renderHoy()};
 
 // ---------- Ajustes ----------
 async function searchCity(){const q=$('#cityQ').value.trim();if(!q)return;$('#cityRes').innerHTML='<p class="note">Buscando…</p>';
@@ -947,8 +1048,9 @@ addEventListener('hashchange',route);
 
 (async()=>{const[st,cfg,ch,c,wx]=await Promise.all([dbGet('kv','state'),dbGet('kv','cfg'),dbGet('kv','chat'),dbGet('kv','cur'),dbGet('kv','wx')]);
   S=normalize(st);if(cfg)CFG=Object.assign(CFG,cfg);if(Array.isArray(ch))chat=ch;if(c)cur=c;if(wx)WX=wx;
-  $('#cityNow').textContent=CFG.city.name;$('#nHour').value=CFG.hour;$('#fMes').checked=CFG.fotoMes!==false;
-  renderAll();renderKey();renderNotif();route();notify();loadWx();
+  $('#cityNow').textContent=CFG.city.name;$('#nHour').value=CFG.hour;$('#fMes').checked=CFG.fotoMes!==false;$('#fPort').checked=CFG.portada!==false;
+  if(S.plants.some(p=>!p.creada)){S.plants.forEach(p=>p.creada=p.creada||today());save()}
+  renderAll();renderKey();renderNotif();route();notify();loadWx();if(!CFG.intro&&!S.plants.length)showIntro(0);
   try{if(navigator.storage?.persist)await navigator.storage.persist();const e=await navigator.storage?.estimate?.();if(e)$('#stor').textContent=`Espacio usado: ${(e.usage/1048576).toFixed(1)} MB.`}catch(x){}
   if(!(await idb))toast('Este navegador no permite guardar datos.',false)})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){sceneKey='';renderHoy();notify();loadWx()}});
