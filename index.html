@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1f4a2a">
+<meta name="theme-color" content="#060b08">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nebari">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,24 +11,18 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Nebari</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calma de jardín japonés con energía de app moderna
-   IDEA: un bonsái vivo en su mesa de exposición, bajo el cielo real de este momento del día
-   PICTURE: escena a sangre con cielo por horas, colinas, sol o luna, hojas que caen y un moyogi en maceta esmaltada
-   COLOUR and TYPE: verde bosque, celadón de maceta, ámbar de abono, azul de agua; Outfit + Figtree
-   LAYOUT: portada inmersiva, tarjetas flotantes redondeadas, barra de pestañas flotante */
-:root{color-scheme:light dark;
---bg:light-dark(#eef3ec,#0b130e);--card:light-dark(#ffffff,#142019);--card2:light-dark(#f6f9f4,#18271e);--ink:light-dark(#10231a,#e8f1e7);
---mute:light-dark(#5b6f61,#98b0a0);--line:light-dark(#e2eadf,#22362a);--leaf:light-dark(#22713a,#7ed191);--leaf2:light-dark(#2f8a4a,#5fbf76);
---band:#123522;--pot:#c4643f;--lime:#c9e265;--warn:light-dark(#c2512a,#ff9a6e);--soft:light-dark(#e7f0e3,#1b2c21);--on:light-dark(#fff,#08110c);
---shadow:light-dark(0 1px 2px rgba(16,40,24,.05),0 0 0 transparent);--shadow2:light-dark(0 14px 34px -18px rgba(16,50,28,.35),0 0 0 transparent);
---r:22px;--water:#2f86d6;--feed:#d18b16;--turn:#159a8c;--prune:#2f8a4a;--pest:#d1455f;--wirec:#6b7a90}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Nebari · oscuro premium: noche de invernadero, verde eléctrico y cristal */
+:root{color-scheme:dark;
+--bg:#060b08;--card:#0f1712;--card2:#141e18;--ink:#eef6ef;--mute:#8ea294;--line:rgba(190,255,210,.09);--leaf:#5ee68a;--leaf2:#8df5a6;
+--band:#060b08;--lime:#c8f560;--warn:#ff8a5c;--soft:#17231c;--on:#04170b;--gold:#f5c76b;
+--shadow:inset 0 1px 0 rgba(255,255,255,.04);--shadow2:0 18px 40px -24px rgba(0,0,0,.9);
+--r:24px;--water:#58b7ff;--feed:#ffbe4d;--turn:#3ee0c8;--prune:#5ee68a;--pest:#ff6f8d;--wirec:#a7b6cf}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
 h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:0 0 6px}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;border:0;background:none}
@@ -49,12 +43,12 @@ main{max-width:760px;margin:0 auto}
 .hero .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .hero .hx{position:relative;padding:22px max(5vw,18px) 0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .hero .hd{font-size:14px;opacity:.9;font-weight:500}
-.hero .big{font:700 clamp(30px,8.4vw,46px)/1.02 Outfit,sans-serif;margin-top:4px;max-width:12ch;text-shadow:0 2px 18px rgba(0,0,0,.18)}
+.hero .big{font:700 clamp(30px,8.4vw,46px)/1.02 Sora,sans-serif;margin-top:4px;max-width:12ch;text-shadow:0 2px 18px rgba(0,0,0,.18)}
 .hero p{margin:8px 0 0;font-size:15px;opacity:.92;max-width:26ch}
 .ring{flex:none;width:84px;height:84px;position:relative;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 20px Outfit,sans-serif;line-height:1;text-align:center}
-.ring b small{display:block;font:500 11px Figtree,sans-serif;opacity:.85;margin-top:2px}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 20px Sora,sans-serif;line-height:1;text-align:center}
+.ring b small{display:block;font:500 11px Manrope,sans-serif;opacity:.85;margin-top:2px}
 .leafdrop{transform-box:fill-box;transform-origin:center;animation:fall 9s linear infinite}
 .leafdrop.l2{animation-duration:12s;animation-delay:-4s}.leafdrop.l3{animation-duration:14s;animation-delay:-8s}
 @keyframes fall{0%{transform:translate(0,-30px) rotate(0);opacity:0}10%{opacity:1}50%{transform:translate(-26px,120px) rotate(160deg)}90%{opacity:1}100%{transform:translate(10px,260px) rotate(320deg);opacity:0}}
@@ -66,7 +60,7 @@ main{max-width:760px;margin:0 auto}
 /* Tarjetas */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--shadow),var(--shadow2)}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
-.sec{font:600 13px Figtree,sans-serif;color:var(--mute);margin:22px 4px 10px;display:flex;align-items:center;gap:8px}
+.sec{font:600 13px Manrope,sans-serif;color:var(--mute);margin:22px 4px 10px;display:flex;align-items:center;gap:8px}
 .sec::after{content:"";flex:1;height:1px;background:var(--line)}
 .task{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .ph+.task,h2+.task{border-top:0}
@@ -87,7 +81,7 @@ main{max-width:760px;margin:0 auto}
 .grid .btn{flex-direction:column;height:84px;font-size:14px;font-weight:500;white-space:normal;text-align:center;border-radius:18px}
 .grid svg{width:24px;height:24px}
 .tip{background:linear-gradient(160deg,var(--soft),var(--card2));border:1px solid var(--line)}.tip ul{margin:6px 0 0;padding-left:20px}.tip li{margin:4px 0}
-.alert{background:light-dark(#fff1ea,#2a1810);border-color:light-dark(#f6d5c4,#4a2a1c);color:light-dark(#7a2d10,#ffc9b0)}
+.alert{background:#1f130d;border-color:rgba(255,138,92,.25);color:#ffc9b0}
 .alert h3{display:flex;align-items:center;gap:8px}.alert h3 svg{width:20px;height:20px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
 .chips button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500}
@@ -100,7 +94,7 @@ main{max-width:760px;margin:0 auto}
 .pc .thumb{width:100%;height:auto;aspect-ratio:4/3;border-radius:0}
 .pc .thumb svg{width:56px;height:56px}
 .pc>span:nth-child(2){padding:12px 14px 14px}
-.pc b{font:600 17px Outfit,sans-serif;display:block}.pc small{color:var(--mute);font-size:14px;display:block}
+.pc b{font:600 17px Sora,sans-serif;display:block}.pc small{color:var(--mute);font-size:14px;display:block}
 .pc .badge{position:absolute;top:10px;right:10px;backdrop-filter:blur(8px)}
 .thumb{width:64px;height:64px;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--leaf) 22%,var(--soft)),var(--soft));overflow:hidden;display:grid;place-items:center;color:var(--leaf);flex:none}
 .thumb img{width:100%;height:100%;object-fit:cover}.thumb svg{width:34px;height:34px}
@@ -119,7 +113,7 @@ main{max-width:760px;margin:0 auto}
 .legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:12px;flex-wrap:wrap}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 .legend span:last-child::before{display:none}
-.month{font:600 14px Outfit,sans-serif;color:var(--mute);margin:18px 0 6px}.month:first-child{margin-top:0}
+.month{font:600 14px Sora,sans-serif;color:var(--mute);margin:18px 0 6px}.month:first-child{margin-top:0}
 .entry{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .entry .ico{width:38px;height:38px;border-radius:12px}.entry .ico svg{width:19px;height:19px}
 .entry small{display:block;color:var(--mute);font-size:13px}
@@ -161,8 +155,8 @@ td{padding:4px}td input{text-align:right;padding:8px;min-height:40px}
 
 /* Alta */
 .prog{height:8px;border-radius:9px;background:var(--soft);margin:0 0 18px;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--leaf));transition:width .35s}
-.qn{font:600 13px Figtree,sans-serif;color:var(--mute);margin-bottom:6px}
-.wq{font:700 clamp(26px,7vw,34px)/1.08 Outfit,sans-serif;margin:0 0 6px}
+.qn{font:600 13px Manrope,sans-serif;color:var(--mute);margin-bottom:6px}
+.wq{font:700 clamp(26px,7vw,34px)/1.08 Sora,sans-serif;margin:0 0 6px}
 .opts{display:grid;gap:10px;margin-top:14px}
 .opt{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:10px;align-items:center;text-align:left;padding:15px 16px;border-radius:18px;background:var(--card);border:2px solid var(--line);min-height:58px;transition:border-color .15s,transform .12s}
 .opt:active{transform:scale(.99)}
@@ -181,14 +175,14 @@ td{padding:4px}td input{text-align:right;padding:8px;min-height:40px}
 .evp{padding:9px 0;border-top:1px solid var(--line)}.evp:first-of-type{border-top:0}.evp.now{background:var(--soft);border-radius:14px;padding:9px 12px}
 .evl{list-style:none;margin:4px 0 0;padding:0}.evl li{display:flex;gap:9px;align-items:flex-start;margin:5px 0;font-size:15px}.evl svg{width:18px;height:18px;flex:none;color:var(--leaf);margin-top:2px}
 .nowc{border:2px solid var(--leaf)}
-.chart{width:100%;height:auto;display:block}.chart .ax line{stroke:var(--line);stroke-width:1.5}.chart .ax text{fill:var(--mute);font-size:11px;font-family:Figtree,sans-serif}
+.chart{width:100%;height:auto;display:block}.chart .ax line{stroke:var(--line);stroke-width:1.5}.chart .ax text{fill:var(--mute);font-size:11px;font-family:Manrope,sans-serif}
 .cmp{position:relative;border-radius:18px;overflow:hidden;background:var(--soft);margin:12px 0 8px;aspect-ratio:3/4;max-height:60vh}
 .cmp img,.sheet .cmp img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}.cmpA{position:absolute;inset:0}
 .cmpL{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.5)}
 .lapse{position:relative}.lapse span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;padding:4px 10px;border-radius:99px;font-size:14px}
 .glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .gcard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px 14px;color:var(--ink);box-shadow:var(--shadow2)}
-.gcard svg{width:100%;height:auto;color:var(--mute);margin-bottom:8px;background:var(--soft);border-radius:14px}.gcard b{font:600 16px Outfit,sans-serif}.gcard small{color:var(--mute);font-size:13px}
+.gcard svg{width:100%;height:auto;color:var(--mute);margin-bottom:8px;background:var(--soft);border-radius:14px}.gcard b{font:600 16px Sora,sans-serif}.gcard small{color:var(--mute);font-size:13px}
 .gpic svg{width:100%;height:auto;color:var(--mute);background:var(--soft);border-radius:16px;margin-bottom:12px}
 .gsteps{padding-left:22px}.gsteps li{margin:9px 0}
 .obj{display:grid;grid-template-columns:24px minmax(0,1fr) 44px;gap:10px;align-items:center}.obj input{width:22px;height:22px;min-height:0;accent-color:var(--leaf)}.obj .done{text-decoration:line-through;color:var(--mute)}
@@ -208,13 +202,80 @@ nav a svg{width:23px;height:23px}nav a.on{color:var(--leaf);background:color-mix
 .toast.on{display:flex;animation:in .25s ease}.toast button{color:var(--lime);font-weight:700;min-height:36px;padding:0 8px}
 .acct{display:flex;align-items:center;gap:12px}
 ol{padding-left:20px;margin:0}ol li{margin:4px 0}
+
+/* ===== Capa premium ===== */
+body{background:radial-gradient(90% 45% at 100% 0,rgba(94,230,138,.09),transparent 70%),radial-gradient(70% 40% at 0 55%,rgba(62,224,200,.06),transparent 70%),var(--bg);background-attachment:fixed;font-size:15.5px}
+h2{font-size:19px;font-weight:600}h3{font-size:16px;font-weight:600}
+.top{background:rgba(6,11,8,.62);color:var(--ink);padding-top:calc(12px + env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+.top h1{font-size:19px;letter-spacing:-.02em}
+.tr{display:flex;gap:8px;align-items:center}
+.pill{display:flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);font:600 14px Sora,sans-serif}
+.pill svg{width:17px;height:17px}.pill.hot{color:var(--gold);border-color:rgba(245,199,107,.35);background:rgba(245,199,107,.1)}
+.pill.ib{width:38px;padding:0;justify-content:center;color:var(--mute)}
+.card{background:linear-gradient(165deg,rgba(28,42,33,.82),rgba(13,21,16,.9));border-color:var(--line)}
+.hero{min-height:clamp(470px,124vw,540px);border-radius:0 0 36px 36px;margin-bottom:0}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--bg));z-index:-1}
+.hero .hd{color:var(--leaf);font-weight:700;font-size:12px;letter-spacing:.09em;text-transform:uppercase;opacity:1}
+.hero .big{font-weight:600;font-size:clamp(28px,7.8vw,42px);letter-spacing:-.035em;margin-top:8px}
+.hero p{color:var(--mute);opacity:1}
+.ring{width:78px;height:78px;filter:drop-shadow(0 0 14px rgba(94,230,138,.25))}.ring b{font-size:18px}
+.aura{animation:glow 6s ease-in-out infinite}
+.fly{animation:fly 7s ease-in-out infinite;transform-box:fill-box}
+@keyframes fly{0%,100%{transform:translate(0,0);opacity:.15}50%{transform:translate(8px,-18px);opacity:1}}
+.stats{z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px;margin:-34px 0 14px;position:relative}
+.stat{text-align:left;padding:15px 16px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(165deg,rgba(30,46,36,.88),rgba(13,21,16,.94));backdrop-filter:blur(16px);box-shadow:var(--shadow),var(--shadow2);display:block;color:var(--ink)}
+.stat small{display:block;color:var(--mute);font-size:12px;font-weight:600}
+.stat b{display:flex;align-items:center;gap:6px;font:600 24px Sora,sans-serif;letter-spacing:-.03em;margin:4px 0 2px}
+.stat b svg{width:22px;height:22px;color:var(--gold)}.stat.lv b{font-size:19px;min-height:36px}
+.xp{height:7px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 5px}.xp i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--turn),var(--lime));box-shadow:0 0 12px rgba(200,245,96,.6)}
+.btn{background:linear-gradient(135deg,var(--lime),var(--leaf));color:var(--on);font-weight:700;border-radius:16px;box-shadow:0 10px 26px -12px rgba(94,230,138,.8)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink)}.btn.warn{color:#24100a}
+.task{grid-template-columns:46px minmax(0,1fr) 50px}
+.ico{border-radius:16px}.ico[class*=k-]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 28%,transparent)}
+.check{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(190,255,210,.22);color:var(--mute);transition:transform .15s,background .2s}
+.check svg{width:22px;height:22px}.check.due{border-color:var(--leaf);color:var(--leaf);box-shadow:0 0 18px -4px rgba(94,230,138,.55)}
+.check:active{transform:scale(.88);background:var(--leaf);color:var(--on)}
+.bar{height:4px;margin-top:8px}.bar i{background:linear-gradient(90deg,var(--turn),var(--leaf))}.bar i.due{background:linear-gradient(90deg,var(--gold),var(--warn))}
+.tip{background:linear-gradient(160deg,rgba(94,230,138,.12),rgba(13,21,16,.9) 60%)}
+.chips button{background:rgba(255,255,255,.04)}.chips button.on{background:var(--leaf);color:var(--on);font-weight:700}
+.tabs{background:rgba(255,255,255,.04)}.tabs button.on{background:var(--soft);color:var(--leaf);box-shadow:inset 0 0 0 1px var(--line)}
+.plist{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.pc{background:var(--card)}.pc .thumb{aspect-ratio:16/11;background:radial-gradient(60% 70% at 50% 45%,rgba(94,230,138,.22),transparent),#0c140f}
+.pc .thumb svg{width:76%;height:76%}
+.plist.rows .pc .thumb svg,.snap .thumb svg{width:80%;height:80%}
+.badge{background:rgba(6,11,8,.7);border:1px solid rgba(94,230,138,.35)}.badge.due{background:var(--warn);color:#24100a;border-color:transparent}
+.thumb{background:#122019}
+nav{background:rgba(16,25,19,.82);border-radius:28px;box-shadow:0 20px 44px -16px #000,var(--shadow)}
+nav a{border-radius:22px}nav a.on{color:var(--on);background:linear-gradient(135deg,var(--lime),var(--leaf));box-shadow:0 0 22px -6px rgba(94,230,138,.9)}
+.sheet{background:#0f1712;border-top:1px solid var(--line)}.modal{background:rgba(0,0,0,.68)}
+.toast{background:#eef6ef;color:#07110b}.toast button{color:#137a37}
+.msg.u{background:linear-gradient(135deg,var(--lime),var(--leaf))}
+/* Logros */
+.lvl{text-align:center;padding:26px 18px}
+.medal{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font:600 34px Sora,sans-serif;color:var(--lime);background:radial-gradient(circle,rgba(94,230,138,.22),transparent 70%);border:2px solid rgba(200,245,96,.55);box-shadow:0 0 34px -6px rgba(94,230,138,.6)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin-top:12px}
+.week span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mute);font-weight:600}
+.week i{width:34px;height:34px;max-width:100%;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.week i svg{width:17px;height:17px}.week .ok i{background:linear-gradient(135deg,#ffd97a,#ff9d4d);border-color:transparent;color:#2b1500}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.bdg{text-align:center;padding:16px 8px 12px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.bdg i{width:50px;height:50px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.05);color:#56665b}
+.bdg i svg{width:24px;height:24px}.bdg b{display:block;font-size:13px;line-height:1.25}.bdg small{display:block;font-size:11.5px;color:var(--mute);margin-top:4px;line-height:1.3}
+.bdg.on{border-color:rgba(245,199,107,.4);background:linear-gradient(170deg,rgba(245,199,107,.14),var(--card))}
+.bdg.on i{background:linear-gradient(135deg,#ffe39a,#f0a63c);color:#2b1a00;box-shadow:0 0 20px -5px #f5c76b}
+.win{position:fixed;left:12px;right:12px;top:calc(14px + env(safe-area-inset-top));margin:auto;max-width:420px;z-index:20;display:none;gap:14px;align-items:center;padding:14px 16px;border-radius:22px;background:linear-gradient(135deg,#2b2410,#111a14);border:1px solid rgba(245,199,107,.55);box-shadow:0 20px 50px -14px #000;color:var(--ink);text-align:left}
+.win.on{display:flex;animation:drop .5s cubic-bezier(.2,1.3,.4,1)}@keyframes drop{from{transform:translateY(-130%)}}
+.win i{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe39a,#f0a63c);color:#2b1a00}.win i svg{width:24px;height:24px}
+.win small{display:block;color:var(--gold);font-weight:700;font-size:12px}.win b{font:600 16px Sora,sans-serif}
+@media(prefers-reduced-motion:reduce){.aura,.fly,.win.on{animation:none}}
 </style>
 </head>
 <body>
-<header class="top"><h1><svg viewBox="0 0 24 24" fill="none" stroke="#c9e265" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/></svg>Nebari</h1><span class="chip" id="tSeason">Invierno</span></header>
+<header class="top"><h1><svg viewBox="0 0 24 24" fill="none" stroke="#c9e265" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/></svg>Nebari</h1><div class="tr"><button class="pill" id="tStreak" data-go="logros" aria-label="Racha"></button><button class="pill ib" data-go="ajustes" aria-label="Ajustes" id="tGear"></button></div></header>
 <main>
 <section class="view" id="hoy">
-  <div class="hero" id="hero"><svg class="scene" id="scene" viewBox="0 -120 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="hx"><div><div class="hd" id="hDate">Hoy</div><div class="big" id="hBig">Hola</div><p id="hSub"></p></div><div class="ring" id="ring"></div></div></div>
+  <div class="hero" id="hero"><svg class="scene" id="scene" viewBox="0 -120 400 552" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="hx"><div><div class="hd" id="hDate">Hoy</div><div class="big" id="hBig">Hola</div><p id="hSub"></p></div><div class="ring" id="ring"></div></div></div>
+  <div class="stats" id="stats"></div>
   <div id="alerts"></div>
   <div id="hoyList"></div>
   <div id="snap"></div>
@@ -222,6 +283,8 @@ ol{padding-left:20px;margin:0}ol li{margin:4px 0}
   <div class="card" id="mes"></div>
   <div class="card tip" id="tip"></div>
 </section>
+
+<section class="view" id="logros"><div id="lg"></div></section>
 
 <section class="view" id="plantas">
   <div class="ph"><h2 style="margin:0">Mis plantas</h2><button class="btn" data-add="1">+ Añadir</button></div>
@@ -270,12 +333,13 @@ ol{padding-left:20px;margin:0}ol li{margin:4px 0}
     <p class="note" id="stor"></p>
     <div class="row"><button class="btn ghost" id="imp" type="button">Importar desde la versión de Claude</button></div>
     <textarea id="impT" rows="3" style="display:none;margin-top:10px" placeholder="Pega aquí la copia y vuelve a pulsar Importar"></textarea><p class="note" id="impM"></p>
-    <p class="note">Nebari v2 · Fichas de especies basadas en las guías de <a href="https://www.bonsaiempire.com/tree-species" target="_blank" rel="noopener">Bonsai Empire</a>. Tiempo: Open-Meteo.</p></div>
+    <p class="note">Nebari v3 · Fichas de especies basadas en las guías de <a href="https://www.bonsaiempire.com/tree-species" target="_blank" rel="noopener">Bonsai Empire</a>. Tiempo: Open-Meteo.</p></div>
 </section>
 </main>
 
 <nav id="nav"></nav>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<button class="win" id="win" data-go="logros"></button>
 <div class="toast" id="toast"><span id="tMsg"></span><button id="tUndo">Deshacer</button></div>
 
 <script src="especies.js"></script>
@@ -458,34 +522,31 @@ function foliage(cx,cy,w,hh,seed){const r=rnd(seed),n=Math.round(w/9);let o=`<el
   return o}
 let sceneKey='';
 function renderScene(){const k=skyNow();if(k===sceneKey)return;sceneKey=k;const c=SKIES[k],night=k==='noche';
-  const stars=c.st?Array.from({length:26},(_,i)=>{const r=rnd(i+7);return `<circle cx="${(r()*400).toFixed(0)}" cy="${(r()*260-120).toFixed(0)}" r="${(r()*1.3+.4).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`}).join(''):'';
-  const cloud=(x,y,s)=>`<g opacity="${c.cl}" transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="12" fill="#fff"/><ellipse cx="-14" cy="-8" rx="16" ry="12" fill="#fff"/><ellipse cx="12" cy="-10" rx="20" ry="15" fill="#fff"/></g>`;
-  const sy=k==='noche'?30:k==='dia'?120:190;const T='M205 300 C186 282 172 264 180 246|C188 230 222 218 212 198|C203 182 186 170 192 150|C197 135 211 124 205 104'.split('|');
-  let trunk='',x0='M205 300';const wd=[34,25,18,11];T.forEach((seg,i)=>{const d=(i?x0:'')+' '+(i?seg:seg.replace('M205 300 ',''));const pth=i?`${x0} ${seg}`:seg;trunk+=`<path d="${pth}" stroke="url(#bark)" stroke-width="${wd[i]}" stroke-linecap="round" fill="none"/>`;x0='M'+seg.trim().split(' ').slice(-2).join(' ')});
-  $('#scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.t}"/><stop offset="1" stop-color="${c.b}"/></linearGradient>
-  <radialGradient id="glow"><stop offset="0" stop-color="${c.sun}" stop-opacity=".9"/><stop offset="1" stop-color="${c.sun}" stop-opacity="0"/></radialGradient>
-  <linearGradient id="glaze" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f9ea3"/><stop offset=".55" stop-color="#2d6f76"/><stop offset="1" stop-color="#1c4d54"/></linearGradient>
-  <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a7464"/><stop offset=".5" stop-color="#6b5647"/><stop offset="1" stop-color="#4b3b31"/></linearGradient>
-  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4630"/><stop offset="1" stop-color="#4a2e1f"/></linearGradient></defs>
-  <rect y="-120" width="400" height="500" fill="url(#sky)"/>${stars}<rect y="-120" width="400" height="200" fill="url(#shade)"/>
-  <circle class="sunglow" cx="345" cy="${sy}" r="70" fill="url(#glow)" opacity="${c.g}"/><circle cx="345" cy="${sy}" r="${night?18:26}" fill="${c.sun}"/>${night?`<circle cx="353" cy="${sy-6}" r="16" fill="${c.t}" opacity=".9"/>`:''}
-  ${cloud(60,150,1)}${cloud(240,40,.7)}
-  <path d="M0 262C60 236 120 252 180 240S300 226 400 250V380H0Z" fill="${c.h1}"/><path d="M0 300C80 276 150 296 230 282S340 272 400 290V380H0Z" fill="${c.h2}"/>
-  <g transform="translate(20 34) scale(.9)"><ellipse cx="200" cy="352" rx="150" ry="8" fill="#000" opacity=".22"/>
-  <rect x="58" y="344" width="284" height="12" rx="6" fill="url(#wood)"/><rect x="80" y="354" width="14" height="30" rx="3" fill="#43291b"/><rect x="306" y="354" width="14" height="30" rx="3" fill="#43291b"/>
-  <rect x="132" y="336" width="20" height="9" rx="2" fill="#173f45"/><rect x="248" y="336" width="20" height="9" rx="2" fill="#173f45"/>
-  <path d="M114 302H286L273 338H127Z" fill="url(#glaze)"/><rect x="104" y="293" width="192" height="13" rx="6.5" fill="#5aa9ad"/><path d="M118 310L128 334" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/>
-  <ellipse cx="200" cy="297" rx="88" ry="6" fill="#33251c"/>
-  <path d="M174 299Q205 268 238 299Z" fill="url(#bark)"/><path d="M205 296C190 294 172 298 158 300M205 296C220 294 240 298 254 300" stroke="#6b5647" stroke-width="6" stroke-linecap="round" fill="none"/>
-  ${[[120,296,9],[134,294,7],[262,295,9],[276,297,6],[246,293,6],[150,297,6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#5b8f3a"/><circle cx="${x-2}" cy="${y-2}" r="${r*.5}" fill="#8cc152"/>`).join('')}
-  <path d="M128 298c2-14 26-20 38-4z" fill="#7d8790"/><path d="M134 292c6-8 18-10 26-2" stroke="#b9c2c9" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  const T='M205 300 C186 282 172 264 180 246|C188 230 222 218 212 198|C203 182 186 170 192 150|C197 135 211 124 205 104'.split('|');
+  let trunk='',x0='M205 300';const wd=[34,25,18,11];T.forEach((seg,i)=>{const pth=i?`${x0} ${seg}`:seg;trunk+=`<path d="${pth}" stroke="url(#bark)" stroke-width="${wd[i]}" stroke-linecap="round" fill="none"/>`;x0='M'+seg.trim().split(' ').slice(-2).join(' ')});
+  const tint={alba:'#ffb27d',dia:'#7ff0a8',tarde:'#ff9d6b',noche:'#6fa8ff'}[k];
+  const dots=Array.from({length:22},(_,i)=>{const r=rnd(i*13+5),x=(r()*380+10).toFixed(0),y=(r()*330-20).toFixed(0);return `<circle class="fly" style="animation-delay:-${(r()*7).toFixed(1)}s" cx="${x}" cy="${y}" r="${(r()*1.5+.6).toFixed(1)}" fill="${i%3?'#c8f560':tint}"/>`}).join('');
+  $('#scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a07"/><stop offset=".62" stop-color="#0b1a11"/><stop offset="1" stop-color="#060b08"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="${tint}" stop-opacity=".55"/><stop offset=".45" stop-color="${tint}" stop-opacity=".16"/><stop offset="1" stop-color="${tint}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="glaze" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f7d69"/><stop offset=".35" stop-color="#2c4a3d"/><stop offset="1" stop-color="#14241d"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe3a0"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#7d5a1e"/></linearGradient>
+  <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b09580"/><stop offset=".5" stop-color="#77604f"/><stop offset="1" stop-color="#43342b"/></linearGradient></defs>
+  <rect y="-120" width="400" height="552" fill="url(#sky)"/>
+  <circle class="aura" cx="200" cy="190" r="190" fill="url(#glow)"/>
+  <circle cx="200" cy="190" r="128" fill="none" stroke="${tint}" stroke-opacity=".16"/><circle cx="200" cy="190" r="156" fill="none" stroke="${tint}" stroke-opacity=".07" stroke-dasharray="2 7"/>
+  ${dots}
+  <g transform="translate(20 34) scale(.9)"><ellipse cx="200" cy="348" rx="156" ry="17" fill="#0e1b13" stroke="${tint}" stroke-opacity=".35"/><ellipse cx="200" cy="344" rx="112" ry="10" fill="${tint}" opacity=".13"/><ellipse cx="200" cy="343" rx="90" ry="6" fill="#000" opacity=".6"/>
+  <rect x="134" y="334" width="20" height="9" rx="2" fill="#0a100d"/><rect x="246" y="334" width="20" height="9" rx="2" fill="#0a100d"/>
+  <path d="M114 302H286L273 338H127Z" fill="url(#glaze)"/><rect x="104" y="293" width="192" height="13" rx="6.5" fill="url(#gold)"/><path d="M119 310L129 333" stroke="#fff" stroke-width="3" opacity=".18" stroke-linecap="round"/>
+  <ellipse cx="200" cy="297" rx="88" ry="6" fill="#1d140e"/>
+  <path d="M174 299Q205 268 238 299Z" fill="url(#bark)"/><path d="M205 296C190 294 172 298 158 300M205 296C220 294 240 298 254 300" stroke="#77604f" stroke-width="6" stroke-linecap="round" fill="none"/>
+  ${[[120,296,9],[134,294,7],[262,295,9],[276,297,6],[246,293,6],[150,297,6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#3f7a35"/><circle cx="${x-2}" cy="${y-2}" r="${r*.5}" fill="#8fd060"/>`).join('')}
   ${trunk}
-  <path d="M206 300C190 282 176 266 182 248" stroke="#a08a79" stroke-width="4" opacity=".45" fill="none" stroke-linecap="round"/>
+  <path d="M206 300C190 282 176 266 182 248" stroke="#e2c9ae" stroke-width="3" opacity=".35" fill="none" stroke-linecap="round"/>
   <g stroke="url(#bark)" stroke-linecap="round" fill="none"><path d="M182 244C160 236 140 230 118 226" stroke-width="9"/><path d="M211 200C236 194 258 186 286 184" stroke-width="8"/><path d="M193 160C176 154 160 148 142 146" stroke-width="7"/><path d="M203 124C220 118 236 112 252 112" stroke-width="5"/></g>
-  <g id="pads">${foliage(116,218,100,40,3)}${foliage(290,176,108,42,11)}${foliage(142,138,92,36,5)}${foliage(254,104,82,32,17)}${foliage(206,86,118,48,23)}</g></g>
-  <g fill="#9ccf6a"><ellipse class="leafdrop" cx="150" cy="150" rx="5" ry="2.6"/><ellipse class="leafdrop l2" cx="268" cy="150" rx="4.5" ry="2.4" fill="#c9e265"/><ellipse class="leafdrop l3" cx="226" cy="104" rx="4" ry="2.2"/></g>`}
+  <g id="pads">${foliage(116,218,100,40,3)}${foliage(290,176,108,42,11)}${foliage(142,138,92,36,5)}${foliage(254,104,82,32,17)}${foliage(206,86,118,48,23)}</g></g>`}
 function renderRing(){const pend=S.plants.reduce((a,p)=>a+dueOf(p).length,0),t0=today(),done=new Set(S.log.filter(e=>e.d===t0&&TASKS.includes(e.t)&&plant(e.p)).map(e=>e.p+e.t)).size,tot=pend+done,f=tot?done/tot:1,C=2*Math.PI*34;
-  $('#ring').innerHTML=S.plants.length?`<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="rgba(0,0,0,.18)" stroke="rgba(255,255,255,.25)" stroke-width="8"/><circle cx="42" cy="42" r="34" fill="none" stroke="#c9e265" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${tot?`${done}/${tot}<small>hoy</small>`:'✓<small>al día</small>'}</b>`:''}
+  $('#ring').innerHTML=S.plants.length?`<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="rgba(0,0,0,.18)" stroke="rgba(255,255,255,.1)" stroke-width="8"/><circle cx="42" cy="42" r="34" fill="none" stroke="#5ee68a" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${tot?`${done}/${tot}<small>hoy</small>`:'✓<small>al día</small>'}</b>`:''}
 
 // ---------- Foto del mes ----------
 const lastPhoto=p=>S.fotos.filter(f=>f.p===p.id).sort((a,b)=>a.d<b.d?1:-1)[0];
@@ -498,14 +559,53 @@ async function savePhoto(pid,file){const b=await shrink(file),id=uid();if(!await
   S.fotos.push({id,p:pid,d:today(),n:''});S.log.push({id:uid(),p:pid,t:'foto',d:today(),n:'',ts:Date.now()});await save();renderAll();return id}
 document.addEventListener('change',async e=>{const i=e.target;if(!i.dataset||!i.dataset.snap)return;const f=i.files[0];i.value='';if(!f)return;const id=await savePhoto(i.dataset.snap,f);if(id){toast('Foto del mes guardada',false)}});
 
+// ---------- Rachas y logros ----------
+const svgI=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const CHECK=svgI('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),FLAME=svgI('<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 0-4 0-6 2-9.500z"/>'),TROPHY=svgI('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5c0 3 1 4 3 4M16 6h3c0 3-1 4-3 4M12 13v4M8 20h8M10 17h4"/>');
+const XPT={riego:10,abono:15,girar:5,pinzado:20,plagas:10,alambre:15,foto:20};
+const LEVELS=[[0,'Semilla'],[50,'Brote'],[150,'Plantón'],[350,'Aprendiz'],[700,'Artesano'],[1300,'Maestro'],[2500,'Gran maestro']];
+// Un día cuenta para la racha si registras un cuidado o abres la app sin nada pendiente.
+const goodDays=()=>new Set([...(CFG.okDays||[]),...S.log.filter(e=>e.d<=today()).map(e=>e.d)]);
+function streaks(){const g=goodDays();let c=0,d=g.has(today())?today():addDays(today(),-1);while(g.has(d)){c++;d=addDays(d,-1)}
+  let best=0,run=0,prev='';for(const x of[...g].sort()){run=prev&&dd(prev,x)===1?run+1:1;prev=x;best=Math.max(best,run)}return{cur:c,best}}
+function level(){const seen=new Set();let xp=0;for(const e of S.log){const k=e.p+e.t+e.d;if(seen.has(k))continue;seen.add(k);xp+=XPT[e.t]||15}
+  let i=0;while(i<LEVELS.length-1&&xp>=LEVELS[i+1][0])i++;const nx=LEVELS[i+1],pct=nx?(xp-LEVELS[i][0])/(nx[0]-LEVELS[i][0])*100:100;return{xp,i,n:LEVELS[i][1],nx,pct}}
+function badges(){const L=S.log,n=t=>new Set(L.filter(e=>e.t===t).map(e=>e.p+e.d)).size,best=streaks().best;
+  return[['b1','Primer brote','Añade tu primera planta','leaf',S.plants.length>0],
+  ['b2','Primer riego','Registra un riego','drop',n('riego')>0],
+  ['b3','Constante','3 días de racha','flame',best>=3],
+  ['b4','Semana redonda','7 días de racha','flame',best>=7],
+  ['b5','Imparable','30 días de racha','flame',best>=30],
+  ['b6','Buen tacto','5 riegos tocando antes el sustrato','drop',L.filter(e=>e.t==='riego'&&e.s).length>=5],
+  ['b7','Fotógrafo','Guarda 5 fotos','cam',S.fotos.length>=5],
+  ['b8','Cronista','Escribe en el diario','trophy',S.diario.length>0],
+  ['b9','Con lupa','Toma 3 medidas','trophy',S.medidas.length>=3],
+  ['b10','Cuatro estaciones','Cuida en las 4 estaciones','leaf',new Set(L.map(e=>seasonOfM(+e.d.slice(5,7)))).size===4],
+  ['b11','Colección','Ten 3 plantas','leaf',S.plants.length>=3],
+  ['b12','Cien cuidados','Llega a 100 registros','trophy',L.length>=100]]}
+const bIc=k=>k==='flame'?FLAME:k==='trophy'?TROPHY:ic(k);
+function renderGame(){if(S.plants.length&&!S.plants.some(p=>dueOf(p).length)&&!(CFG.okDays||[]).includes(today())){CFG.okDays=[...(CFG.okDays||[]),today()].slice(-400);saveCfg()}
+  const st=streaks(),lv=level(),B=badges(),got=B.filter(b=>b[4]),days=st.cur===1?'día':'días',g=goodDays();
+  $('#tStreak').innerHTML=`${FLAME}${st.cur}`;$('#tStreak').classList.toggle('hot',st.cur>0);
+  $('#stats').innerHTML=`<button class="stat" data-go="logros"><small>Racha</small><b>${FLAME}${st.cur} ${days}</b><small>Récord: ${st.best}</small></button><button class="stat lv" data-go="logros"><small>Nivel ${lv.i+1} · ${got.length}/${B.length} logros</small><b>${lv.n}</b><div class="xp"><i style="width:${lv.pct}%"></i></div><small>${lv.nx?`${lv.nx[0]-lv.xp} XP para ${lv.nx[1]}`:`${lv.xp} XP`}</small></button>`;
+  const week=Array.from({length:7},(_,k)=>{const d=addDays(today(),k-6);return `<span class="${g.has(d)?'ok':''}">${DIA[pd(d).getDay()][0]==='M'&&pd(d).getDay()===3?'X':DIA[pd(d).getDay()][0]}<i>${g.has(d)?CHECK:''}</i></span>`}).join('');
+  $('#lg').innerHTML=`<div class="card lvl"><div class="medal">${lv.i+1}</div><h2 style="margin:0">${lv.n}</h2><div class="xp" style="margin:14px 0 8px"><i style="width:${lv.pct}%"></i></div><p class="note" style="margin:0">${lv.xp} XP${lv.nx?` · faltan ${lv.nx[0]-lv.xp} para ${lv.nx[1]}`:''}</p></div>
+  <div class="card"><div class="ph"><h2 style="margin:0">Racha de ${st.cur} ${days}</h2><span class="note" style="margin:0">Récord ${st.best}</span></div><div class="week">${week}</div><p class="note">Cuenta cada día en que registras un cuidado o abres la app con todo al día.</p></div>
+  <div class="sec">Logros ${got.length} de ${B.length}</div><div class="badges">${B.map(([,n,d,i,on])=>`<div class="bdg${on?' on':''}"><i>${bIc(i)}</i><b>${n}</b><small>${d}</small></div>`).join('')}</div>`;
+  // Aviso al desbloquear (la primera vez no avisa de lo ya conseguido)
+  const ids=got.map(b=>b[0]);if(!CFG.seen){CFG.seen=ids;saveCfg();return}
+  const nw=got.filter(b=>!CFG.seen.includes(b[0]));if(!nw.length)return;CFG.seen=[...CFG.seen,...nw.map(b=>b[0])];saveCfg();
+  $('#win').innerHTML=`<i>${bIc(nw[0][3])}</i><span><small>${nw.length>1?nw.length+' logros desbloqueados':'Logro desbloqueado'}</small><b>${nw.map(b=>b[1]).join(' · ')}</b></span>`;$('#win').classList.add('on');navigator.vibrate?.(60);
+  clearTimeout(renderGame.k);renderGame.k=setTimeout(()=>$('#win').classList.remove('on'),4500)}
+
 // ---------- Pantalla Hoy ----------
-const taskRow=(p,t)=>{const st=status(p,t);return `<div class="task"><span class="ico k-${t}">${ic(TYPES[t][1])}</span><div><b>${TYPES[t][0]}</b><span class="st ${st.cls}">${esc(st.txt)}</span>${st.iv?`<div class="bar"><i class="${st.due?'due':''}" style="width:${st.pct}%"></i></div>`:''}<button class="link" data-other="${t}" data-p="${esc(p.id)}">Otra fecha o nota</button></div><button class="btn${st.due?'':' ghost'}" data-done="${t}" data-p="${esc(p.id)}">Hecho</button></div>`};
+const taskRow=(p,t)=>{const st=status(p,t);return `<div class="task"><span class="ico k-${t}">${ic(TYPES[t][1])}</span><div><b>${TYPES[t][0]}</b><span class="st ${st.cls}">${esc(st.txt)}</span>${st.iv?`<div class="bar"><i class="${st.due?'due':''}" style="width:${st.pct}%"></i></div>`:''}<button class="link" data-other="${t}" data-p="${esc(p.id)}">Otra fecha o nota</button></div><button class="check${st.due?' due':''}" data-done="${t}" data-p="${esc(p.id)}" aria-label="Marcar ${TYPES[t][0]} como hecho">${CHECK}</button></div>`};
 function renderWx(){if(!WX){$('#wx').innerHTML='<p class="note" style="margin:0">Cargando el tiempo…</p>';return}
   const c=WX.cur,D=WX.daily,[t,i]=WXC(c.weather_code);
   $('#wx').innerHTML=`<div class="wxh"><span class="ico">${ic(i)}</span><div><b>${Math.round(c.temperature_2m)} °C · ${t}</b><span class="st">${esc(WX.city)} · humedad ${c.relative_humidity_2m}%</span></div></div>
   <div class="days">${D.time.map((d,k)=>`<div><small>${k?DIA[pd(d).getDay()].slice(0,3):'Hoy'}</small>${ic(WXC(D.weather_code[k])[1])}<b>${Math.round(D.temperature_2m_max[k])}°</b><small>${Math.round(D.temperature_2m_min[k])}°</small></div>`).join('')}</div>`}
 function renderHoy(){const d=new Date(),s=season(),m=d.getMonth()+1;renderScene();renderRing();renderSnap();
-  $('#hDate').textContent=`${DIA[d.getDay()]}, ${fdate(today())}`;$('#tSeason').textContent=SEAS[s];
+  $('#hDate').textContent=`${DIA[d.getDay()]} · ${fdate(today())}`;renderGame();
   const n=S.plants.reduce((a,p)=>a+dueOf(p).length,0),wa=wxAlerts(),lp=lowProds();
   $('#alerts').innerHTML=(wa.length?`<div class="card alert"><h3>Avisos del tiempo</h3><ul style="margin:0;padding-left:20px">${wa.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')+
     (lp.length?`<div class="card alert"><h3>Se está acabando</h3><ul style="margin:0;padding-left:20px">${lp.map(x=>`<li>${esc(x.nombre)}: ${x.usos} ${x.usos===1?'uso':'usos'}</li>`).join('')}</ul></div>`:'');
@@ -583,11 +683,11 @@ function renderPlanta(){const p=plant(cur);if(!p){$('#pv').innerHTML='<div class
     $('#eW').onchange=e=>{p.alambre=e.target.checked;p.freq.alambre=p.alambre?[14,14,21,30]:[0,0,0,0];save();renderPlanta()};
     $('#pv').querySelectorAll('[data-fq]').forEach(i=>i.addEventListener('change',()=>{p.freq[i.dataset.fq][+i.dataset.i]=Math.max(0,Math.min(365,parseInt(i.value)||0));save();renderHoy();renderPlantas()}))}
   if(ptab==='medidas')$('#mOk').onclick=()=>{const a=num($('#mA').value),g=num($('#mG').value),c=num($('#mC').value);if(a==null&&g==null){toast('Escribe al menos la altura o el grosor',false);return}
-    S.medidas.push({id:uid(),p:p.id,d:$('#mD').value||today(),alt:a,gro:g,cop:c});save();renderPlanta();toast('Medida guardada',false)};
+    S.medidas.push({id:uid(),p:p.id,d:$('#mD').value||today(),alt:a,gro:g,cop:c});save();renderPlanta();renderGame();toast('Medida guardada',false)};
   if(ptab==='diario'){$('#dE').onchange=e=>{p.estilo=e.target.value;save()};
     const addO=()=>{const t=$('#oIn').value.trim();if(!t)return;p.objetivos.push({id:uid(),t,done:false});save();renderPlanta()};$('#oOk').onclick=addO;$('#oIn').onkeydown=e=>{if(e.key==='Enter')addO()};
     $('#pv').querySelectorAll('[data-obj]').forEach(c=>c.onchange=()=>{const o=p.objetivos.find(x=>x.id===c.dataset.obj);if(o){o.done=c.checked;save();renderPlanta()}});
-    $('#jOk').onclick=()=>{const t=$('#jIn').value.trim();if(!t)return;S.diario.push({id:uid(),p:p.id,d:today(),t});save();renderPlanta()}}}
+    $('#jOk').onclick=()=>{const t=$('#jIn').value.trim();if(!t)return;S.diario.push({id:uid(),p:p.id,d:today(),t});save();renderPlanta();renderGame()}}}
 
 // ---------- Alta de planta ----------
 const STEPS=[
@@ -835,9 +935,10 @@ $('#imp').onclick=()=>{const t=$('#impT');if(t.style.display!=='block'||!t.value
     S=normalize(S);save();renderAll();t.style.display='none';$('#impM').textContent=`Importadas ${ps.length} plantas.`}catch(e){$('#impM').textContent='Esa copia no es válida.'}};
 
 function renderAll(){renderHoy();renderPlantas();if(cur&&location.hash==='#planta')renderPlanta();renderChat();renderTaller()}
-const VIEWS=[['hoy','Hoy','home'],['plantas','Plantas','leaf'],['ia','IA','star'],['taller','Taller','tool'],['ajustes','Ajustes','gear']];
-$('#nav').innerHTML=VIEWS.map(([h,n,i])=>`<a href="#${h}" data-v="${h}">${ic(i)}${n}</a>`).join('');
-function route(){let v=location.hash.slice(1);if(!['hoy','plantas','planta','alta','ia','taller','ajustes'].includes(v))v='hoy';
+const VIEWS=[['hoy','Hoy','home'],['plantas','Plantas','leaf'],['logros','Logros','trophy'],['ia','IA','star'],['taller','Taller','tool']];
+$('#nav').innerHTML=VIEWS.map(([h,n,i])=>`<a href="#${h}" data-v="${h}">${i==='trophy'?TROPHY:ic(i)}${n}</a>`).join('');
+$('#tGear').innerHTML=ic('gear');
+function route(){let v=location.hash.slice(1);if(!['hoy','logros','plantas','planta','alta','ia','taller','ajustes'].includes(v))v='hoy';
   if(v==='planta'&&!plant(cur))v='plantas';if(v==='alta'&&!W)v='plantas';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));
   const nv=v==='planta'||v==='alta'?'plantas':v;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===nv));
